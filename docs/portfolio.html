@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC-TianSha</title>
+<meta name="description" content="MC-TianSha 的 Minecraft 模组、整合包与服务器作品集，涵盖 Forge / Fabric / NeoForge / Paper。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090B'/%3E%3Cpath d='M16 5 28 12v10L16 28 4 22V12z' fill='%23121a24'/%3E%3Cpath d='M16 5 28 12 16 19 4 12z' fill='%232fe3c4'/%3E%3Cpath d='M16 19v9L4 22V12z' fill='%230e1218'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#08090B;
+    --panel:#0F1319;
+    --panel-2:#141A22;
+    --line:#1E262F;
+    --line-soft:#161C24;
+    --ink:#E9EEF2;
+    --ink-dim:#98A4B0;
+    --ink-faint:#63707C;
+    --accent:#2FE3C4;
+    --accent-deep:#127C6F;
+    --gold:#E7A94C;
+    --danger:#ff6b6b;
+    --chamfer:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .mono{font-family:ui-monospace,"SFMono-Regular",Menlo,"Cascadia Mono",monospace;font-variant-numeric:tabular-nums}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(8,9,11,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-soft)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:16px}
+  .brand svg{width:22px;height:22px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:2px}
+  .nav-links a{
+    font-size:14px;color:var(--ink-dim);padding:8px 11px;min-height:40px;display:inline-flex;align-items:center;
+    border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
+  .nav-links a.active{color:var(--ink);border-bottom-color:var(--accent)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);
+    color:var(--ink);font-size:14px;
+    clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+    transition:background .18s,border-color .18s;
+  }
+  .nav-cta:hover{background:var(--panel);border-color:var(--accent-deep)}
+  .nav-cta .dot{width:6px;height:6px;background:var(--accent);flex:none}
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .32s cubic-bezier(.22,1,.36,1) both}
+  @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+  .hero-grid{display:grid;grid-template-columns:1fr;padding:44px 0 36px;position:relative;z-index:2}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--accent);letter-spacing:.08em;margin-bottom:18px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--accent)}
+  h1{font-size:clamp(46px,13vw,104px);line-height:.94;margin:0;font-weight:900;letter-spacing:-.045em}
+  h1 .thin{display:block;font-weight:300;font-size:clamp(15px,3.6vw,20px);letter-spacing:.22em;color:var(--ink-faint);
+    margin-top:14px;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+  #heroCanvas{
+    display:block;width:100%;height:230px;opacity:.92;pointer-events:none;
+    -webkit-mask-image:radial-gradient(120% 100% at 50% 45%,#000 42%,transparent 78%);
+    mask-image:radial-gradient(120% 100% at 50% 45%,#000 42%,transparent 78%);
+  }
+  .stats{display:flex;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .stat{flex:1 1 40%;min-width:130px;padding:16px 16px 16px 0}
+  .stat+.stat{padding-left:16px;border-left:1px solid var(--line-soft)}
+  .stat b{display:block;font-size:clamp(22px,6vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--ink-faint)}
+  .stat:nth-child(2) b{color:var(--gold)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;background:var(--accent);
+    color:#04120F;font-weight:700;font-size:14.5px;
+    clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+    transition:transform .18s ease,background .18s;
+  }
+  .btn-primary:hover{background:#52f0d5}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--line);
+    color:var(--ink-dim);font-size:14.5px;
+    clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+    transition:color .18s,border-color .18s;
+  }
+  .btn-ghost:hover{color:var(--ink);border-color:#324150}
+  section{padding:56px 0;border-bottom:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(24px,5.6vw,34px);margin:0;font-weight:800;letter-spacing:-.02em}
+  .sec-head .count{font-size:12px;color:var(--ink-faint);letter-spacing:.06em}
+  .sec-desc{margin:0 0 30px;color:var(--ink-dim);font-size:14.5px;max-width:60ch}
+  .entries{display:grid;grid-template-columns:1fr;gap:12px;padding:44px 0 56px}
+  .entry{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--panel);border:1px solid var(--line);padding:22px 20px;color:var(--ink);
+    clip-path:polygon(0 0,calc(100% - var(--chamfer)) 0,100% var(--chamfer),100% 100%,var(--chamfer) 100%,0 calc(100% - var(--chamfer)));
+    transition:background .2s,border-color .2s;
+  }
+  .entry:hover,.entry:focus-visible{background:var(--panel-2);border-color:#2b3a46}
+  .entry .num{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--accent);letter-spacing:.1em;
+    display:block;margin-bottom:6px}
+  .entry .et{font-size:20px;font-weight:750;letter-spacing:-.01em;display:block}
+  .entry .ed{font-size:13px;color:var(--ink-faint);display:block;margin-top:2px}
+  .entry svg{width:20px;height:20px;flex:none;stroke:var(--ink-faint);transition:transform .2s,stroke .2s}
+  .entry:hover svg{transform:translateX(4px);stroke:var(--accent)}
+  .mods{display:grid;grid-template-columns:1fr;gap:12px}
+  .card{
+    position:relative;display:block;width:100%;text-align:left;cursor:pointer;
+    background:var(--panel);border:1px solid var(--line);padding:18px 18px 16px;color:inherit;font:inherit;
+    clip-path:polygon(0 0,calc(100% - var(--chamfer)) 0,100% var(--chamfer),100% 100%,var(--chamfer) 100%,0 calc(100% - var(--chamfer)));
+    transition:border-color .2s,background .2s;
+  }
+  .card:hover,.card:focus-visible{background:var(--panel-2);border-color:#2b3a46}
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .card .icon{
+    width:48px;height:48px;object-fit:cover;flex:none;
+    clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+    background:#0b0d12;display:flex;align-items:center;justify-content:center;
+    color:var(--ink-faint);font-size:22px;
+  }
+  .card .name-wrap{flex:1;min-width:0}
+  .card .name{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .name-en{font-size:12px;color:var(--ink-faint);font-weight:400}
+  .card .tag-status{font-size:11px;padding:2px 7px;background:rgba(255,107,107,.15);color:var(--danger);line-height:1.6}
+  .card .tag-wip{font-size:11px;padding:2px 7px;background:rgba(231,169,76,.15);color:var(--gold);line-height:1.6}
+  .card .dl{font-size:13px;color:var(--gold);white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+  .card .dl small{color:var(--ink-faint);font-size:11px;margin-left:3px;font-family:inherit}
+  .card .txt{margin:8px 0 14px;color:var(--ink-dim);font-size:13.5px;line-height:1.7}
+  .card .bar{height:2px;background:#1A222B;position:relative;margin-bottom:12px}
+  .card .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-deep);width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;color:var(--ink-faint);border:1px solid var(--line);padding:2px 7px;line-height:1.6}
+  .tag.loader{color:var(--ink-dim);border-color:#26313c}
+  .packs{display:grid;grid-template-columns:1fr;gap:12px}
+  .pack{
+    display:flex;flex-direction:column;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel) 0%,#0B0E12 100%);padding:20px;
+    clip-path:polygon(0 0,calc(100% - var(--chamfer)) 0,100% var(--chamfer),100% 100%,var(--chamfer) 100%,0 calc(100% - var(--chamfer)));
+  }
+  .pack .ver{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--accent);letter-spacing:.06em}
+  .pack h3{margin:2px 0 4px;font-size:19px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pack h3 .en{font-size:13px;color:var(--ink-faint);font-weight:400}
+  .pack p{margin:0 0 14px;color:var(--ink-dim);font-size:13.5px;line-height:1.75}
+  .pack .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pack .meta .tag{font-family:ui-monospace,Menlo,monospace}
+  .pack .go-group{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-self:start}
+  .pack .go{display:inline-flex;align-items:center;gap:8px;font-size:13px;min-height:36px;padding:0 12px;
+    border:1px solid var(--line);
+    clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+    transition:border-color .2s,color .2s;
+  }
+  .pack .go u{text-decoration:none}
+  .pack .go:hover{border-color:var(--accent-deep);color:var(--accent)}
+  .pack .go.disabled{color:var(--ink-faint);cursor:not-allowed;border-color:var(--line)}
+  .detail-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-dim);min-height:44px}
+  .back:hover{color:var(--accent)}
+  .back svg{width:14px;height:14px}
+  .detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line-soft);padding-bottom:18px}
+  .detail-head-left{display:flex;align-items:flex-start;gap:20px;flex:1;min-width:280px}
+  .detail-icon{
+    width:88px;height:88px;object-fit:cover;flex:none;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+    border:1px solid var(--line);background:#0b0d12;
+    display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:36px;overflow:hidden;
+  }
+  .detail-icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail-head h2{font-size:clamp(28px,6.4vw,44px);margin:4px 0 8px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .detail-head .name-en{font-size:14px;color:var(--ink-faint);font-weight:400;margin-bottom:6px}
+  .detail-head .dl{font-family:ui-monospace,Menlo,monospace;color:var(--gold);font-size:13px;white-space:nowrap;padding-top:12px}
+  .detail-desc{color:var(--ink-dim);font-size:15px;line-height:1.95;max-width:56ch;margin:22px 0 0}
+  .detail-rows{max-width:620px;margin:26px 0 0}
+  .drow{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line-soft);font-size:13.5px}
+  .drow span{color:var(--ink-faint)}
+  .drow b{font-weight:600;font-family:ui-monospace,Menlo,monospace}
+  .detail-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .dl-btn{
+    min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;
+    font-size:14px;font-weight:600;
+    clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+    transition:filter .18s;
+  }
+  .dl-btn:hover{filter:brightness(1.12)}
+  .dl-btn.mcmod{background:#2d7ff9;color:#fff}
+  .dl-btn.modrinth{background:#1FB35A;color:#03170C}
+  .dl-btn.curseforge{background:#F2822B;color:#1A0C02}
+  .dl-btn.github{background:#24292e;color:#ffffff;border:1px solid #3a4149}
+  .dl-btn.outline{border:1px solid var(--line);color:var(--ink);background:transparent;font-weight:500}
+  .dl-btn.outline:hover{border-color:#324150;filter:none}
+  .dl-btn.accent{background:var(--accent);color:#04120F}
+  .dl-btn.gold{background:var(--gold);color:#1A1202}
+  .dl-btn.line{border:1px solid var(--line);color:var(--ink);background:transparent;font-weight:500}
+  .dl-btn.line:hover{border-color:var(--accent-deep);color:var(--accent);filter:none}
+  .dl-col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .dl-hint{font-size:12px;color:var(--ink-faint);font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;padding-left:2px}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+  .portrait{
+    width:132px;height:132px;object-fit:cover;display:block;border:1px solid var(--line);
+    clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  }
+  .portrait-wrap{display:flex;align-items:flex-end;gap:16px}
+  .portrait-meta{font-size:11px;color:var(--ink-faint);line-height:1.7;letter-spacing:.06em}
+  .portrait-meta b{display:block;color:var(--ink);font-size:15px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+  .links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+  .links li{border-bottom:1px solid var(--line-soft)}
+  .links a{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:0 2px;
+    color:var(--ink);transition:padding .2s ease,color .2s;
+  }
+  .links a:hover{padding-left:10px;color:var(--accent)}
+  .links .lname{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
+  .links .lname svg{width:16px;height:16px;opacity:.55}
+  .links .lmeta{font-size:12px;color:var(--ink-faint);font-family:ui-monospace,Menlo,monospace}
+  footer{padding:32px 0 44px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink-faint)}
+  @media (min-width:640px){
+    .entries{grid-template-columns:repeat(4,1fr)}
+    .entry{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;padding:24px 22px;min-height:180px}
+    .entry svg{align-self:flex-end}
+  }
+  @media (min-width:720px){
+    .mods{grid-template-columns:repeat(2,1fr);gap:14px}
+    .packs{grid-template-columns:repeat(2,1fr);gap:14px}
+    section{padding:72px 0}
+    .stat{flex:1 1 0}
+  }
+  @media (min-width:768px){
+    .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;padding:64px 0 54px;gap:20px}
+    #heroCanvas{height:430px;position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:52%;max-width:620px;z-index:1}
+    .about-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:44px}
+  }
+  @media (min-width:1080px){
+    .mods{grid-template-columns:repeat(3,1fr)}
+    .card.lead{grid-column:span 2}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#/home" aria-label="回到主页">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 4 28 11.5v11L16 29 4 22.5v-11z" fill="none" stroke="#2FE3C4" stroke-width="1.4"/>
+        <path d="M16 4 28 11.5 16 19 4 11.5z" fill="#1a2f2c"/>
+        <path d="M16 19v10L4 22.5v-11z" fill="#0c1414"/>
+      </svg>
+      MC-TianSha
+    </a>
+    <nav class="nav-links">
+      <a href="#/home" data-route="home">主页</a>
+      <a href="#/mods" data-route="mods">模组</a>
+      <a href="#/packs" data-route="packs">整合包</a>
+      <a href="#/servers" data-route="servers">服务器</a>
+      <a href="#/tools" data-route="tools">小工具</a>
+      <a href="#/pclex" data-route="pclex">PCL EX</a>
+      <a href="#/qq" data-route="qq">联系QQ</a>
+      <a href="#/about" data-route="about">关于</a>
+    </nav>
+    <a class="nav-cta" href="https://space.bilibili.com/3546969129618191" target="_blank" rel="noopener">
+      <i class="dot"></i>Bilibili
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- 主页 -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <canvas id="heroCanvas"></canvas>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker mono">MINECRAFT MOD AUTHOR</div>
+          <h1>MC-TianSha<span class="thin">BLOCKS · TITANS · BLADES</span></h1>
+          <div class="stats">
+            <div class="stat"><b class="mono">10</b><span>个模组（含开发中）</span></div>
+            <div class="stat"><b class="mono">6</b><span>个整合包</span></div>
+            <div class="stat"><b class="mono">1</b><span>个服务器</span></div>
+            <div class="stat"><b class="mono">1</b><span>个小工具</span></div>
+            <div class="stat"><b class="mono">1</b><span>个启动器</span></div>
+            <div class="stat"><b class="mono">5</b><span>个发布平台</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#/mods">进入模组
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04120F" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn-ghost" href="https://modrinth.com/user/TianSha" target="_blank" rel="noopener">Modrinth 主页</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="entries">
+        <a class="entry" href="#/mods">
+          <div>
+            <span class="num mono">01 / MODS</span>
+            <span class="et">模组</span>
+            <span class="ed">10 个项目，含开发中内容</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="entry" href="#/packs">
+          <div>
+            <span class="num mono">02 / MODPACKS</span>
+            <span class="et">整合包</span>
+            <span class="ed">6 套泰坦主题整合包</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="entry" href="#/servers">
+          <div>
+            <span class="num mono">03 / SERVERS</span>
+            <span class="et">服务器</span>
+            <span class="ed">1 个自研运营服务器</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="entry" href="#/tools">
+          <div>
+            <span class="num mono">04 / TOOLS</span>
+            <span class="et">小工具</span>
+            <span class="ed">自用下载与辅助工具</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="entry" href="#/pclex">
+          <div>
+            <span class="num mono">05 / LAUNCHER</span>
+            <span class="et">PCL EX</span>
+            <span class="ed">基于 PCL CE 二次开发的 Minecraft 启动器</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>        <a class="entry" href="#/qq">
+          <div>
+            <span class="num mono">06 / CONTACT</span>
+            <span class="et">联系QQ</span>
+            <span class="ed">QQ号、群聊与频道入口</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模组列表 -->
+  <div class="page" id="page-mods">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>模组</h2>
+          <span class="count mono">10 MODS</span>
+        </div>
+        <p class="sec-desc">点击任意卡片进入详情页，内含多平台下载入口，MC百科优先展示。</p>
+        <div class="mods" id="modGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 模组详情 -->
+  <div class="page" id="page-detail">
+    <section>
+      <div class="wrap">
+        <div class="detail-top">
+          <a class="back" href="#/mods">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#98A4B0" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            返回模组列表
+          </a>
+          <span class="count mono" style="font-size:12px;color:var(--ink-faint)" id="detailIndex">PROJECT</span>
+        </div>
+        <div class="detail-head">
+          <div class="detail-head-left">
+            <div id="detailIcon" class="detail-icon">&#9670;</div>
+            <div>
+              <span class="count mono" style="font-size:11px;color:var(--accent);letter-spacing:.1em">MOD PROJECT</span>
+              <h2 id="detailTitle">—</h2>
+              <div class="name-en" id="detailNameEn">—</div>
+            </div>
+          </div>
+          <span class="dl mono" id="detailDl">—</span>
+        </div>
+        <p class="detail-desc" id="detailDesc">—</p>
+        <div class="detail-rows">
+          <div class="drow"><span>加载器</span><b id="detailLoader">—</b></div>
+          <div class="drow" id="detailVerRow" style="display:none"><span>支持版本</span><b id="detailVer">—</b></div>
+          <div class="drow"><span>分类</span><b id="detailTags">—</b></div>
+          <div class="drow"><span>状态</span><b id="detailStatus">—</b></div>
+        </div>
+        <div class="detail-acts" id="detailBtns"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 整合包 -->
+  <div class="page" id="page-packs">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>整合包</h2>
+          <span class="count mono">06 MODPACKS</span>
+        </div>
+        <p class="sec-desc">泰坦主题系列整合包，点击跳转 B 站发布视频查看详情与下载。</p>
+        <div class="packs" id="packGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 服务器 -->
+  <div class="page" id="page-servers">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>服务器</h2>
+          <span class="count mono">01 SERVER</span>
+        </div>
+        <p class="sec-desc">自研运营的 Minecraft 服务器，可进入官网了解详情。</p>
+        <div class="packs" id="serverGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 小工具 -->
+  <div class="page" id="page-tools">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>小工具</h2>
+          <span class="count mono">01 TOOL</span>
+        </div>
+        <p class="sec-desc">自用下载与辅助工具，点击卡片按钮跳转对应站点。</p>
+        <div class="packs" id="toolGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PCL EX -->
+  <div class="page" id="page-pclex">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>PCL EX</h2>
+          <span class="count mono">LAUNCHER</span>
+        </div>
+        <p class="sec-desc">基于 PCL CE 二次开发的 Minecraft 启动器，保留原版体验，并补上模组关系、陶瓦联机、辅助优化模组等能力。</p>
+        <div class="packs">
+          <article class="pack">
+            <div class="ver mono">v3.01.1 · Windows x64</div>
+            <h3>PCL EX <span class="en">Plain Craft Launcher Extend</span></h3>
+            <p>支持 Forge / NeoForge / Fabric / Quilt，内置模组关系（Jar-in-Jar）分析：缺前置时可直接跳转启动器内下载页。另有陶瓦联机、辅助优化模组一键补装、哲风壁纸浏览、玻璃 / 磨砂外观与页面切换动画，可与 PCL CE 同时运行。</p>
+            <div class="meta">
+              <span class="tag loader">.NET 10</span>
+              <span class="tag loader">WPF</span>
+              <span class="tag">Apache-2.0</span>
+              <span class="tag">Windows x64</span>
+              <span class="tag">v3.01.1</span>
+            </div>
+            <div class="go-group">
+              <a class="go" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener"><u>GitHub 下载</u>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+              <a class="go" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener"><u>蓝奏云（密码 pclex）</u>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+              <a class="go" href="https://tiansha106.github.io/PCL-EX/" target="_blank" rel="noopener"><u>项目主页</u>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+              <a class="go" href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener"><u>源码仓库</u>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- 联系QQ -->
+  <div class="page" id="page-qq">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>联系QQ</h2>
+          <span class="count mono">CONTACT</span>
+        </div>
+        <p class="sec-desc">优先通过群聊或频道联系，私聊请说明来意。</p>
+        <div class="packs">
+          <article class="pack">
+            <h3>QQ号</h3>
+            <p class="mono" style="color:var(--ink);font-size:20px;letter-spacing:.05em">3087758725</p>
+            <p style="color:var(--gold)">备注：非必要不要加，可前往群聊@我</p>
+          </article>
+          <article class="pack">
+            <h3>前往官网</h3>
+            <p>方块之域 Blockrealm 服务器官方网站</p>
+            <div class="go-group">
+              <a class="go" href="https://blockrealmmc.netlify.app" target="_blank" rel="noopener">
+                <u>打开官网</u>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="pack" style="grid-column:1/-1">
+            <h3>加入群聊</h3>
+            <p>3 个交流QQ群与 1 个QQ频道</p>
+            <div class="go-group">
+              <a class="go" href="https://qm.qq.com/q/hYokEWigr6" target="_blank" rel="noopener"><u>终极泰坦整合包交流①群</u></a>
+              <a class="go" href="https://qm.qq.com/q/uJoh4dvZD2" target="_blank" rel="noopener"><u>终极泰坦整合包交流②群</u></a>
+              <a class="go" href="https://qm.qq.com/q/1F1I6L4Klq" target="_blank" rel="noopener"><u>方块之域 | Blockrealm</u></a>
+              <a class="go" href="https://pd.qq.com/s/5am1apw8q" target="_blank" rel="noopener"><u>终极骷髅泰坦生存频道</u></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 关于 -->
+  <div class="page" id="page-about">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>关于</h2>
+          <span class="count mono">FIND ME ONLINE</span>
+        </div>
+        <div class="about-grid">
+          <div class="portrait-wrap">
+            <img class="portrait" src="https://cdn.modrinth.com/data/NQvENwwp/c7da0658cf1ff55e9a48434032a78eea96ad8bec.jpeg" alt="MC-TianSha 头像" width="132" height="132">
+            <div class="portrait-meta">
+              <b>MC-TianSha</b>
+              MOD AUTHOR<br>FORGE / FABRIC / NEOFORGE
+            </div>
+          </div>
+          <ul class="links">
+            <li><a href="https://space.bilibili.com/3546969129618191" target="_blank" rel="noopener">
+              <span class="lname">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEF2" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 3l3 3M16 3l-3 3M7 11h.01M17 11h.01"/></svg>
+                Bilibili
+              </span>
+              <span class="lmeta">视频 / 更新公告</span>
+            </a></li>
+            <li><a href="https://github.com/TianSha106" target="_blank" rel="noopener">
+              <span class="lname">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEF2" stroke-width="1.6"><path d="M9 18c-4 1.2-4-2.4-5.5-3M15 21v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.2-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.2a11.3 11.3 0 0 0-6 0C5 2.1 4 2.4 4 2.4a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.7 8.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                GitHub
+              </span>
+              <span class="lmeta">源码仓库</span>
+            </a></li>
+            <li><a href="https://modrinth.com/user/TianSha" target="_blank" rel="noopener">
+              <span class="lname">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEF2" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8M12 8v8"/></svg>
+                Modrinth
+              </span>
+              <span class="lmeta">模组发布</span>
+            </a></li>
+            <li><a href="https://www.curseforge.com/members/tiansha106/projects" target="_blank" rel="noopener">
+              <span class="lname">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEF2" stroke-width="1.6"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+                CurseForge
+              </span>
+              <span class="lmeta">模组 / 整合包</span>
+            </a></li>
+            <li><a href="https://www.mcmod.cn/author/38572.html" target="_blank" rel="noopener">
+              <span class="lname">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEF2" stroke-width="1.6"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M6.5 8h4M6.5 11h4"/></svg>
+                MC 百科
+              </span>
+              <span class="lmeta">作者主页</span>
+            </a></li>
+            <li><a href="#/qq">
+              <span class="lname">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEF2" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h4"/></svg>
+                QQ 3087758725
+              </span>
+              <span class="lmeta">非必要不要加，可前往群聊@我</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 MC-TianSha</span>
+    <span class="mono">MADE IN BLOCKS — FORGE / FABRIC / NEOFORGE / PAPER</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODS = [
+    {
+      key: "titan-obsidian",
+      name: "泰坦黑曜石扩展",
+      nameEn: "Titan Obsidian",
+      icon: "https://cdn.modrinth.com/data/6BkEH2A7/aff9b434d95d4de1f84772464f93f29ce923a48b.png",
+      desc: "为泰坦生物模组补充完整的黑曜石装备体系，包含黑曜石剑、镐、斧等工具与装备，支持飞行、蓄力攻击等专属机制。",
+      note: "可与多款泰坦类模组联动，是泰坦系列装备的核心作品。",
+      dl: 13400, dlLabel: "13.4K",
+      loaders: ["FORGE"], tags: ["冒险", "装备"],
+      status: "开发中",
+      mcmod: "https://www.mcmod.cn/class/27061.html",
+      modrinth: "https://modrinth.com/mod/titanobsidian",
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/titanobsidan",
+      github: null
+    },
+    {
+      key: "core-plants",
+      name: "矿石种子",
+      nameEn: "Core Plants",
+      icon: "https://cdn.modrinth.com/data/NUbeCMom/27cf2ad2118953c4ae14cce7b60f1321eaaa31aa.png",
+      desc: "在游戏中添加多种矿物种子，种植于耕地成熟后可收获对应矿物，拓展生存模式资源获取方式。",
+      note: "早期作品，下载量最高，目前已停止更新。",
+      dl: 15100, dlLabel: "15.1K",
+      loaders: ["FORGE"], tags: ["经济", "实用"],
+      status: "停更",
+      mcmod: "https://www.mcmod.cn/class/24761.html",
+      modrinth: "https://modrinth.com/mod/core-plants",
+      curseforge: null,
+      github: null
+    },
+    {
+      key: "glazed-dragon-sword",
+      name: "鎏龙之刃",
+      nameEn: "Glazed Dragon Sword",
+      icon: "https://cdn.modrinth.com/data/240HUuns/5b280b2e4e80dd2e8e65a5692c1fcc86daba12d0.png",
+      desc: "添加一把高强度龙系武器鎏龙之刃，配套「鎏龙之力」增益效果，需史诗核心API作为前置。",
+      note: "少数同时覆盖三个加载器的武器模组。",
+      dl: 2189, dlLabel: "2.2K",
+      loaders: ["FORGE", "FABRIC", "NEOFORGE"], tags: ["装备", "生物"],
+      status: "开发中",
+      mcmod: "https://www.mcmod.cn/class/27401.html",
+      modrinth: "https://modrinth.com/mod/glazed-dragon-sword",
+      curseforge: null,
+      github: null
+    },
+    {
+      key: "haokai-blade",
+      name: "崩坏之刃",
+      nameEn: "Haokai Star Rail Blade",
+      icon: "https://cdn.modrinth.com/data/74Eg5X7i/18e195b249f895a7fdb98571f97ca4dd16dc8fbf.png",
+      desc: "原创武器模组，添加具备特殊攻击机制与特效的崩坏之刃。",
+      note: "武器数值实验向作品，已停止更新。",
+      dl: 553, dlLabel: "553",
+      loaders: ["FORGE", "NEOFORGE"], tags: ["冒险", "装备"],
+      status: "停更",
+      mcmod: null,
+      modrinth: "https://modrinth.com/mod/haokai-star-rail-blade",
+      curseforge: null,
+      github: null
+    },
+    {
+      key: "haokai-blade-reneo",
+      name: "崩坏之刃：重铸",
+      nameEn: "Haokai Star Rail Blade ReNeo",
+      icon: "https://cdn.modrinth.com/data/wWCL4OIQ/18e195b249f895a7fdb98571f97ca4dd16dc8fbf.png",
+      desc: "崩坏之刃在 NeoForge 上的重制版本，优化战斗机制、特效表现与性能。",
+      note: "平台迁移作品，已停止更新。",
+      dl: 484, dlLabel: "484",
+      loaders: ["NEOFORGE"], tags: ["冒险", "装备"],
+      status: "停更",
+      mcmod: null,
+      modrinth: "https://modrinth.com/mod/haokai-star-rail-blade-reneo",
+      curseforge: null,
+      github: null
+    },
+    {
+      key: "into-dream",
+      name: "入梦",
+      nameEn: "Into Dream",
+      icon: "https://media.forgecdn.net/avatars/thumbnails/2152/897/64/64/639286989066552913.png",
+      desc: "梦境主题原创内容模组，全新维度与生物群系探索。",
+      note: "主题向作品，源码已开源于 GitHub。",
+      dl: 320, dlLabel: "320",
+      loaders: ["FORGE"], tags: ["冒险", "维度"],
+      status: "开发中",
+      mcmod: null,
+      modrinth: null,
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/into-dream",
+      github: "https://github.com/TianSha106/Into-Dream"
+    },
+    {
+      key: "seven-sins-sky-judgement",
+      name: "七宗罪・天刑",
+      nameEn: "Seven Sins・The Sky Judgement",
+      icon: "https://media.forgecdn.net/avatars/thumbnails/2207/466/64/64/639303082080306778.png",
+      desc: "史诗战斗附属模组",
+      note: "正在开发中，可前往 CurseForge 查看项目。",
+      dl: 0, dlLabel: "开发中",
+      loaders: [], version: "", tags: ["战斗", "附属"],
+      status: "开发中",
+      mcmod: null, modrinth: null,
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/sevensins-skyjudgement",
+      github: null,
+      links: []
+    },
+    {
+      key: "avaritia-shader-lib",
+      name: "无尽贪婪渲染库",
+      nameEn: "AvaritiaShaderLib",
+      icon: "https://cdn.modrinth.com/data/S4pQw9lq/7b8ac077da3e82fd2dff7b5a96f58552c6d1d2b4.png",
+      desc: "无尽贪婪渲染库，为无尽贪婪相关内容提供星空流动着色与渐变名称文字等特效支持。",
+      note: "使用 /rashader 指令配置物品渲染特效，支持 Forge 1.20.1，可在 CurseForge 与 Modrinth 下载。",
+      dl: 0, dlLabel: "前往下载",
+      loaders: ["FORGE"], version: "1.20.1", tags: ["库", "渲染"],
+      status: "开发中",
+      mcmod: null,
+      modrinth: "https://modrinth.com/mod/rashaderlib",
+      curseforge: "https://www.curseforge.com/minecraft/mc-mods/rashaderlib",
+      github: null,
+      links: []
+    },
+    {
+      key: "shooting-star-space",
+      name: "The Shooting Star Space Adition",
+      nameEn: "",
+      icon: null,
+      desc: "The Shooting Star的附属模组",
+      note: "支持 Fabric 1.21.1。",
+      dl: 0, dlLabel: "暂无下载",
+      loaders: ["FABRIC"], version: "1.21.1", tags: ["附属", "太空"],
+      status: "开发中",
+      mcmod: null, modrinth: null, curseforge: null, github: null,
+      links: []
+    },
+    {
+      key: "shooting-star-shiver",
+      name: "The Shooting Star Addition [SS-23 Shiver]",
+      nameEn: "",
+      icon: null,
+      desc: "The Shooting Star 系列附属模组（SS-23 Shiver）。",
+      note: "正在开发中，暂无下载入口。",
+      dl: 0, dlLabel: "即将上线",
+      loaders: ["FABRIC"], version: "1.21.1", tags: ["附属", "太空"],
+      status: "开发中",
+      mcmod: null, modrinth: null, curseforge: null, github: null,
+      links: []
+    }
+  ];
+
+  var PACKS = [
+    {
+      name: "终极泰坦·重生",
+      desc: "泰坦主题全新整合包，重制平衡体系，加入自研模组与精选第三方内容，打造沉浸式泰坦生存体验。",
+      tags: ["泰坦", "冒险", "战斗"], status: "",
+      links: [{ label: "发布视频", url: "https://www.bilibili.com/video/BV1MLHG6TEwR" }]
+    },
+    {
+      name: "新·终极泰坦系列",
+      desc: "双分支泰坦整合包：秘法涡流侧重魔法拓展与自动化，无尽贪婪侧重后期成长与终极装备。",
+      tags: ["泰坦", "魔法", "无尽贪婪"], status: "",
+      links: [
+        { label: "秘法涡流", url: "https://www.bilibili.com/video/BV1bGcTzHECx" },
+        { label: "无尽贪婪", url: "https://www.bilibili.com/video/BV1FnFbzaEUY" }
+      ]
+    },
+    {
+      name: "5473·终极泰坦",
+      desc: "泰坦整合包，海量内容与完整任务线，适合长期生存游玩。NeoForge 1.21.4。",
+      tags: ["泰坦", "任务", "探索"], status: "",
+      links: [{ label: "发布视频", url: "https://www.bilibili.com/video/BV1NMXSB1Em1" }]
+    },
+    {
+      name: "旧·终极泰坦",
+      desc: "早期经典泰坦整合包，泰坦、无尽贪婪、神陨之剑组合，击杀泰坦获取力量，登顶神位。",
+      tags: ["泰坦", "无尽贪婪", "怀旧"], status: "停更",
+      links: [{ label: "发布视频", url: "https://www.bilibili.com/video/BV1EewizXErc" }]
+    },
+    {
+      name: "终极泰坦",
+      desc: "初代终极泰坦整合包，奠定系列基础玩法与内容框架。Forge 1.20.1。",
+      tags: ["泰坦", "战斗", "经典"], status: "停更",
+      links: [{ label: "发布视频", url: "https://www.bilibili.com/video/BV1FKLP6SEYt" }]
+    },
+    {
+      name: "爆肝世界",
+      desc: "高难度爆肝向整合包，适合硬核玩家挑战自我极限。",
+      tags: ["硬核", "生存", "爆肝"], status: "停更",
+      links: [{ label: "发布视频", url: "https://www.bilibili.com/video/BV1BSFnzzE8t" }]
+    }
+  ];
+
+  var SERVERS = [
+    {
+      name: "方块之域", en: "Blockrealm", ver: "Paper 26.1.2",
+      desc: "原版生存拓展服务器，加入特色玩法与经济系统，稳定低延迟，适合长期生存玩家。",
+      tags: ["生存", "经济", "原版拓展"], status: "",
+      url: "https://blockrealmmc.netlify.app"
+    }
+  ];
+
+  var TOOLS = [
+    {
+      name: "下载加速",
+      nameEn: "HyperFlow",
+      desc: "下载加速工具，提升大文件下载速度。",
+      tags: ["下载", "工具"],
+      url: "https://hyperflowdl.netlify.app"
+    }
+  ];
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  /* ---- 模组卡 ---- */
+  var modGrid = document.getElementById("modGrid");
+  var MAXDL = Math.max.apply(null, MODS.filter(function (m) { return m.dl > 0; }).map(function (m) { return m.dl; }));
+
+  MODS.forEach(function (m, i) {
+    var card = el("div", "card" + (i === 0 ? " lead" : ""));
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+
+    var statusTag = "";
+    if (m.status === "停更") statusTag = '<span class="tag-status">停更</span>';
+    else if (m.status === "开发中") statusTag = '<span class="tag-wip">开发中</span>';
+
+    var iconHtml = m.icon
+      ? '<img class="icon" src="' + m.icon + '" alt="">'
+      : '<div class="icon">&#9670;</div>';
+
+    var pct = m.dl > 0 ? (m.dl / MAXDL * 100).toFixed(1) : 0;
+
+    card.innerHTML =
+      '<div class="top">' +
+        '<div style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:0">' +
+          iconHtml +
+          '<div class="name-wrap"><div class="name">' + m.name +
+            (m.nameEn ? '<span class="name-en">' + m.nameEn + '</span>' : '') +
+            statusTag +
+          '</div></div>' +
+        '</div>' +
+        '<span class="dl">' + m.dlLabel + '<small>DL</small></span>' +
+      '</div>' +
+      '<p class="txt">' + m.desc + '</p>' +
+      '<div class="bar"><i data-w="' + pct + '%"></i></div>' +
+      '<div class="tags">' +
+        m.loaders.map(function (l) { return '<span class="tag loader">' + l + '</span>'; }).join("") +
+        m.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("") +
+      '</div>';
+
+    card.addEventListener("click", function () { location.hash = "#/mod/" + m.key; });
+    card.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        location.hash = "#/mod/" + m.key;
+      }
+    });
+
+    modGrid.appendChild(card);
+  });
+
+  /* ---- 整合包 ---- */
+  var packGrid = document.getElementById("packGrid");
+  PACKS.forEach(function (p) {
+    var card = el("article", "pack");
+    var statusTag = p.status ? '<span class="tag" style="color:var(--danger);border-color:rgba(255,107,107,.3)">' + p.status + '</span>' : '';
+    var linksHtml = p.links.map(function (l) {
+      return '<a class="go" href="' + l.url + '" target="_blank" rel="noopener">' +
+        '<u>' + l.label + '</u>' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg>' +
+        '</a>';
+    }).join("");
+    card.innerHTML =
+      '<h3>' + p.name + ' ' + statusTag + '</h3>' +
+      '<p>' + p.desc + '</p>' +
+      '<div class="meta">' + p.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("") + '</div>' +
+      '<div class="go-group">' + linksHtml + '</div>';
+    packGrid.appendChild(card);
+  });
+
+  /* ---- 服务器 ---- */
+  var serverGrid = document.getElementById("serverGrid");
+  SERVERS.forEach(function (s) {
+    var card = el("article", "pack");
+    var statusTag = s.status ? '<span class="tag" style="color:var(--gold);border-color:rgba(231,169,76,.3)">' + s.status + '</span>' : '';
+    var btnHtml = s.url
+      ? '<a class="go" href="' + s.url + '" target="_blank" rel="noopener"><u>进入官网</u>' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg></a>'
+      : '<span class="go disabled"><u>敬请期待</u></span>';
+    card.innerHTML =
+      '<span class="ver mono">' + s.ver + '</span>' +
+      '<h3>' + s.name + ' <span class="en">' + s.en + '</span> ' + statusTag + '</h3>' +
+      '<p>' + s.desc + '</p>' +
+      '<div class="meta">' + s.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("") + '</div>' +
+      '<div class="go-group">' + btnHtml + '</div>';
+    serverGrid.appendChild(card);
+  });
+
+  /* ---- 小工具 ---- */
+  var toolGrid = document.getElementById("toolGrid");
+  TOOLS.forEach(function (t) {
+    var card = el("article", "pack");
+    var btnHtml = t.url
+      ? '<a class="go" href="' + t.url + '" target="_blank" rel="noopener"><u>打开工具</u>' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2FE3C4" stroke-width="2"><path d="M6 18 18 6M9 6h9v9"/></svg></a>'
+      : '<span class="go disabled"><u>敬请期待</u></span>';
+    card.innerHTML =
+      '<h3>' + t.name + (t.nameEn ? ' <span class="en">' + t.nameEn + '</span>' : '') + '</h3>' +
+      '<p>' + t.desc + '</p>' +
+      '<div class="meta">' + t.tags.map(function (x) { return '<span class="tag">' + x + '</span>'; }).join("") + '</div>' +
+      '<div class="go-group">' + btnHtml + '</div>';
+    toolGrid.appendChild(card);
+  });
+
+  /* ---- 路由 ---- */
+  var PAGES = {
+    home: "page-home",
+    mods: "page-mods",
+    detail: "page-detail",
+    packs: "page-packs",
+    servers: "page-servers",
+    tools: "page-tools",
+    pclex: "page-pclex",
+    qq: "page-qq",
+    about: "page-about"
+  };
+  var TITLES = {
+    home: "MC-TianSha",
+    mods: "模组 | MC-TianSha",
+    packs: "整合包 | MC-TianSha",
+    servers: "服务器 | MC-TianSha",
+    tools: "小工具 | MC-TianSha",
+    pclex: "PCL EX | MC-TianSha",
+    qq: "联系QQ | MC-TianSha",
+    about: "关于 | MC-TianSha",
+    detail: "模组详情 | MC-TianSha"
+  };
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var barsDone = false;
+
+  function fillBars() {
+    if (barsDone) return;
+    var bars = modGrid.querySelectorAll(".bar i");
+    Array.prototype.forEach.call(bars, function (b, i) {
+      setTimeout(function () { b.style.width = b.getAttribute("data-w"); }, 60 + i * 40);
+    });
+    barsDone = true;
+  }
+
+  function showPage(name) {
+    Object.keys(PAGES).forEach(function (k) {
+      var node = document.getElementById(PAGES[k]);
+      if (node) node.classList.toggle("active", k === name);
+    });
+    navLinks.forEach(function (a) {
+      var r = a.getAttribute("data-route");
+      a.classList.toggle("active", r === name || (name === "detail" && r === "mods"));
+    });
+    document.title = TITLES[name] || "MC-TianSha";
+    window.scrollTo(0, 0);
+    if (name === "mods") fillBars();
+    if (name === "home") { if (window.__heroStart) window.__heroStart(); }
+    else { if (window.__heroStop) window.__heroStop(); }
+  }
+
+  function fillDetail(m) {
+    var iconBox = document.getElementById("detailIcon");
+    if (m.icon) {
+      iconBox.innerHTML = '<img src="' + m.icon + '" alt="">';
+    } else {
+      iconBox.innerHTML = "&#9670;";
+    }
+    document.getElementById("detailTitle").textContent = m.name;
+    document.getElementById("detailNameEn").textContent = m.nameEn || "";
+    document.getElementById("detailDesc").textContent = m.desc + " " + m.note;
+    document.getElementById("detailDl").textContent = m.dl > 0 ? (m.dlLabel + " 次下载") : "暂无下载";
+    document.getElementById("detailLoader").textContent = m.loaders && m.loaders.length ? m.loaders.join(" / ") : "待定";
+    var verRow = document.getElementById("detailVerRow");
+    if (m.version) {
+      document.getElementById("detailVer").textContent = m.version;
+      verRow.style.display = "flex";
+    } else {
+      verRow.style.display = "none";
+      document.getElementById("detailVer").textContent = "—";
+    }
+    document.getElementById("detailTags").textContent = m.tags.join(" · ");
+    document.getElementById("detailStatus").textContent = m.status;
+    document.getElementById("detailIndex").textContent = "PROJECT / " + m.key.toUpperCase();
+
+    var wrap = document.getElementById("detailBtns");
+    wrap.innerHTML = "";
+    if (m.links && m.links.length) {
+      m.links.forEach(function (l) {
+        var cls = "dl-btn " + (l.style || "line");
+        var href = l.url.replace(/&/g, "&amp;");
+        var hint = l.hint ? '<span class="dl-hint">' + l.hint + '</span>' : "";
+        wrap.innerHTML += '<div class="dl-col"><a class="' + cls + '" href="' + href + '" target="_blank" rel="noopener">' + l.label + '</a>' + hint + '</div>';
+      });
+    }
+    if (m.mcmod) wrap.innerHTML += '<a class="dl-btn mcmod" href="' + m.mcmod + '" target="_blank" rel="noopener">MC 百科</a>';
+    if (m.modrinth) wrap.innerHTML += '<a class="dl-btn modrinth" href="' + m.modrinth + '" target="_blank" rel="noopener">Modrinth 下载</a>';
+    if (m.curseforge) wrap.innerHTML += '<a class="dl-btn curseforge" href="' + m.curseforge + '" target="_blank" rel="noopener">CurseForge 下载</a>';
+    if (m.github) wrap.innerHTML += '<a class="dl-btn github" href="' + m.github + '" target="_blank" rel="noopener">GitHub</a>';
+    wrap.innerHTML += '<a class="dl-btn outline" href="#/mods">其他模组</a>';
+  }
+
+  function route() {
+    var hash = location.hash || "#/home";
+    if (hash === "#/" || hash === "#") { showPage("home"); return; }
+    var modMatch = hash.match(/^#\/mod\/(.+)$/);
+    if (modMatch) {
+      var key = decodeURIComponent(modMatch[1]);
+      var found = null;
+      for (var i = 0; i < MODS.length; i++) { if (MODS[i].key === key) { found = MODS[i]; break; } }
+      if (found) { fillDetail(found); showPage("detail"); return; }
+      showPage("mods");
+      return;
+    }
+    var MAP = { "#/home": "home", "#/mods": "mods", "#/packs": "packs", "#/servers": "servers", "#/tools": "tools", "#/pclex": "pclex", "#/qq": "qq", "#/about": "about" };
+    showPage(MAP[hash] || "home");
+  }
+
+  window.addEventListener("hashchange", route);
+
+  /* ---- 体素岛 ---- */
+  var canvas = document.getElementById("heroCanvas");
+  window.__heroStart = function () {};
+  window.__heroStop = function () {};
+
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, dpr = 1;
+    var N = 13;
+    var cols = [];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var raf = null;
+    var running = false;
+    var t0 = performance.now();
+
+    for (var x = 0; x < N; x++) {
+      for (var z = 0; z < N; z++) {
+        var nx = x - (N - 1) / 2;
+        var nz = z - (N - 1) / 2;
+        var r = Math.sqrt(nx * nx + nz * nz);
+        var edge = Math.max(0, 1 - r / (N * 0.62));
+        var h = Math.round(
+          (Math.sin(x * 0.7 + 1.2) * Math.cos(z * 0.55) * 1.9 + Math.sin((x + z) * 0.33) * 1.1 + 2.4) * (0.4 + edge * 0.85)
+        );
+        var seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
+        cols.push({ x: nx, z: nz, h: Math.max(0, h), seed: seed });
+      }
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = canvas.getBoundingClientRect();
+      W = rect.width; H = rect.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(t) {
+      var a = reduce ? 0.6 : 0.6 + t * 0.00006;
+      var cx = W * 0.5, cy = H * 0.52;
+      var s = Math.min(W / (N * 2.05), H / (N * 1.35));
+      var ys = s * 0.34;
+      ctx.clearRect(0, 0, W, H);
+      var arr = cols.map(function (c) {
+        var xr = c.x * Math.cos(a) - c.z * Math.sin(a);
+        var zr = c.x * Math.sin(a) + c.z * Math.cos(a);
+        return { sx: cx + (xr - zr) * s, sy: cy + (xr + zr) * s * 0.5, depth: xr + zr, h: c.h, seed: c.seed };
+      });
+      arr.sort(function (p, q) { return p.depth - q.depth; });
+      arr.forEach(function (p) {
+        if (p.h === 0) return;
+        var topY = p.sy - p.h * ys;
+        var w = s * 0.98, hh = s * 0.49;
+        var acc = p.seed > 0.78;
+        ctx.beginPath();
+        ctx.moveTo(p.sx, topY - hh); ctx.lineTo(p.sx + w, topY);
+        ctx.lineTo(p.sx, topY + hh); ctx.lineTo(p.sx - w, topY);
+        ctx.closePath();
+        ctx.fillStyle = acc ? "rgba(231,169,76,.20)" : "rgba(30,42,54,.95)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(p.sx - w, topY); ctx.lineTo(p.sx, topY + hh);
+        ctx.lineTo(p.sx, p.sy + hh); ctx.lineTo(p.sx - w, p.sy);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(10,14,19,.96)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(p.sx + w, topY); ctx.lineTo(p.sx, topY + hh);
+        ctx.lineTo(p.sx, p.sy + hh); ctx.lineTo(p.sx + w, p.sy);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(18,25,33,.96)";
+        ctx.fill();
+        if (p.h >= 3) {
+          ctx.beginPath();
+          ctx.moveTo(p.sx - w, topY); ctx.lineTo(p.sx, topY - hh); ctx.lineTo(p.sx + w, topY);
+          ctx.strokeStyle = acc ? "rgba(231,169,76,.55)" : "rgba(47,227,196,.20)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      });
+      var g = ctx.createRadialGradient(cx, cy + s * 2.2, 0, cx, cy + s * 2.2, W * 0.55);
+      g.addColorStop(0, "rgba(47,227,196,.10)");
+      g.addColorStop(1, "rgba(47,227,196,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function loop(now) {
+      if (!running) { raf = null; return; }
+      draw(now - t0);
+      raf = requestAnimationFrame(loop);
+    }
+
+    resize();
+    window.addEventListener("resize", function () {
+      resize();
+      if (reduce) draw(0);
+    });
+
+    window.__heroStart = function () {
+      if (reduce) { draw(0); return; }
+      if (running) return;
+      running = true;
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    window.__heroStop = function () {
+      running = false;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    };
+
+    window.__heroStart();
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
