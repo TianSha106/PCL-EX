@@ -1,0 +1,85 @@
+<local:MyPageLeft x:Class="PCL.PageGameLinkLeft"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                  xmlns:local="clr-namespace:PCL"
+                  mc:Ignorable="d">
+    <StackPanel Orientation="Vertical" x:Name="PanItem" Margin="0,12,0,0">
+
+        <TextBlock Text="{DynamicResource GameLink.Left.Category}"
+                   Margin="13,5,5,3"
+                   Opacity="0.6" FontSize="12"
+                   x:Name="TextGameLinkCategory" />
+
+        <local:MyListItem x:Name="ItemLobby"
+                          IsScaleAnimationEnabled="False"
+                          Type="RadioBox" Tag="1"
+                          Check="PageCheck"
+                          MinPaddingRight="35" Height="36"
+                          VerticalAlignment="Top"
+                          Title="{DynamicResource GameLink.Left.Lobby}"
+                          LogoScale="0.85"
+                          SvgIcon="lucide/link-2">
+            <local:MyListItem.Buttons>
+                <x:Array Type="{x:Type local:MyIconButton}">
+                    <local:MyIconButton Tag="1"
+                                        ToolTip="{DynamicResource Common.Action.Refresh}"
+                                        ToolTipService.Placement="Right"
+                                        ToolTipService.InitialShowDelay="200"
+                                        ToolTipService.VerticalOffset="-1"
+                                        LogoScale="0.85"
+                                        Click="Refresh"
+                                        SvgIcon="lucide/refresh-cw" />
+                </x:Array>
+            </local:MyListItem.Buttons>
+        </local:MyListItem>
+
+        <local:MyListItem x:Name="ItemTerracotta"
+                          IsScaleAnimationEnabled="False"
+                          Type="RadioBox" Tag="13"
+                          Check="PageCheck"
+                          MinPaddingRight="35" Height="36"
+                          VerticalAlignment="Top"
+                          Title="{DynamicResource GameLink.Left.Terracotta}"
+                          LogoScale="0.85"
+                          SvgIcon="lucide/network">
+            <local:MyListItem.Buttons>
+                <x:Array Type="{x:Type local:MyIconButton}">
+                    <local:MyIconButton Tag="13"
+                                        ToolTip="{DynamicResource Common.Action.Refresh}"
+                                        ToolTipService.Placement="Right"
+                                        ToolTipService.InitialShowDelay="200"
+                                        ToolTipService.VerticalOffset="-1"
+                                        LogoScale="0.85"
+                                        Click="Refresh"
+                                        SvgIcon="lucide/refresh-cw" />
+                </x:Array>
+            </local:MyListItem.Buttons>
+        </local:MyListItem>
+
+        <local:MyListItem x:Name="ItemSettings"
+                          IsScaleAnimationEnabled="False"
+                          Type="RadioBox" Tag="7"
+                          Check="PageCheck"
+                          MinPaddingRight="35" Height="36"
+                          VerticalAlignment="Top"
+                          Title="{DynamicResource GameLink.Left.Settings}"
+                          LogoScale="0.9"
+                          SvgIcon="lucide/bubbles">
+            <local:MyListItem.Buttons>
+                <x:Array Type="{x:Type local:MyIconButton}">
+                    <local:MyIconButton Tag="7"
+                                        ToolTip="{DynamicResource Common.Action.Initialize}"
+                                        ToolTipService.Placement="Right"
+                                        ToolTipService.InitialShowDelay="200"
+                                        ToolTipService.VerticalOffset="-1"
+                                        Click="Refresh"
+                                        SvgIcon="lucide/rotate-ccw"
+                                        LogoScale="0.9" />
+                </x:Array>
+            </local:MyListItem.Buttons>
+        </local:MyListItem>
+
+    </StackPanel>
+</local:MyPageLeft>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCL EX — 基于 PCL 的 Minecraft 启动器</title>
+<meta name="description" content="PCL EX（Plain Craft Launcher EX）是基于 PCL 与 PCL CE 二次开发的 Minecraft 启动器，提供模组关系分析、陶瓦联机、优化模组一键下载等功能。">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#121a33; --fg:#eef2ff; --muted:#a7b0cc;
+    --acc:#4f8cff; --acc2:#7cc4ff; --line:rgba(255,255,255,.10);
+    --card:rgba(255,255,255,.055); --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 620px at 12% -8%, #1c3d8f 0%, transparent 62%),
+      radial-gradient(900px 560px at 92% 4%, #0e6a8a 0%, transparent 58%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    color:var(--fg); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.65; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--acc2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header.hero{padding:84px 0 46px;text-align:center}
+  .logo{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.45);border:1px solid var(--line)}
+  h1{font-size:44px;line-height:1.15;margin:22px 0 8px;letter-spacing:.5px}
+  .tag{color:var(--muted);font-size:17px;margin:0 auto;max-width:640px}
+  .ver{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:5px 13px;border:1px solid var(--line);
+       border-radius:999px;background:var(--card);font-size:13px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#49d17d;box-shadow:0 0 10px #49d17d}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:30px 0 6px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:12px;font-weight:650;font-size:16px;
+       border:1px solid var(--line);transition:transform .16s ease, box-shadow .16s ease, background .16s ease}
+  .btn:hover{transform:translateY(-2px);text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--acc),#2f6fe0);color:#fff;box-shadow:0 12px 28px rgba(79,140,255,.34)}
+  .btn-primary:hover{box-shadow:0 16px 34px rgba(79,140,255,.46)}
+  .btn-ghost{background:var(--card);color:var(--fg)}
+  .pwd{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:6px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  section{padding:34px 0}
+  h2{font-size:24px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:4px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--acc2),var(--acc))}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;
+        backdrop-filter:blur(8px);transition:transform .18s ease,border-color .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:rgba(124,196,255,.38)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:rgba(255,255,255,.06);font-weight:650}
+  tr:last-child td{border-bottom:none}
+  code,pre{font-family:ui-monospace,Consolas,monospace}
+  pre{background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;color:#d7e3ff}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 46px;color:var(--muted);font-size:14px;text-align:center}
+  footer a{color:var(--muted)}
+  .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+  @media (max-width:560px){ h1{font-size:33px} header.hero{padding-top:56px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="icon.png" alt="PCL EX Logo">
+    <h1>PCL EX</h1>
+    <p class="tag">基于 PCL 与 PCL CE 二次开发的 Minecraft 启动器。<br>模组关系分析、陶瓦联机、辅助优化模组一键安装，以及一整套可自由定制的界面。</p>
+    <div class="ver"><span class="dot"></span> 当前版本 3.01.1 (3.01.1.0) · Windows x64 / ARM64</div>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">☁️ 蓝奏云下载</a>
+      <a class="btn btn-ghost" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">⬇️ GitHub Releases</a>
+      <a class="btn btn-ghost" href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">⭐ 查看源码</a>
+    </div>
+    <p class="note">蓝奏云访问密码：<span class="pwd">pclex</span>　·　下载后直接运行 <code>PCL-EX_release_x64.exe</code>，无需安装</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>主要特性</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🧩 模组关系</h3>
+        <p>解析 Fabric / Quilt / Forge / NeoForge 的模组元数据，递归展开内嵌模组，按「前置 / 可选前置 / 不兼容 / 内嵌」分组展示；缺少前置时一键跳到启动器内的下载页。</p>
+      </div>
+      <div class="card">
+        <h3>⚡ 辅助优化模组</h3>
+        <p>选择 Forge、NeoForge 或 Fabric 后自动补装对应的优化模组（Sodium、Iris、Embeddium、Oculus、Tweakerge 等），按加载器精确分组，镜像不可用时自动回落。</p>
+      </div>
+      <div class="card">
+        <h3>🌐 陶瓦联机</h3>
+        <p>联机侧边栏内置陶瓦联机：填入大厅编号即可加入，也可以直接创建房间并生成编号分享给朋友。</p>
+      </div>
+      <div class="card">
+        <h3>🎨 玻璃 / 磨砂外观</h3>
+        <p>按钮与卡片可整体切换为玻璃或磨砂质感，全局生效；配合背景模糊和壁纸，界面观感随手可调。</p>
+      </div>
+      <div class="card">
+        <h3>✨ 页面切换动画</h3>
+        <p>「默认」保留原版轻量上浮，「丝滑」则是从右下角飞入并渐显，切换页面更连贯。</p>
+      </div>
+      <div class="card">
+        <h3>🖼️ 哲风壁纸</h3>
+        <p>重做为卡片网格，支持名称搜索、主题筛选与分页加载，下载优先取原图并直接设为启动器背景。</p>
+      </div>
+      <div class="card">
+        <h3>🔤 字体搜索</h3>
+        <p>字体列表可按键名筛选，界面字体与 MOTD 字体共用同一套搜索，不再翻长列表。</p>
+      </div>
+      <div class="card">
+        <h3>🔄 GitHub 更新</h3>
+        <p>更新源改为 GitHub Releases，发版后自动提示新版本；修复版本号前导零导致的更新检查失败。</p>
+      </div>
+      <div class="card">
+        <h3>👤 直接离线登录</h3>
+        <p>创建游戏档案时可直接选择离线或第三方登录，不必先登录一次正版账号。</p>
+      </div>
+      <div class="card">
+        <h3>🧭 与 PCL CE 共存</h3>
+        <p>本地数据、缓存与单实例锁使用独立目录，PCL EX 与 PCL CE 可以同时打开，互不干扰。</p>
+      </div>
+      <div class="card">
+        <h3>🌍 多语言</h3>
+        <p>内置简体中文、繁體中文、English、Français、日本語。</p>
+      </div>
+      <div class="card">
+        <h3>📦 一键下载版本</h3>
+        <p>下载页支持版本号搜索；「开始下载」始终居中，辅助模组按钮按加载器出现，不再遮挡主按钮。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>下载与运行</h2>
+    <table>
+      <tr><th>项目</th><th>说明</th></tr>
+      <tr><td>蓝奏云</td><td><a href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">tiansha106.lanzouw.com/b014xrmvch</a>　密码 <span class="pwd">pclex</span></td></tr>
+      <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">Releases</a> 中的 <code>PCL-EX_release_x64.exe</code></td></tr>
+      <tr><td>系统要求</td><td>Windows 10 1809 (17763) 或更高，x64 / ARM64</td></tr>
+      <tr><td>安装方式</td><td>单文件绿色版，放到任意目录双击运行即可</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>从源码构建</h2>
+    <pre><code>git clone https://github.com/TianSha106/PCL-EX.git
+cd PCL-EX
+dotnet publish "Plain Craft Launcher 2/Plain Craft Launcher 2.csproj" ^
+  -c Release -r win-x64 --self-contained true ^
+  -p:PublishSingleFile=true -p:PublishReadyToRun=false</code></pre>
+    <p class="note">需要 .NET 10 SDK。ARM64 平台把 <code>win-x64</code> 换成 <code>win-arm64</code>。</p>
+  </section>
+
+  <section>
+    <h2>协议</h2>
+    <p class="note">
+      本项目新增与修改的代码以 <a href="https://github.com/TianSha106/PCL-EX/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a> 分发；
+      <code>Plain Craft Launcher 2/</code> 目录中源自上游 PCL 的代码仍遵循其自带的
+      <a href="https://github.com/TianSha106/PCL-EX/blob/main/Plain%20Craft%20Launcher%202/LICENCE" target="_blank" rel="noopener">《PCL 分发有限许可》</a>。
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/TianSha106/PCL-EX/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/Meloong-Git/PCL" target="_blank" rel="noopener">上游 PCL</a>
+      <a href="https://github.com/PCL-Community/PCL2-CE" target="_blank" rel="noopener">PCL CE</a>
+      <a href="https://haowallpaper.com" target="_blank" rel="noopener">哲风壁纸</a>
+    </div>
+    <div>PCL EX · Plain Craft Launcher EX · 由 TianSha 开发与维护</div>
+    <div style="margin-top:6px;font-size:12.5px">本项目与 Mojang Studios、Microsoft 无隶属关系。Minecraft 是 Mojang Studios 的商标。</div>
+  </div>
+</footer>
+
+</body>
+</html>

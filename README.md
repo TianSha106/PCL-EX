@@ -1,2 +1,104 @@
-# Plain-Craft-Launcher-Extend-Xtra
-The sourse code of PCL-EX，code by DeepSeek-V4.1-Flash。 
+**简体中文** | [English](README-EN.md) | [繁體中文](README-ZH_TW.md)
+
+<div align="center">
+
+<img src="Plain Craft Launcher 2/Images/icon.png" alt="Logo" width="96" height="96">
+
+# PCL EX
+
+[![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
+![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
+![GitHub Downloads](https://img.shields.io/github/downloads/TianSha106/PCL-EX/total?style=for-the-badge&labelColor=444444&color=2ea44f)
+
+**当前版本：3.01.1（3.01.1.0）**
+
+[⬇️ 下载 PCL EX](https://github.com/TianSha106/PCL-EX/releases/latest) ｜
+[☁️ 蓝奏云下载](https://tiansha106.lanzouw.com/b014xrmvch)（密码：`pclex`） ｜
+[🌐 项目主页](https://tiansha106.github.io/PCL-EX/)
+
+[提交问题](https://github.com/TianSha106/PCL-EX/issues) ｜
+[上游项目 PCL](https://github.com/Meloong-Git/PCL) ｜
+[PCL 社区版 PCL CE](https://github.com/PCL-Community/PCL2-CE)
+
+</div>
+
+## 📖 简介
+
+PCL EX（Plain Craft Launcher EX）是基于 [PCL](https://github.com/Meloong-Git/PCL) 与 [PCL CE](https://github.com/PCL-Community/PCL2-CE) 二次开发的独立版本，在保留原版完整功能的基础上，补齐了一些上游尚未提供的功能，并针对日常使用做了体验上的改造。
+
+PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](https://github.com/TianSha106/PCL-EX/issues)反馈。
+
+**交流群：** [599620549](https://qm.qq.com/q/PNQA4Md8wc)
+
+## ✨ 相对上游的主要改动
+
+### 模组
+
+- **模组关系（Jar-in-Jar）**：解析 `fabric.mod.json` / `quilt.mod.json` / `mods.toml` / `mcmod.info`，递归展开内嵌模组，列出前置（含版本范围与是否已安装）、可选前置、不兼容项与内嵌结构；缺少前置且能在 Modrinth 找到时，可直接跳到启动器内的模组下载页。
+- **辅助优化模组一键下载**：选择 Forge / NeoForge / Fabric 后可自动补装对应的优化与辅助模组建（Sodium、Iris、Embeddium、Oculus、Tweakerge、MaFgLib、MaLiLib、Tweakeroo、Zume 等），并按加载器精确分组；镜像不可用时自动回落。
+- **模组加载器列表**：修复 Quilt 版本列表获取失败，官方源与 BMCLAPI 双源。
+
+### 联机
+
+- **陶瓦联机（Terracotta）**：联机大厅侧边栏新增「陶瓦联机」，支持加入陶瓦大厅编号，也能**直接创建房间**并生成编号分享给朋友。
+- 修复未配置联机服务器时反复弹出红色报错的问题。
+
+### 界面与个性化
+
+- **玻璃 / 磨砂外观**：按钮与卡片整体切换为玻璃（半透明）或磨砂（不透明浅底）风格，全局生效。
+- **页面切换动画**：可在「默认」（原版轻量上浮）与「丝滑」（右下角飞入 + 渐显）之间切换。
+- **哲风壁纸**：重做为卡片网格浏览，支持名称搜索、主题筛选、分页加载，下载优先取原图。
+- **字体设置**：支持按名称搜索字体，一键筛选界面字体与 MOTD 字体。
+- 「开始下载」按钮始终居中，辅助模组按钮不再把主按钮挤到一边。
+
+### 其它
+
+- **更新**：改用 GitHub Releases 作为更新源，发版后自动提示新版本；修复因版本号前导零导致「无法获取最新版本信息」的问题。
+- **登录**：创建档案时可直接选择离线登录或第三方登录，不必先登录一次正版账号。
+- **多语言**：内置简体中文、繁體中文、English、Français、日本語。
+- **可与 PCL CE 同时运行**：本地数据、缓存与单实例锁使用独立目录，两个启动器可同时打开。
+- **图标**：小图标为 EX 标志，中/大图标显示完整 Logo。
+
+## 💻 支持平台
+
+| 操作系统 | 支持情况 | 环境要求 |
+| --- | --- | --- |
+| Windows 10 1809 (17763) 或更高 | ✅ 完整支持 | .NET 10 Desktop Runtime |
+| Windows 8 – Windows 10 1809 | ⚠️ 理论可用，社区支持 | .NET 10 Desktop Runtime |
+| Windows 7 或更低 | ❌ 不支持 | / |
+| macOS / Linux | ⚠️ 仅可交叉编译 | .NET 10 SDK |
+
+## 🛠️ 构建
+
+```bash
+git clone https://github.com/TianSha106/PCL-EX.git
+cd PCL-EX
+dotnet publish "Plain Craft Launcher 2/Plain Craft Launcher 2.csproj" \
+  -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:PublishReadyToRun=false
+```
+
+产物位于 `Plain Craft Launcher 2/bin/Release/net10.0-windows/win-x64/publish/`。
+
+需要 .NET 10 SDK；ARM64 平台把 `-r win-x64` 换成 `-r win-arm64` 即可。
+
+## 🔒 许可证
+
+- 本项目新增与修改的代码以 [Apache License 2.0](LICENSE) 分发。
+- `Plain Craft Launcher 2/` 目录中源自上游 PCL 的代码仍遵循其自带的 [《PCL 分发有限许可》](Plain%20Craft%20Launcher%202/LICENCE)；本项目不对该部分重新授权。
+
+## ❤️ 鸣谢
+
+- [PCL](https://github.com/Meloong-Git/PCL)（龙腾猫跃）与 [PCL CE 社区版](https://github.com/PCL-Community/PCL2-CE)：本项目的基础。
+- [EasyTier](https://github.com/EasyTier/EasyTier) 与陶瓦联机：联机能力。
+- [Modrinth](https://modrinth.com/)、[BMCLAPI](https://bmclapi2.bangbang93.com/)：模组与版本数据。
+- [哲风壁纸](https://haowallpaper.com)：壁纸来源。
+- 以及所有为 PCL 生态做出贡献的开发者。
+
+---
+
+<div align="center">
+
+如果这个项目对你有帮助，欢迎点一个 ⭐ Star。
+
+</div>

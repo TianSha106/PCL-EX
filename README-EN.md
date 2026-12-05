@@ -1,0 +1,65 @@
+[简体中文](README.md) | **English** | [繁體中文](README-ZH_TW.md)
+
+<div align="center">
+
+<img src="Plain Craft Launcher 2/Images/icon.png" alt="Logo" width="96" height="96">
+
+# PCL EX
+
+[![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
+![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
+
+**Version 3.01.1 (3.01.1.0)**
+
+[⬇️ Download](https://github.com/TianSha106/PCL-EX/releases/latest) ｜
+[☁️ Lanzou Cloud](https://tiansha106.lanzouw.com/b014xrmvch) (password: `pclex`) ｜
+[🌐 Website](https://tiansha106.github.io/PCL-EX/)
+
+</div>
+
+## Introduction
+
+PCL EX (Plain Craft Launcher EX) is an independent fork built on top of [PCL](https://github.com/Meloong-Git/PCL) and [PCL CE](https://github.com/PCL-Community/PCL2-CE). It keeps the full feature set of upstream and adds features and quality-of-life improvements.
+
+Version numbers do not strictly match upstream. Please report issues in [this repository](https://github.com/TianSha106/PCL-EX/issues).
+
+## Highlights
+
+- **Mod relations (Jar-in-Jar)** — parses `fabric.mod.json` / `quilt.mod.json` / `mods.toml` / `mcmod.info`, expands embedded mods recursively, and lists required/optional dependencies, conflicts and embedded structure. Missing dependencies can jump straight to the in-launcher Modrinth download page.
+- **One-click optimization mods** — after choosing Forge / NeoForge / Fabric, downloads the matching Sodium / Iris / Embeddium / Oculus / Tweakerge / MaFgLib / MaLiLib / Tweakeroo / Zume set, grouped by loader, with mirror fallback.
+- **Quilt loader list fixed** — official meta plus BMCLAPI mirror.
+- **Terracotta multiplayer** — join Terracotta lobby codes and create your own room from the launcher.
+- **Glass / frosted appearance** — applies to buttons and cards globally.
+- **Page transition animation** — `Default` (original soft rise) or `Smooth` (fly in from bottom-right with fade).
+- **Haowallpaper browsing** — card grid with name search, theme filter, paging, original image download.
+- **Font search** — filter UI & MOTD fonts by name.
+- **Updates via GitHub Releases**, with the invalid-semver bug fixed.
+- **Login** — offline or third-party profiles can be created without a Microsoft account first.
+- **i18n** — Simplified Chinese, Traditional Chinese, English, Français, 日本語.
+- **Runs alongside PCL CE** — separate local data, cache and single-instance lock.
+
+## Platforms
+
+| OS | Status | Requirement |
+| --- | --- | --- |
+| Windows 10 1809 (17763)+ | ✅ Full support | .NET 10 Desktop Runtime |
+| Windows 8 – 10 1809 | ⚠️ Community support | .NET 10 Desktop Runtime |
+| Windows 7 or lower | ❌ Not supported | / |
+| macOS / Linux | ⚠️ Cross-compile only | .NET 10 SDK |
+
+## Build
+
+```bash
+dotnet publish "Plain Craft Launcher 2/Plain Craft Launcher 2.csproj" \
+  -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:PublishReadyToRun=false
+```
+
+## License
+
+- Code added or modified by this project is licensed under the [Apache License 2.0](LICENSE).
+- Code under `Plain Craft Launcher 2/` that originates from upstream PCL remains under its own [PCL Distribution Limited License](Plain%20Craft%20Launcher%202/LICENCE).
+
+## Credits
+
+PCL (龙腾猫跃), PCL CE, EasyTier, Modrinth, BMCLAPI, Haowallpaper and all contributors of the PCL ecosystem.
