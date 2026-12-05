@@ -15,7 +15,7 @@
 [⬇️ 下载 PCL EX](https://github.com/TianSha106/PCL-EX/releases/latest) ｜
 [☁️ 蓝奏云下载](https://tiansha106.lanzouw.com/b014xrmvch)（密码：`pclex`） ｜
 [🌐 项目主页](https://tiansha106.github.io/PCL-EX/) ｜
-[🏠 作者主页](https://tiansha106.github.io/PCL-EX/portfolio.html)
+[🏠 作者主页](https://tiansha106.github.io/)
 
 [提交问题](https://github.com/TianSha106/PCL-EX/issues) ｜
 [上游项目 PCL](https://github.com/Meloong-Git/PCL) ｜
