@@ -29,7 +29,7 @@ PCL EX（Plain Craft Launcher EX）是基于 [PCL](https://github.com/Meloong-Gi
 
 PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](https://github.com/TianSha106/PCL-EX/issues)反馈。
 
-**交流群：** [599620549](https://qm.qq.com/q/PNQA4Md8wc)
+**交流群：** [1134555714](https://qm.qq.com/q/xNmL7ocjxQ)
 
 ## ✨ 相对上游的主要改动
 
