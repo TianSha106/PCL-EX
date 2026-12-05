@@ -2,170 +2,369 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PCL EX — 基于 PCL 的 Minecraft 启动器</title>
-<meta name="description" content="PCL EX（Plain Craft Launcher EX）是基于 PCL 与 PCL CE 二次开发的 Minecraft 启动器，提供模组关系分析、陶瓦联机、优化模组一键下载等功能。">
-<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCL EX — 比 PCL CE 多一点</title>
+<meta name="description" content="PCL EX 是基于 PCL CE 二次开发的 Minecraft 启动器：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画，单文件绿色版，可与 PCL CE 共存。">
+<meta name="theme-color" content="#1d6cf5">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
   :root{
-    --bg:#0b1020; --bg2:#121a33; --fg:#eef2ff; --muted:#a7b0cc;
-    --acc:#4f8cff; --acc2:#7cc4ff; --line:rgba(255,255,255,.10);
-    --card:rgba(255,255,255,.055); --radius:16px;
+    --blue:#1d6cf5;
+    --blue-deep:#0b3ea8;
+    --blue-soft:#579bff;
+    --ink:#0a1a33;
+    --ink-dim:#41597a;
+    --ink-faint:#7c92b0;
+    --card:rgba(255,255,255,.62);
+    --card-line:rgba(29,108,245,.16);
+    --radius:18px;
+    --shadow:0 18px 50px -22px rgba(11,62,168,.45);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    background:
-      radial-gradient(1100px 620px at 12% -8%, #1c3d8f 0%, transparent 62%),
-      radial-gradient(900px 560px at 92% 4%, #0e6a8a 0%, transparent 58%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-    color:var(--fg); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-    line-height:1.65; min-height:100vh; -webkit-font-smoothing:antialiased;
+    margin:0;color:var(--ink);background:#eef6ff;
+    font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  a{color:var(--acc2);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-  header.hero{padding:84px 0 46px;text-align:center}
-  .logo{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.45);border:1px solid var(--line)}
-  h1{font-size:44px;line-height:1.15;margin:22px 0 8px;letter-spacing:.5px}
-  .tag{color:var(--muted);font-size:17px;margin:0 auto;max-width:640px}
-  .ver{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:5px 13px;border:1px solid var(--line);
-       border-radius:999px;background:var(--card);font-size:13px;color:var(--muted)}
-  .dot{width:8px;height:8px;border-radius:50%;background:#49d17d;box-shadow:0 0 10px #49d17d}
-  .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:30px 0 6px}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:12px;font-weight:650;font-size:16px;
-       border:1px solid var(--line);transition:transform .16s ease, box-shadow .16s ease, background .16s ease}
-  .btn:hover{transform:translateY(-2px);text-decoration:none}
-  .btn-primary{background:linear-gradient(135deg,var(--acc),#2f6fe0);color:#fff;box-shadow:0 12px 28px rgba(79,140,255,.34)}
-  .btn-primary:hover{box-shadow:0 16px 34px rgba(79,140,255,.46)}
-  .btn-ghost{background:var(--card);color:var(--fg)}
-  .pwd{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:6px}
-  .note{color:var(--muted);font-size:13px;margin-top:14px}
-  section{padding:34px 0}
-  h2{font-size:24px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
-  h2::before{content:"";width:4px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--acc2),var(--acc))}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;
-        backdrop-filter:blur(8px);transition:transform .18s ease,border-color .18s ease}
-  .card:hover{transform:translateY(-3px);border-color:rgba(124,196,255,.38)}
-  .card h3{margin:0 0 8px;font-size:17px}
-  .card p{margin:0;color:var(--muted);font-size:14.5px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
-  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
-  th{background:rgba(255,255,255,.06);font-weight:650}
-  tr:last-child td{border-bottom:none}
-  code,pre{font-family:ui-monospace,Consolas,monospace}
-  pre{background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;color:#d7e3ff}
-  footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 46px;color:var(--muted);font-size:14px;text-align:center}
-  footer a{color:var(--muted)}
-  .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
-  @media (max-width:560px){ h1{font-size:33px} header.hero{padding-top:56px} }
+  /* ==== 不断变化的蓝白渐变背景 ==== */
+  .bg{position:fixed;inset:-20%;z-index:-3;
+    background:linear-gradient(125deg,#ffffff 0%,#e8f2ff 22%,#cfe3ff 42%,#ffffff 62%,#dbeafe 80%,#ffffff 100%);
+    background-size:340% 340%;animation:bgFlow 26s ease-in-out infinite;
+    filter:saturate(1.05);
+  }
+  @keyframes bgFlow{
+    0%{background-position:0% 50%}
+    25%{background-position:60% 30%}
+    50%{background-position:100% 60%}
+    75%{background-position:35% 85%}
+    100%{background-position:0% 50%}
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-2;opacity:.55;pointer-events:none;
+    animation:float 18s ease-in-out infinite}
+  .orb.a{width:46vw;height:46vw;left:-12vw;top:-10vw;background:radial-gradient(circle at 35% 35%,#8fc0ff,#1d6cf5 70%,transparent 72%)}
+  .orb.b{width:38vw;height:38vw;right:-10vw;top:22vh;background:radial-gradient(circle at 60% 40%,#ffffff,#7db3ff 60%,transparent 70%);animation-delay:-6s}
+  .orb.c{width:34vw;height:34vw;left:22vw;bottom:-14vw;background:radial-gradient(circle at 50% 50%,#c7e0ff,#2f7cf6 65%,transparent 70%);animation-delay:-11s}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(4vw,-3vh,0) scale(1.08)}66%{transform:translate3d(-3vw,4vh,0) scale(.96)}}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.25;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+  .mono{font-family:ui-monospace,"Cascadia Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+
+  /* ==== 顶栏 ==== */
+  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(255,255,255,.55);
+    border-bottom:1px solid rgba(29,108,245,.12)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+  .brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 6px 16px -8px rgba(11,62,168,.8)}
+  .nav nav{display:flex;gap:4px}
+  .nav nav a{font-size:14px;color:var(--ink-dim);padding:8px 12px;border-radius:10px;text-decoration:none;transition:.22s}
+  .nav nav a:hover{color:var(--blue);background:rgba(29,108,245,.08)}
+  .cta{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:11px;
+    background:linear-gradient(135deg,#2f7cf6,#0b3ea8);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;
+    box-shadow:0 12px 26px -12px rgba(11,62,168,.9);transition:transform .2s,box-shadow .2s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(11,62,168,.95)}
+
+  /* ==== Hero ==== */
+  .hero{padding:78px 0 40px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--blue);font-weight:700;margin-bottom:16px}
+  .kicker i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(29,108,245,.18);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(29,108,245,0)}}
+  h1{margin:0;font-size:clamp(42px,7.6vw,74px);line-height:1.02;letter-spacing:-.045em;font-weight:900}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#1d6cf5,#63a4ff 40%,#0b3ea8 75%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% 100%;animation:shine 7s linear infinite}
+  @keyframes shine{to{background-position:200% 0}}
+  .lede{margin:18px 0 0;color:var(--ink-dim);font-size:16.5px;max-width:38em}
+  .hero-acts{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 22px;border-radius:14px;text-decoration:none;
+    font-weight:750;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn.primary{background:linear-gradient(135deg,#2f7cf6,#0b3ea8);color:#fff;box-shadow:0 20px 40px -18px rgba(11,62,168,.95)}
+  .btn.primary:hover{transform:translateY(-3px)}
+  .btn.ghost{background:rgba(255,255,255,.72);color:var(--blue-deep);border:1px solid rgba(29,108,245,.24);backdrop-filter:blur(8px)}
+  .btn.ghost:hover{background:#fff;transform:translateY(-3px)}
+  .hero-note{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+  .hero-note code{background:rgba(29,108,245,.1);color:var(--blue-deep);padding:2px 6px;border-radius:6px}
+
+  /* 图标舞台 */
+  .stage{position:relative;display:grid;place-items:center;min-height:300px}
+  .stage img{width:min(58%,220px);border-radius:26px;position:relative;z-index:2;
+    box-shadow:0 40px 70px -30px rgba(11,62,168,.85);animation:hover3d 7s ease-in-out infinite}
+  @keyframes hover3d{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+  .ring{position:absolute;border-radius:50%;border:1px dashed rgba(29,108,245,.35);animation:spin 22s linear infinite}
+  .ring.r1{width:250px;height:250px}
+  .ring.r2{width:330px;height:330px;border-style:solid;border-color:rgba(29,108,245,.14);animation-duration:34s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .chip{position:absolute;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.85);
+    color:var(--blue-deep);border:1px solid rgba(29,108,245,.2);box-shadow:0 12px 26px -18px rgba(11,62,168,.9);z-index:3;
+    animation:bob 5.5s ease-in-out infinite}
+  .chip.c1{top:8%;left:2%}
+  .chip.c2{bottom:14%;right:0;animation-delay:-2s}
+  .chip.c3{bottom:6%;left:8%;animation-delay:-3.6s}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+
+  /* 滚动字幕 */
+  .marquee{margin:26px 0 0;border-block:1px solid rgba(29,108,245,.14);background:rgba(255,255,255,.42);overflow:hidden}
+  .marquee div{display:flex;gap:38px;width:max-content;padding:12px 0;animation:scrollX 30s linear infinite;font-size:12.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--blue-deep);font-weight:700}
+  .marquee span{opacity:.75}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+
+  /* ==== 通用区块 ==== */
+  section{padding:64px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .sec-head h2{margin:0;font-size:clamp(26px,4.6vw,38px);letter-spacing:-.03em;font-weight:850}
+  .sec-head .tag{font-size:12px;color:var(--blue);letter-spacing:.16em;text-transform:uppercase;font-weight:750}
+  .sec-desc{margin:10px 0 30px;color:var(--ink-dim);max-width:62ch;font-size:15px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+  .card{position:relative;padding:22px 20px 20px;border-radius:var(--radius);background:var(--card);
+    border:1px solid var(--card-line);backdrop-filter:blur(14px);box-shadow:var(--shadow);overflow:hidden;
+    transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;will-change:transform}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(29,108,245,.55),rgba(255,255,255,0),rgba(99,164,255,.5));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .28s}
+  .card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 30px 60px -28px rgba(11,62,168,.6)}
+  .card:hover::before{opacity:1}
+  .card .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:14px;
+    background:linear-gradient(135deg,#e6f0ff,#c9ddff);box-shadow:inset 0 0 0 1px rgba(29,108,245,.15);transition:transform .3s}
+  .card:hover .ico{transform:rotate(-6deg) scale(1.06)}
+  .card h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--ink-dim);font-size:14.2px}
+  .card .badge{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:#fff;background:linear-gradient(135deg,#2f7cf6,#0b3ea8);padding:3px 8px;border-radius:999px;opacity:.92}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* 版本条 */
+  .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:6px}
+  .stat{padding:18px 18px;border-radius:16px;background:rgba(255,255,255,.66);border:1px solid var(--card-line);backdrop-filter:blur(10px)}
+  .stat b{display:block;font-size:24px;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--ink-faint)}
+
+  /* 下载表 */
+  .table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;
+    background:rgba(255,255,255,.7);border:1px solid var(--card-line);backdrop-filter:blur(10px);font-size:14.5px}
+  .table th,.table td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(29,108,245,.1)}
+  .table th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:750}
+  .table tr:last-child td{border-bottom:none}
+  .table a{color:var(--blue);text-decoration:none;font-weight:650}
+  .table a:hover{text-decoration:underline}
+
+  pre{background:#06122b;color:#d8e6ff;padding:18px 18px;border-radius:16px;overflow:auto;font-size:13px;line-height:1.7;
+    box-shadow:0 22px 44px -26px rgba(6,18,43,.9)}
+  pre .c{color:#7c92b0}
+
+  .note{font-size:13px;color:var(--ink-faint)}
+  footer{padding:44px 0 60px;border-top:1px solid rgba(29,108,245,.14);background:rgba(255,255,255,.42)}
+  footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
+  footer a{color:var(--blue-deep);text-decoration:none;font-size:13.5px;font-weight:650}
+  footer a:hover{text-decoration:underline}
+  footer .small{font-size:12.5px;color:var(--ink-faint)}
+
+  /* 鼠标光晕 */
+  .cursor{position:fixed;width:330px;height:330px;border-radius:50%;pointer-events:none;z-index:0;opacity:.42;
+    background:radial-gradient(circle,rgba(29,108,245,.30),transparent 62%);transform:translate(-50%,-50%);
+    transition:opacity .4s;mix-blend-mode:multiply}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="bg"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
 
-<header class="hero">
-  <div class="wrap">
-    <img class="logo" src="icon.png" alt="PCL EX Logo">
-    <h1>PCL EX</h1>
-    <p class="tag">基于 PCL 与 PCL CE 二次开发的 Minecraft 启动器。<br>模组关系分析、陶瓦联机、辅助优化模组一键安装，以及一整套可自由定制的界面。</p>
-    <div class="ver"><span class="dot"></span> 当前版本 3.01.1 (3.01.1.0) · Windows x64 / ARM64</div>
-
-    <div class="cta">
-      <a class="btn btn-primary" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">☁️ 蓝奏云下载</a>
-      <a class="btn btn-ghost" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">⬇️ GitHub Releases</a>
-      <a class="btn btn-ghost" href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">⭐ 查看源码</a>
-    </div>
-    <p class="note">蓝奏云访问密码：<span class="pwd">pclex</span>　·　下载后直接运行 <code>PCL-EX_release_x64.exe</code>，无需安装</p>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="icon.png" alt="PCL EX">PCL EX</a>
+    <nav>
+      <a href="#only">独有功能</a>
+      <a href="#download">下载</a>
+      <a href="#build">构建</a>
+      <a href="#license">协议</a>
+    </nav>
+    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">获取 3.01.1 ↗</a>
   </div>
 </header>
 
-<main class="wrap">
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><i></i>PCLEX · FORKED FROM PCL CE</div>
+        <h1>比 PCL CE <em>多一点</em><br>的那部分。</h1>
+        <p class="lede">PCL EX 在原版 PCL CE 之上，只做它没有的东西：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画。单文件绿色版，能和 PCL CE 同时开着。</p>
+        <div class="hero-acts">
+          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
+          <a class="btn ghost" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">☁︎ 蓝奏云（密码 pclex）</a>
+        </div>
+        <p class="hero-note">当前版本 <b>3.01.1</b>（3.01.1.0）· Windows x64 / ARM64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code></p>
+      </div>
+      <div class="stage">
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <img src="icon.png" alt="PCL EX 图标">
+        <span class="chip c1">陶瓦联机</span>
+        <span class="chip c2">玻璃外观</span>
+        <span class="chip c3">一键优化模组</span>
+      </div>
+    </div>
+  </div>
 
-  <section>
-    <h2>主要特性</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>🧩 模组关系</h3>
-        <p>解析 Fabric / Quilt / Forge / NeoForge 的模组元数据，递归展开内嵌模组，按「前置 / 可选前置 / 不兼容 / 内嵌」分组展示；缺少前置时一键跳到启动器内的下载页。</p>
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>Terracotta</span><span>·</span><span>Optimization Mods</span><span>·</span><span>Jar-in-Jar</span><span>·</span><span>HaoWallpaper</span><span>·</span><span>Glass UI</span><span>·</span><span>Sidebar Animations</span><span>·</span><span>Font Search</span><span>·</span><span>Coexist with PCL CE</span><span>·</span>
+      <span>Terracotta</span><span>·</span><span>Optimization Mods</span><span>·</span><span>Jar-in-Jar</span><span>·</span><span>HaoWallpaper</span><span>·</span><span>Glass UI</span><span>·</span><span>Sidebar Animations</span><span>·</span><span>Font Search</span><span>·</span><span>Coexist with PCL CE</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- 独有功能 -->
+  <section id="only">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="tag">Only in PCL EX</div>
+          <h2>只介绍 PCL EX 独有的</h2>
+        </div>
       </div>
-      <div class="card">
-        <h3>⚡ 辅助优化模组</h3>
-        <p>选择 Forge、NeoForge 或 Fabric 后自动补装对应的优化模组（Sodium、Iris、Embeddium、Oculus、Tweakerge 等），按加载器精确分组，镜像不可用时自动回落。</p>
-      </div>
-      <div class="card">
-        <h3>🌐 陶瓦联机</h3>
-        <p>联机侧边栏内置陶瓦联机：填入大厅编号即可加入，也可以直接创建房间并生成编号分享给朋友。</p>
-      </div>
-      <div class="card">
-        <h3>🎨 玻璃 / 磨砂外观</h3>
-        <p>按钮与卡片可整体切换为玻璃或磨砂质感，全局生效；配合背景模糊和壁纸，界面观感随手可调。</p>
-      </div>
-      <div class="card">
-        <h3>✨ 页面切换动画</h3>
-        <p>「默认」保留原版轻量上浮，「丝滑」则是从右下角飞入并渐显，切换页面更连贯。</p>
-      </div>
-      <div class="card">
-        <h3>🖼️ 哲风壁纸</h3>
-        <p>重做为卡片网格，支持名称搜索、主题筛选与分页加载，下载优先取原图并直接设为启动器背景。</p>
-      </div>
-      <div class="card">
-        <h3>🔤 字体搜索</h3>
-        <p>字体列表可按键名筛选，界面字体与 MOTD 字体共用同一套搜索，不再翻长列表。</p>
-      </div>
-      <div class="card">
-        <h3>🔄 GitHub 更新</h3>
-        <p>更新源改为 GitHub Releases，发版后自动提示新版本；修复版本号前导零导致的更新检查失败。</p>
-      </div>
-      <div class="card">
-        <h3>👤 直接离线登录</h3>
-        <p>创建游戏档案时可直接选择离线或第三方登录，不必先登录一次正版账号。</p>
-      </div>
-      <div class="card">
-        <h3>🧭 与 PCL CE 共存</h3>
-        <p>本地数据、缓存与单实例锁使用独立目录，PCL EX 与 PCL CE 可以同时打开，互不干扰。</p>
-      </div>
-      <div class="card">
-        <h3>🌍 多语言</h3>
-        <p>内置简体中文、繁體中文、English、Français、日本語。</p>
-      </div>
-      <div class="card">
-        <h3>📦 一键下载版本</h3>
-        <p>下载页支持版本号搜索；「开始下载」始终居中，辅助模组按钮按加载器出现，不再遮挡主按钮。</p>
+      <p class="sec-desc reveal">下面这些是 PCL CE 没有、或者需要额外折腾才能做到的东西。PCL CE 原本就有的（账号档案、崩溃分析、实例与整合包管理等）这里不再重复介绍。</p>
+
+      <div class="cards">
+        <article class="card reveal">
+          <span class="badge">New</span>
+          <div class="ico">🌐</div>
+          <h3>陶瓦联机</h3>
+          <p>联机侧边栏内置陶瓦（Terracotta）平台：粘一个 5 段编号就能进房，也能自己创建房间、拿到编号直接发给朋友，不用另装联机 mod。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">⚡</div>
+          <h3>辅助优化模组一键补装</h3>
+          <p>选好 Forge / NeoForge / Fabric 后，按加载器精确匹配 Sodium、Iris、Embeddium、Oculus、Tweakerge、MaFgLib、MaLiLib、Tweakeroo、Zume 等；镜像挂了会自动换源。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🧩</div>
+          <h3>模组关系 → 直达下载页</h3>
+          <p>模组关系面板里，缺少的必需前置旁边多一个「前往下载页」：点一下按 ModId 查 Modrinth，直接在启动器内打开该模组的下载页，不用自己复制名字去搜。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🖼️</div>
+          <h3>哲风壁纸</h3>
+          <p>内置 haowallpaper 壁纸库：卡片网格、名称搜索、主题筛选、分页加载，下载优先取原图并直接套用为启动器背景。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🎨</div>
+          <h3>玻璃 / 磨砂外观</h3>
+          <p>按钮和卡片可以整体切成玻璃或磨砂质感，全局生效并跟随深浅色主题，不是只换个按钮颜色。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">✨</div>
+          <h3>页面切换动画</h3>
+          <p>「默认」保留原版的轻量上浮；「丝滑」则是从右下角飞入并渐显，控件错峰入场，时长与缓动都随档位变化。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🔤</div>
+          <h3>字体搜索</h3>
+          <p>界面字体与 MOTD 字体共用同一个搜索框，输入关键词即时过滤，字体多了也不用在长列表里翻。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🔍</div>
+          <h3>下载页版本检索</h3>
+          <p>下载页顶部能直接按版本号搜索并本地过滤，输入「1.20」就只剩 1.20.x；「开始下载」始终居中，辅助模组按钮只在支持时出现在旁边。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🔄</div>
+          <h3>GitHub Releases 更新</h3>
+          <p>更新源换成 GitHub Releases，发版即提示；顺带修掉了版本号带前导零时「无法获取最新版本信息」的误报。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🧭</div>
+          <h3>与 PCL CE 共存</h3>
+          <p>单实例锁、缓存与临时文件走独立目录，PCL EX 和 PCL CE 可以同时打开，互不抢锁、互不干扰。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">👤</div>
+          <h3>登录不再卡一道</h3>
+          <p>创建档案可以直接选离线或第三方登录，不需要先成功登录一次正版账号才能解锁其他选项。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">📦</div>
+          <h3>单文件绿色版</h3>
+          <p>一个 exe 放到任意目录双击即用，不写系统目录、不需要安装程序；小图标是 P 标，中图标以上才显示完整 Logo。</p>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- 数据条 -->
   <section>
-    <h2>下载与运行</h2>
-    <table>
-      <tr><th>项目</th><th>说明</th></tr>
-      <tr><td>蓝奏云</td><td><a href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">tiansha106.lanzouw.com/b014xrmvch</a>　密码 <span class="pwd">pclex</span></td></tr>
-      <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">Releases</a> 中的 <code>PCL-EX_release_x64.exe</code></td></tr>
-      <tr><td>系统要求</td><td>Windows 10 1809 (17763) 或更高，x64 / ARM64</td></tr>
-      <tr><td>安装方式</td><td>单文件绿色版，放到任意目录双击运行即可</td></tr>
-    </table>
+    <div class="wrap">
+      <div class="strip">
+        <div class="stat reveal"><b>3.01.1</b><span>当前版本（3.01.1.0）</span></div>
+        <div class="stat reveal"><b>1 个 exe</b><span>单文件 · 免安装 · ~187 MB</span></div>
+        <div class="stat reveal"><b>12 项</b><span>相对 PCL CE 的新增改动</span></div>
+        <div class="stat reveal"><b>5 种</b><span>界面语言（简繁英法日）</span></div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>从源码构建</h2>
-    <pre><code>git clone https://github.com/TianSha106/PCL-EX.git
+  <!-- 下载 -->
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="tag">Download</div><h2>下载与运行</h2></div>
+      </div>
+      <p class="sec-desc reveal">两个入口内容一致，选快的那个即可。蓝奏云访问密码是 <code>pclex</code>。</p>
+      <table class="table reveal">
+        <tr><th style="width:130px">渠道</th><th>说明</th></tr>
+        <tr><td>蓝奏云</td><td><a href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">tiansha106.lanzouw.com/b014xrmvch</a>　密码 <b>pclex</b></td></tr>
+        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">Releases</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
+        <tr><td>系统要求</td><td>Windows 10 1809 (17763) 或更高 · x64 / ARM64 · 需要 .NET 10 运行时（单文件已自带）</td></tr>
+        <tr><td>安装方式</td><td>放到任意目录双击运行；首次启动会在同目录生成 <code>PCL/</code> 数据目录</td></tr>
+        <tr><td>作者主页</td><td><a href="https://tiansha106.github.io/">tiansha106.github.io</a>　·　<a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">源码仓库</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 构建 -->
+  <section id="build">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="tag">Build</div><h2>从源码构建</h2></div></div>
+      <p class="sec-desc reveal">需要 .NET 10 SDK。ARM64 把 <code>win-x64</code> 换成 <code>win-arm64</code>。</p>
+      <pre class="reveal"><span class="c"># 克隆并构建单文件版本</span>
+git clone https://github.com/TianSha106/PCL-EX.git
 cd PCL-EX
 dotnet publish "Plain Craft Launcher 2/Plain Craft Launcher 2.csproj" ^
   -c Release -r win-x64 --self-contained true ^
-  -p:PublishSingleFile=true -p:PublishReadyToRun=false</code></pre>
-    <p class="note">需要 .NET 10 SDK。ARM64 平台把 <code>win-x64</code> 换成 <code>win-arm64</code>。</p>
+  -p:PublishSingleFile=true -p:PublishReadyToRun=false</pre>
+      <p class="note reveal">仓库里的 <code>.github/workflows</code> 会跑 x64 / ARM64 两个 CI 构建；网页这部分由 <code>pages.yml</code> 自动发布。</p>
+    </div>
   </section>
 
-  <section>
-    <h2>协议</h2>
-    <p class="note">
-      本项目新增与修改的代码以 <a href="https://github.com/TianSha106/PCL-EX/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a> 分发；
-      <code>Plain Craft Launcher 2/</code> 目录中源自上游 PCL 的代码仍遵循其自带的
-      <a href="https://github.com/TianSha106/PCL-EX/blob/main/Plain%20Craft%20Launcher%202/LICENCE" target="_blank" rel="noopener">《PCL 分发有限许可》</a>。
-    </p>
+  <!-- 协议 -->
+  <section id="license">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="tag">License</div><h2>协议说明</h2></div></div>
+      <p class="sec-desc reveal">PCL EX 新增与修改的代码以 <a href="https://github.com/TianSha106/PCL-EX/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a> 分发；<code>Plain Craft Launcher 2/</code> 目录中源自上游 PCL 的代码仍遵循其自带的 <a href="https://github.com/TianSha106/PCL-EX/blob/main/Plain%20Craft%20Launcher%202/LICENCE" target="_blank" rel="noopener">《PCL 分发有限许可》</a>，不对其重新授权。</p>
+    </div>
   </section>
-
 </main>
 
 <footer>
@@ -173,15 +372,59 @@ dotnet publish "Plain Craft Launcher 2/Plain Craft Launcher 2.csproj" ^
     <div class="links">
       <a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">GitHub 仓库</a>
       <a href="https://github.com/TianSha106/PCL-EX/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://tiansha106.github.io/">作者主页</a>
       <a href="https://github.com/Meloong-Git/PCL" target="_blank" rel="noopener">上游 PCL</a>
       <a href="https://github.com/PCL-Community/PCL2-CE" target="_blank" rel="noopener">PCL CE</a>
       <a href="https://haowallpaper.com" target="_blank" rel="noopener">哲风壁纸</a>
-      <a href="https://tiansha106.github.io/">作者主页</a>
     </div>
-    <div>PCL EX · Plain Craft Launcher EX · 由 TianSha 开发与维护</div>
-    <div style="margin-top:6px;font-size:12.5px">本项目与 Mojang Studios、Microsoft 无隶属关系。Minecraft 是 Mojang Studios 的商标。</div>
+    <div class="small">PCL EX · Plain Craft Launcher EX · 由 TianSha 开发与维护</div>
+    <div class="small" style="margin-top:6px">本项目与 Mojang Studios、Microsoft 无隶属关系。Minecraft 是 Mojang Studios 的商标。</div>
   </div>
 </footer>
 
+<script>
+  // 滚动进场
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el, i) {
+    el.style.transitionDelay = Math.min(i * 40, 220) + 'ms';
+    io.observe(el);
+  });
+
+  // 卡片跟随鼠标微倾斜
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - .5;
+      var dy = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = 'translateY(-6px) scale(1.012) rotateX(' + (-dy * 6) + 'deg) rotateY(' + (dx * 6) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+  });
+
+  // 鼠标光晕
+  var c = document.getElementById('cursor');
+  var tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty;
+  addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; });
+  (function loop() {
+    cx += (tx - cx) * .09; cy += (ty - cy) * .09;
+    c.style.left = cx + 'px'; c.style.top = cy + 'px';
+    requestAnimationFrame(loop);
+  })();
+
+  // 锚点平滑 + 顶栏偏移
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      var y = t.getBoundingClientRect().top + scrollY - 78;
+      scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+</script>
 </body>
 </html>
