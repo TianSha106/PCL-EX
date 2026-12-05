@@ -168,6 +168,27 @@
   footer a:hover{text-decoration:underline}
   footer .small{font-size:12.5px;color:var(--ink-faint)}
 
+  /* ==== 优化模组清单 ==== */
+  .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(276px,1fr));gap:16px}
+  .modgroup{position:relative;padding:18px 18px 16px;border-radius:var(--radius);background:var(--card);
+    border:1px solid var(--card-line);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+  .modgroup header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .modgroup h3{margin:0;font-size:16px;letter-spacing:-.01em}
+  .modgroup .cnt{font-size:11.5px;font-weight:800;color:var(--blue-deep);background:rgba(29,108,245,.12);
+    border-radius:999px;padding:2px 9px}
+  .modgroup .lm{font-size:12px;color:var(--ink-faint);margin:0 0 12px}
+  .modlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .modlist li{display:flex;align-items:baseline;gap:8px;font-size:13.6px;padding:6px 9px;border-radius:9px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(29,108,245,.1);transition:background .2s,transform .2s}
+  .modlist li:hover{background:#fff;transform:translateX(2px)}
+  .modlist b{font-weight:700;white-space:nowrap}
+  .modlist code{font-size:11.5px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .modlist i{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+    color:var(--blue);background:rgba(29,108,245,.1);padding:2px 7px;border-radius:6px;white-space:nowrap}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+  .rule{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.62);border:1px dashed rgba(29,108,245,.28);font-size:13.4px;color:var(--ink-dim)}
+  .rule b{color:var(--ink)}
+
   /* ==== Hero 逐字浮现 ==== */
   .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(24px) scale(.96);
     animation:chIn .8s cubic-bezier(.22,1,.36,1) forwards}
@@ -215,6 +236,7 @@
     <a class="brand" href="./"><img src="icon.png" alt="PCL EX">PCL EX</a>
     <nav>
       <a href="#only">独有功能</a>
+      <a href="#mods">模组清单</a>
       <a href="#download">下载</a>
       <a href="#build">构建</a>
       <a href="#license">协议</a>
@@ -340,6 +362,86 @@
           <h3>单文件绿色版</h3>
           <p>一个 exe 放到任意目录双击即用，不写系统目录、不需要安装程序；小图标是 P 标，中图标以上才显示完整 Logo。</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+<div class="divider"></div>
+
+  <!-- 优化模组清单 -->
+  <section id="mods">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="tag">Optimization Mods</div><h2>一键补装的辅助优化模组</h2></div>
+      </div>
+      <p class="sec-desc reveal">勾选「下载版本及辅助优化模组」后，启动器按你选的加载器精确匹配下面这份清单：只装当前加载器能用的，逐个从 Modrinth 拉最新版本，镜像不可用时自动换源。清单共 <b>24 个</b>：通用 16 个，加载器专属 8 个。</p>
+
+      <div class="mods">
+        <article class="modgroup reveal">
+          <header><h3>通用</h3><span class="cnt">16 个</span></header>
+          <p class="lm">所有加载器都会装上。</p>
+          <ul class="modlist">
+            <li><b>实体渲染机制优化</b><code>entityculling</code><i>渲染</i></li>
+            <li><b>铁氧体磁芯</b><code>ferrite-core</code><i>性能</i></li>
+            <li><b>苹果皮</b><code>appleskin</code><i>界面</i></li>
+            <li><b>JEI</b><code>jei</code><i>界面</i></li>
+            <li><b>现代化修复</b><code>modernfix</code><i>性能</i></li>
+            <li><b>Continuity</b><code>continuity</code><i>视觉</i></li>
+            <li><b>玉</b><code>jade</code><i>界面</i></li>
+            <li><b>动态 FPS</b><code>dynamic-fps</code><i>性能</i></li>
+            <li><b>鼠标手势</b><code>mouse-tweaks</code><i>操作</i></li>
+            <li><b>附魔描述</b><code>enchantment-descriptions</code><i>界面</i></li>
+            <li><b>Xaero 的小地图</b><code>xaeros-minimap</code><i>地图</i></li>
+            <li><b>Xaero 的世界地图</b><code>xaeros-world-map</code><i>地图</i></li>
+            <li><b>ImmediatelyFast</b><code>immediatelyfast</code><i>渲染</i></li>
+            <li><b>Searchables</b><code>searchables</code><i>前置</i></li>
+            <li><b>键位冲突显示</b><code>controlling</code><i>操作</i></li>
+            <li><b>Zume</b><code>zume</code><i>辅助</i></li>
+          </ul>
+        </article>
+
+        <article class="modgroup reveal">
+          <header><h3>仅 Forge</h3><span class="cnt">2 个</span></header>
+          <p class="lm">Sodium / Iris 的 Forge 移植版本。</p>
+          <ul class="modlist">
+            <li><b>Embeddium</b><code>embeddium</code><i>渲染</i></li>
+            <li><b>Oculus</b><code>oculus</code><i>光影</i></li>
+          </ul>
+        </article>
+
+        <article class="modgroup reveal">
+          <header><h3>Forge + NeoForge</h3><span class="cnt">2 个</span></header>
+          <p class="lm">两个 Forge 系加载器共用，MaFgLib 是 Tweakerge 的前置。</p>
+          <ul class="modlist">
+            <li><b>MaFgLib</b><code>mafglib</code><i>前置</i></li>
+            <li><b>Tweakerge</b><code>tweakerge</code><i>调整</i></li>
+          </ul>
+        </article>
+
+        <article class="modgroup reveal">
+          <header><h3>NeoForge + Fabric</h3><span class="cnt">2 个</span></header>
+          <p class="lm">这对组合两边都有官方版本。</p>
+          <ul class="modlist">
+            <li><b>Sodium</b><code>sodium</code><i>渲染</i></li>
+            <li><b>Iris Shaders</b><code>iris</code><i>光影</i></li>
+          </ul>
+        </article>
+
+        <article class="modgroup reveal">
+          <header><h3>仅 Fabric</h3><span class="cnt">2 个</span></header>
+          <p class="lm">MaLiLib 是 Tweakeroo 的前置，两个一起装。</p>
+          <ul class="modlist">
+            <li><b>MaLiLib</b><code>malilib</code><i>前置</i></li>
+            <li><b>Tweakeroo</b><code>tweakeroo</code><i>辅助</i></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="rules">
+        <div class="rule reveal"><b>只对三种加载器出现</b><br>「下载版本及辅助优化模组」按钮只在选择 Forge、NeoForge、Fabric 时出现在「开始下载」旁边，选原版或其它加载器时不会出现。</div>
+        <div class="rule reveal"><b>Quilt 走 Fabric 规则</b><br>选了 Quilt 会按 Fabric 的兼容性装通用项与 Fabric 侧模组；Legacy Fabric 与原版只装通用项。</div>
+        <div class="rule reveal"><b>永远不漏掉前置</b><br>MaFgLib → Tweakerge、MaLiLib → Tweakeroo、Searchables → Controlling 这类前置都排在清单里，不需要自己补装。</div>
+        <div class="rule reveal"><b>装完再收尾</b><br>模组按所选版本与加载器查 Modrinth 最新匹配版本，全部装完才提示结果；中途某个镜像挂了会自动换下一个源重试。</div>
       </div>
     </div>
   </section>
