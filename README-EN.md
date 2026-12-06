@@ -9,9 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 
-**Version 3.01.1 (3.01.1.0)**
+**Version 3.01.2 Beta (3.01.2)**
 
-[⬇️ Download](https://github.com/TianSha106/PCL-EX/releases/latest) ｜
+[⬇️ Download 3.01.2 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta) ｜
 [☁️ Lanzou Cloud](https://tiansha106.lanzouw.com/b014xrmvch) (password: `pclex`) ｜
 [🌐 Website](https://tiansha106.github.io/PCL-EX/)
 
@@ -31,7 +31,9 @@ Version numbers do not strictly match upstream. Please report issues in [this re
 - **Terracotta multiplayer** — join Terracotta lobby codes and create your own room from the launcher.
 - **Glass / frosted appearance** — applies to buttons and cards globally.
 - **Page transition animation** — `Default` (original soft rise) or `Smooth` (fly in from bottom-right with fade).
-- **Haowallpaper browsing** — card grid with name search, theme filter, paging, original image download.
+- **NetEase music download** — Settings → Music Download: search by name, paste a share link or a song ID, preview and download; files are named Title - Artist [songId].mp3 and show up in the background music list immediately.
+- **Music homepage with 3D lyrics** — a new homepage preset fetches lyrics from NetEase by the current track's name or the song ID embedded in the file name and scrolls them in perspective, highlighting the current line.
+- **Haowallpaper browsing** — now an in-launcher page (Settings → HaoWallpaper): card grid with name search, theme filter, paging, original image download.
 - **Font search** — filter UI & MOTD fonts by name.
 - **Updates via GitHub Releases**, with the invalid-semver bug fixed.
 - **Login** — offline or third-party profiles can be created without a Microsoft account first.

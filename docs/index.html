@@ -105,6 +105,7 @@
   .chip.c1{top:8%;left:2%}
   .chip.c2{bottom:14%;right:0;animation-delay:-2s}
   .chip.c3{bottom:6%;left:8%;animation-delay:-3.6s}
+    .chip.c4{top:16%;right:6%;animation-delay:-1.4s}
   @keyframes bob{50%{transform:translateY(-10px)}}
 
   /* 滚动字幕 */
@@ -241,7 +242,7 @@
       <a href="#build">构建</a>
       <a href="#license">协议</a>
     </nav>
-    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">获取 3.01.1 ↗</a>
+    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta" target="_blank" rel="noopener">获取 3.01.2 Beta ↗</a>
   </div>
 </header>
 
@@ -252,12 +253,12 @@
       <div>
         <div class="kicker"><i></i>PCLEX · FORKED FROM PCL CE</div>
         <h1>比 PCL CE <em>多一点</em><br>的那部分。</h1>
-        <p class="lede">PCL EX 在原版 PCL CE 之上，只做它没有的东西：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画。单文件绿色版，能和 PCL CE 同时开着。</p>
+        <p class="lede">PCL EX 在原版 PCL CE 之上，只做它没有的东西：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画；现在还能在启动器里搜网易云、下载音乐，并在主页看 3D 滚动歌词。单文件绿色版，能和 PCL CE 同时开着。</p>
         <div class="hero-acts">
-          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
+          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
           <a class="btn ghost" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">☁︎ 蓝奏云（密码 pclex）</a>
         </div>
-        <p class="hero-note">当前版本 <b>3.01.1</b>（3.01.1.0）· Windows x64 / ARM64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code></p>
+        <p class="hero-note">当前版本 <b>3.01.2 Beta</b>（3.01.2）· Windows x64 / ARM64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code></p>
       </div>
       <div class="stage">
         <div class="ring r1"></div><div class="ring r2"></div>
@@ -265,14 +266,15 @@
         <span class="chip c1">陶瓦联机</span>
         <span class="chip c2">玻璃外观</span>
         <span class="chip c3">一键优化模组</span>
+        <span class="chip c4">3D 歌词</span>
       </div>
     </div>
   </div>
 
   <div class="marquee" aria-hidden="true">
     <div>
-      <span>Terracotta</span><span>·</span><span>Optimization Mods</span><span>·</span><span>Jar-in-Jar</span><span>·</span><span>HaoWallpaper</span><span>·</span><span>Glass UI</span><span>·</span><span>Sidebar Animations</span><span>·</span><span>Font Search</span><span>·</span><span>Coexist with PCL CE</span><span>·</span>
-      <span>Terracotta</span><span>·</span><span>Optimization Mods</span><span>·</span><span>Jar-in-Jar</span><span>·</span><span>HaoWallpaper</span><span>·</span><span>Glass UI</span><span>·</span><span>Sidebar Animations</span><span>·</span><span>Font Search</span><span>·</span><span>Coexist with PCL CE</span><span>·</span>
+      <span>Terracotta</span><span>·</span><span>Optimization Mods</span><span>·</span><span>Jar-in-Jar</span><span>·</span><span>HaoWallpaper</span><span>·</span><span>Glass UI</span><span>·</span><span>Sidebar Animations</span><span>·</span><span>Font Search</span><span>·</span><span>Coexist with PCL CE</span><span>·</span><span>NetEase Lyrics</span><span>·</span><span>Music Homepage</span><span>·</span>
+      <span>Terracotta</span><span>·</span><span>Optimization Mods</span><span>·</span><span>Jar-in-Jar</span><span>·</span><span>HaoWallpaper</span><span>·</span><span>Glass UI</span><span>·</span><span>Sidebar Animations</span><span>·</span><span>Font Search</span><span>·</span><span>Coexist with PCL CE</span><span>·</span><span>NetEase Lyrics</span><span>·</span><span>Music Homepage</span><span>·</span>
     </div>
   </div>
 
@@ -311,8 +313,20 @@
 
         <article class="card reveal">
           <div class="ico">🖼️</div>
-          <h3>哲风壁纸</h3>
-          <p>内置 haowallpaper 壁纸库：卡片网格、名称搜索、主题筛选、分页加载，下载优先取原图并直接套用为启动器背景。</p>
+          <h3>哲风壁纸（内置页）</h3>
+          <p>内置 haowallpaper 壁纸库，直接作为启动器页面打开：卡片网格、名称搜索、15 个主题筛选、分页加载，下载优先取原图并直接套用为启动器背景。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🎵</div>
+          <h3>网易云音乐下载</h3>
+          <p>设置里的「音乐下载」页：按歌名搜索、贴分享链接或直接输歌曲 ID，列表带封面与时长，能试听也能下载。下载后自动改名「歌名 - 歌手 [歌曲ID].mp3」，立刻进入背景音乐列表。</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="ico">🎤</div>
+          <h3>音乐主页 · 3D 歌词</h3>
+          <p>主页预设新增「音乐主页」：按当前背景音乐的歌名或文件名里的歌曲 ID 直接从网易云取歌词，透视滚动播放，当前行高亮发光，上下行按距离缩放淡出，跟着播放进度走。</p>
         </article>
 
         <article class="card reveal">
@@ -452,9 +466,9 @@
   <section>
     <div class="wrap">
       <div class="strip">
-        <div class="stat reveal"><b>3.01.1</b><span>当前版本（3.01.1.0）</span></div>
-        <div class="stat reveal"><b>1 个 exe</b><span>单文件 · 免安装 · ~187 MB</span></div>
-        <div class="stat reveal"><b>12 项</b><span>相对 PCL CE 的新增改动</span></div>
+        <div class="stat reveal"><b>3.01.2</b><span>当前版本（Beta）</span></div>
+        <div class="stat reveal"><b>1 个 exe</b><span>单文件 · 免安装 · ~187 MB · 自包含运行时</span></div>
+        <div class="stat reveal"><b>15 项</b><span>相对 PCL CE 的新增改动</span></div>
         <div class="stat reveal"><b>5 种</b><span>界面语言（简繁英法日）</span></div>
       </div>
     </div>
@@ -472,7 +486,7 @@
       <table class="table reveal">
         <tr><th style="width:130px">渠道</th><th>说明</th></tr>
         <tr><td>蓝奏云</td><td><a href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">tiansha106.lanzouw.com/b014xrmvch</a>　密码 <b>pclex</b></td></tr>
-        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/latest" target="_blank" rel="noopener">Releases</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
+        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta" target="_blank" rel="noopener">v3.01.2-beta</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
         <tr><td>系统要求</td><td>Windows 10 1809 (17763) 或更高 · x64 / ARM64 · 需要 .NET 10 运行时（单文件已自带）</td></tr>
         <tr><td>安装方式</td><td>放到任意目录双击运行；首次启动会在同目录生成 <code>PCL/</code> 数据目录</td></tr>
         <tr><td>作者主页</td><td><a href="https://tiansha106.github.io/">tiansha106.github.io</a>　·　<a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">源码仓库</a></td></tr>

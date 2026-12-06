@@ -9,9 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 
-**目前版本：3.01.1（3.01.1.0）**
+**目前版本：3.01.2 Beta（3.01.2）**
 
-[⬇️ 下載 PCL EX](https://github.com/TianSha106/PCL-EX/releases/latest) ｜
+[⬇️ 下載 PCL EX 3.01.2 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta) ｜
 [☁️ 藍奏雲下載](https://tiansha106.lanzouw.com/b014xrmvch)（密碼：`pclex`） ｜
 [🌐 專案首頁](https://tiansha106.github.io/PCL-EX/)
 
@@ -31,7 +31,9 @@ PCL EX（Plain Craft Launcher EX）是基於 [PCL](https://github.com/Meloong-Gi
 - **陶瓦聯機（Terracotta）**：可加入陶瓦大廳編號，也能直接建立房間並產生編號分享。
 - **玻璃 / 磨砂外觀**：按鈕與卡片全域切換。
 - **頁面切換動畫**：`預設`（原版輕微上浮）或 `絲滑`（自右下角飛入並淡入）。
-- **哲風壁紙**：卡片網格瀏覽，支援名稱搜尋、主題篩選、分頁載入，下載優先取原圖。
+- **網易雲音樂下載**：設定 → 音樂下載，支援歌名搜尋、貼上分享連結或直接輸入歌曲 ID，可試聽與下載；下載後自動改名為「歌名 - 歌手 [歌曲ID].mp3」並立即加入背景音樂清單。
+- **音樂主頁（3D 歌詞）**：主頁預設新增「音樂主頁」，依目前背景音樂的歌名或檔名中的歌曲 ID 從網易雲取得歌詞，以透視滾動方式播放，目前行高亮。
+- **哲風壁紙**：改為啟動器內建頁面（設定 → 哲風壁紙），卡片網格瀏覽，支援名稱搜尋、15 個主題篩選、分頁載入，下載優先取原圖。
 - **字型設定**：可依名稱搜尋介面字型與 MOTD 字型。
 - **更新改用 GitHub Releases**，修復版本號前導零導致的「無法取得最新版本資訊」。
 - **登入**：建立設定檔時可直接選擇離線或第三方登入，不必先登入正版帳號。

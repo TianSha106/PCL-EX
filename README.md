@@ -10,16 +10,17 @@
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 ![GitHub Downloads](https://img.shields.io/github/downloads/TianSha106/PCL-EX/total?style=for-the-badge&labelColor=444444&color=2ea44f)
 
-**当前版本：3.01.1（3.01.1.0）**
+**当前版本：3.01.2 Beta（3.01.2）**
 
-[⬇️ 下载 PCL EX](https://github.com/TianSha106/PCL-EX/releases/latest) ｜
+[⬇️ 下载 PCL EX 3.01.2 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta) ｜
 [☁️ 蓝奏云下载](https://tiansha106.lanzouw.com/b014xrmvch)（密码：`pclex`） ｜
 [🌐 项目主页](https://tiansha106.github.io/PCL-EX/) ｜
 [🏠 作者主页](https://tiansha106.github.io/)
 
 [提交问题](https://github.com/TianSha106/PCL-EX/issues) ｜
 [上游项目 PCL](https://github.com/Meloong-Git/PCL) ｜
-[PCL 社区版 PCL CE](https://github.com/PCL-Community/PCL2-CE)
+[PCL 社区版 PCL CE](https://github.com/PCL-Community/PCL2-CE) ｜
+[更新日志](https://github.com/TianSha106/PCL-EX/releases)
 
 </div>
 
@@ -29,7 +30,7 @@ PCL EX（Plain Craft Launcher EX）是基于 [PCL](https://github.com/Meloong-Gi
 
 PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](https://github.com/TianSha106/PCL-EX/issues)反馈。
 
-**交流群：** [1134555714](https://qm.qq.com/q/xNmL7ocjxQ)
+**交流群：** [599620549](https://qm.qq.com/q/PNQA4Md8wc)
 
 ## ✨ 相对上游的主要改动
 
@@ -48,9 +49,14 @@ PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](http
 
 - **玻璃 / 磨砂外观**：按钮与卡片整体切换为玻璃（半透明）或磨砂（不透明浅底）风格，全局生效。
 - **页面切换动画**：可在「默认」（原版轻量上浮）与「丝滑」（右下角飞入 + 渐显）之间切换。
-- **哲风壁纸**：重做为卡片网格浏览，支持名称搜索、主题筛选、分页加载，下载优先取原图。
+- **哲风壁纸**：改为启动器内置页面（设置 → 哲风壁纸），卡片网格浏览，支持名称搜索、15 个主题筛选、分页加载，下载优先取原图。
 - **字体设置**：支持按名称搜索字体，一键筛选界面字体与 MOTD 字体。
 - 「开始下载」按钮始终居中，辅助模组按钮不再把主按钮挤到一边。
+
+### 音乐
+
+- **网易云音乐下载**：设置 → 音乐下载，支持歌名搜索、粘贴分享链接或直接输入歌曲 ID，列表带封面与时长，可试听、可下载；下载自动改名「歌名 - 歌手 [歌曲ID].mp3」并立即加入背景音乐列表。
+- **音乐主页（3D 歌词）**：主页预设新增「音乐主页」，按当前背景音乐的歌名或文件名中的歌曲 ID 从网易云拉取歌词，以透视滚动方式播放，当前行高亮、上下行按距离缩放淡出。
 
 ### 其它
 
