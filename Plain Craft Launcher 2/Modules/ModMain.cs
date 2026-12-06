@@ -69,6 +69,8 @@ public static class ModMain
     public static PageSetupGameLink? frmSetupGameLink;
     public static PageSetupLauncherLanguage? frmSetupLauncherLanguage;
     public static PageSetupLauncherMisc? frmSetupLauncherMisc;
+    public static PageSetupWallpaper? frmSetupWallpaper;
+    public static PageSetupMusic? frmSetupMusic;
     public static PageLoginAuth? frmLoginAuth;
     public static PageLoginMs? frmLoginMs;
     public static PageLoginProfile? frmLoginProfile;
@@ -93,6 +95,7 @@ public static class ModMain
     public static PageInstanceSavesDatapack? frmInstanceSavesDatapack;
     public static PageDownloadCompDetail? frmDownloadCompDetail;
     public static PageHomepageNewsView? frmHomepageNews;
+    public static PageHomepageMusicView? frmHomepageMusic;
 
     public static MySlider? dragControl = null;
     private static int timer4Count;

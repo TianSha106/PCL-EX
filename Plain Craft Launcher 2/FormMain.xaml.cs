@@ -1434,6 +1434,8 @@ public partial class FormMain
         SetupJava = 9,
         SetupLauncherMisc = 10,
         SetupLauncherLanguage = 11,
+        SetupWallpaper = 12,
+        SetupMusic = 14,
 
         ToolsGameLink = 1,
         ToolsTest = 3,

@@ -1,10 +1,10 @@
 {
   "name": "PCL EX",
   "version": {
-    "base": "3.01.1",
+    "base": "3.01.2",
     "upstream": "2.12.1",
-    "suffix": "",
-    "code": 601
+    "suffix": "beta",
+    "code": 602
   },
   "licenses": [
     {

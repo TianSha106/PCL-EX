@@ -1,0 +1,55 @@
+<local:MyPageRight x:Class="PCL.PageSetupMusic"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                   xmlns:local="clr-namespace:PCL"
+                   mc:Ignorable="d"
+                   d:DesignHeight="600" d:DesignWidth="900"
+                   PanScroll="{Binding ElementName=PanBack}"
+                   RenderOptions.BitmapScalingMode="LowQuality">
+    <Grid Margin="25,25,25,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <local:MyCard Grid.Row="0" Margin="0,0,0,8" Title="{DynamicResource Music.Online.Page.Title}">
+            <Grid Margin="20,40,20,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <local:MySearchBox x:Name="SearchBox" Grid.Column="0" Height="38" Margin="0,0,12,0"
+                                   HintText="{DynamicResource Music.Online.Search.Hint}"
+                                   Search="SearchBox_Search" />
+                <local:MyButton x:Name="BtnSearch" Grid.Column="1" MinWidth="110" Height="38"
+                                ColorType="Highlight" Text="{DynamicResource Music.Online.Search.Button}"
+                                Click="BtnSearch_Click" />
+            </Grid>
+        </local:MyCard>
+
+        <local:MyScrollViewer x:Name="PanBack" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <StackPanel x:Name="PanResults" />
+                <TextBlock x:Name="TextEmpty" Margin="4,40,4,0" HorizontalAlignment="Center"
+                           FontSize="14" Opacity="0.6" Visibility="Collapsed"
+                           Text="{DynamicResource Music.Online.Empty}" />
+            </StackPanel>
+        </local:MyScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <TextBlock x:Name="LabStatus" VerticalAlignment="Center" Opacity="0.7" FontSize="13"
+                       TextTrimming="CharacterEllipsis" Margin="0,0,300,0" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <local:MyButton x:Name="BtnStopPreview" MinWidth="120" Height="34" Margin="0,0,10,0"
+                                ColorType="Normal" Text="{DynamicResource Music.Online.StopPreview}"
+                                Click="BtnStopPreview_Click" Visibility="Collapsed" />
+                <local:MyButton x:Name="BtnOpenFolder" MinWidth="140" Height="34" ColorType="Normal"
+                                Text="{DynamicResource Music.Online.OpenFolder}" Click="BtnOpenFolder_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</local:MyPageRight>

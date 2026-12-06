@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Globalization;
 using System.Reflection;
 using System.Windows;
@@ -173,10 +173,11 @@ public partial class PageLaunchRight : IRefreshable
                 //     break;
 
                 case 6:
-                    LogWrapper.Info("[Page] 主页预设：PCL 新功能说明书");
-                    url = "https://raw.gitcode.com/WForst-Breeze/WhatsNewPCL/raw/main/Custom.xaml";
-                    content = LoadFromNetwork(url);
-                    break;
+                    // PCL EX：该预设是 PCL CE 的新功能说明文档，与 PCL EX 无关，已从预设列表中移除
+                    LogWrapper.Info("[Page] 主页预设：PCL 新功能说明书 已被移除");
+                    ModMain.MyMsgBox(Lang.Text("Launch.Homepage.Preset.PclManual.Removed"));
+                    Config.Preference.Homepage.SelectedPreset = 0;
+                    goto case 0;
 
                 // case 10:
                 //     LogWrapper.Info("[Page] 主页预设：OpenMCIM Dashboard");
@@ -227,10 +228,10 @@ public partial class PageLaunchRight : IRefreshable
                     break;
                 
                 case 14:
-                    LogWrapper.Info("[Page] 主页预设：PCL EX 公告栏");
-                    url = "https://s3.pysio.online/pcl2-ce/apiv2/pages/announce.xaml";
-                    content = LoadFromNetwork(url);
-                    break;
+                    LogWrapper.Info("[Page] 主页预设：PCL EX 公告栏 已被移除");
+                    ModMain.MyMsgBox(Lang.Text("Launch.Homepage.Preset.PclAnnouncement.Removed"));
+                    Config.Preference.Homepage.SelectedPreset = 0;
+                    goto case 0;
                 
                 case 15:
                     LogWrapper.Info("[Page] 主页预设：Minecraft 信息流");
@@ -240,6 +241,17 @@ public partial class PageLaunchRight : IRefreshable
                             ModMain.frmHomepageNews = new PageHomepageNewsView();
                         PanCustom.Children.Clear();
                         PanCustom.Children.Add(ModMain.frmHomepageNews);
+                    });
+                    return;
+
+                case 16:
+                    LogWrapper.Info("[Page] 主页预设：音乐主页");
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (ModMain.frmHomepageMusic is null)
+                            ModMain.frmHomepageMusic = new PageHomepageMusicView();
+                        PanCustom.Children.Clear();
+                        PanCustom.Children.Add(ModMain.frmHomepageMusic);
                     });
                     return;
             }

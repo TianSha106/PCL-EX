@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows.Controls;
 using NAudio;
 using NAudio.Wave;
@@ -19,6 +19,21 @@ public static class ModMusic
     ///     当前播放的音乐地址。
     /// </summary>
     private static string musicCurrent = "";
+
+    /// <summary>
+    ///     当前正在播放的歌曲名（不含路径与扩展名）。
+    /// </summary>
+    public static string CurrentMusicTitle { get; private set; } = "";
+
+    /// <summary>
+    ///     当前播放进度（0~1）。
+    /// </summary>
+    public static double MusicProgress { get; private set; }
+
+    /// <summary>
+    ///     当前播放位置（秒）。
+    /// </summary>
+    public static double MusicPositionSeconds { get; private set; }
 
     private static void MusicLoop(bool isFirstLoad = false)
     {
@@ -58,6 +73,8 @@ public static class ModMusic
                 if (reader.TotalTime.TotalMilliseconds > 0d)
                 {
                     var progress = reader.CurrentTime.TotalMilliseconds / reader.TotalTime.TotalMilliseconds;
+                    MusicProgress = progress;
+                    MusicPositionSeconds = reader.CurrentTime.TotalSeconds;
                     ModBase.RunInUi(() => ModMain.frmMain.BtnExtraMusic.Progress = progress);
                 }
 
@@ -131,6 +148,22 @@ public static class ModMusic
             currentWave?.Dispose();
             reader?.Dispose();
             MusicRefreshUI();
+        }
+    }
+
+    /// <summary>
+    ///     重新扫描音乐文件夹（用于下载新歌后刷新列表与界面）。
+    /// </summary>
+    public static void RefreshListAfterDownload()
+    {
+        try
+        {
+            MusicListInit(true);
+            MusicRefreshUI();
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "刷新音乐列表失败", ModBase.LogLevel.Debug);
         }
     }
 
@@ -421,6 +454,9 @@ public static class ModMusic
             return;
         ModBase.Log("[Music] 播放开始：" + address);
         musicCurrent = address;
+        CurrentMusicTitle = string.IsNullOrWhiteSpace(address) ? "" : ModBase.GetFileNameFromPath(address).Split(".")[0];
+        MusicProgress = 0d;
+        MusicPositionSeconds = 0d;
         ModBase.RunInNewThread(() => MusicLoop(isFirstLoad), "Music", ThreadPriority.BelowNormal);
     }
 

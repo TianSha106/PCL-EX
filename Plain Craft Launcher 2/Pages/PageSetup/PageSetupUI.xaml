@@ -229,13 +229,9 @@
                                         Margin="0,0,20,0" Click="BtnBackgroundRefresh_Click"
                                         ToolTip="{DynamicResource Setup.Ui.Background.Refresh.ToolTip}"
                                         Grid.Column="1" />
-                        <local:MyButton x:Name="BtnBackgroundWallpaper" MinWidth="140" Text="{DynamicResource Setup.Ui.Background.Wallpaper}" Padding="13,0"
-                                        Margin="0,0,20,0" Click="BtnBackgroundWallpaper_Click"
-                                        ToolTip="{DynamicResource Setup.Ui.Background.Wallpaper.ToolTip}"
-                                        Grid.Column="2" />
                         <local:MyButton x:Name="BtnBackgroundClear" MinWidth="140" Text="{DynamicResource Setup.Ui.Background.Clear}" Visibility="Collapsed"
                                         Padding="13,0" Margin="0,0,20,0" ColorType="Red"
-                                        Click="BtnBackgroundClear_Click" Grid.Column="3" />
+                                        Click="BtnBackgroundClear_Click" Grid.Column="2" />
                     </Grid>
                 </StackPanel>
             </local:MyCard>
@@ -389,7 +385,7 @@
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.OpenBmclapi}" />
                             <!-- <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.PclMarket}" /> -->
                             <!-- <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.PclNews}" /> -->
-                            <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.PclManual}" />
+                            <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.PclManual}" Visibility="Collapsed" />
                             <!-- <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.OpenMcim}" Visibility="Collapsed" /> -->
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.Magazine}" />
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.GitHub}" />
@@ -398,8 +394,9 @@
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.MinecraftKnowledge}" />
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.ModpackRecommendation}" />
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.Bangumi}" />
-                            <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.PclAnnouncement}"/>
+                            <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.PclAnnouncement}" Visibility="Collapsed"/>
                             <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.McOfficialFeed}"/>
+                            <local:MyComboBoxItem Content="{DynamicResource Setup.Ui.Homepage.Preset.MusicHomepage}"/>
                         </local:MyComboBox>
                     </Grid>
                 </StackPanel>

@@ -1,4 +1,4 @@
-﻿<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
+<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -3646,7 +3646,43 @@
     <sys:String x:Key="Tools.GameLink.Terracotta.Member">Terracotta does not provide a player list</sys:String>
     <sys:String x:Key="Update.Service.PclEx">PCL EX service</sys:String>
     <sys:String x:Key="Wallpaper.ClickToDownload">Click to download this wallpaper</sys:String>
-    <sys:String x:Key="Wallpaper.Count">{0} wallpapers loaded</sys:String>
+
+    <sys:String x:Key="Setup.Left.Item.Wallpaper">哲風壁紙</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Music">音樂下載</sys:String>
+    <sys:String x:Key="Wallpaper.Page.Title">哲風壁紙</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Online">網易雲音樂下載</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Online.ToolTip">搜尋並下載網易雲音樂到本機音樂資料夾</sys:String>
+    <sys:String x:Key="Music.Online.Page.Title">網易雲音樂下載</sys:String>
+    <sys:String x:Key="Music.Online.Search.Hint">搜尋歌曲名，或直接貼上網易雲連結 / 歌曲 ID</sys:String>
+    <sys:String x:Key="Music.Online.Search.Button">搜尋</sys:String>
+    <sys:String x:Key="Music.Online.Searching">正在搜尋「{0}」…</sys:String>
+    <sys:String x:Key="Music.Online.Count">找到 {0} 首歌曲</sys:String>
+    <sys:String x:Key="Music.Online.Empty">沒有找到歌曲</sys:String>
+    <sys:String x:Key="Music.Online.SearchFailed">搜尋失敗，請檢查網路連線</sys:String>
+    <sys:String x:Key="Music.Online.Hint">支援搜尋、試聽並下載，下載的歌曲會自動以歌曲名儲存到 PCL\Musics</sys:String>
+    <sys:String x:Key="Music.Online.OpenFolder">開啟音樂資料夾</sys:String>
+    <sys:String x:Key="Music.Online.StopPreview">停止試聽</sys:String>
+    <sys:String x:Key="Music.Online.Preview">試聽</sys:String>
+    <sys:String x:Key="Music.Online.Previewing">試聽中</sys:String>
+    <sys:String x:Key="Music.Online.PreviewingSong">正在試聽：{0}</sys:String>
+    <sys:String x:Key="Music.Online.Buffering">正在緩衝：{0}</sys:String>
+    <sys:String x:Key="Music.Online.Download">下載</sys:String>
+    <sys:String x:Key="Music.Online.Downloading">正在下載：{0}</sys:String>
+    <sys:String x:Key="Music.Online.Downloaded">已下載：{0}</sys:String>
+    <sys:String x:Key="Music.Online.DownloadFailed">下載失敗，可能沒有版權或需要會員</sys:String>
+    <sys:String x:Key="Music.Online.Unavailable">該歌曲暫無版權或需要會員，無法播放</sys:String>
+    <sys:String x:Key="Music.Online.PreviewFailed">試聽失敗</sys:String>
+    <sys:String x:Key="Launch.Homepage.Preset.PclManual.Removed">PCL 新功能說明書屬於 PCL CE 的內容，已從 PCL EX 中移除，已切換到「你知道嗎」主頁。</sys:String>
+    <sys:String x:Key="Launch.Homepage.Preset.PclAnnouncement.Removed">PCL EX 公告欄已從 PCL EX 中移除，已切換到「你知道嗎」主頁。</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Preset.MusicHomepage">音樂主頁</sys:String>
+    <sys:String x:Key="Music.Homepage.Title">音樂主頁</sys:String>
+    <sys:String x:Key="Music.Homepage.Subtitle">播放背景音樂後，這裡會同步顯示網易雲歌詞</sys:String>
+    <sys:String x:Key="Music.Homepage.Loading">正在載入歌詞…</sys:String>
+    <sys:String x:Key="Music.Homepage.NoMusic">還沒有正在播放的背景音樂，去「設定 → 個人化 → 背景音樂」放一首吧</sys:String>
+    <sys:String x:Key="Music.Homepage.NoLyric">沒有找到「{0}」的歌詞</sys:String>
+    <sys:String x:Key="Music.Homepage.NotFound">在網易雲音樂上沒有找到「{0}」</sys:String>
+    <sys:String x:Key="Music.Homepage.Loaded">{0} · 共 {1} 行歌詞</sys:String>
+    <sys:String x:Key="Music.Homepage.LoadFailed">歌詞載入失敗，請檢查網路連線</sys:String>    <sys:String x:Key="Wallpaper.Count">{0} wallpapers loaded</sys:String>
     <sys:String x:Key="Wallpaper.Downloaded">Wallpaper downloaded to the background folder and added to background candidates.</sys:String>
     <sys:String x:Key="Wallpaper.DownloadFailed">Failed to download the wallpaper. The website has been opened for you.</sys:String>
     <sys:String x:Key="Wallpaper.Downloading">Downloading wallpaper...</sys:String>

@@ -68,6 +68,16 @@
                 </local:MyListItem.Buttons>
             </local:MyListItem>
 
+            <local:MyListItem x:Name="ItemWallpaper" IsScaleAnimationEnabled="False" Tag="12" MinPaddingRight="35"
+                               Check="PageCheck" Height="36" VerticalAlignment="Top"
+                               Title="{DynamicResource Setup.Left.Item.Wallpaper}" Type="RadioBox"
+                              LogoScale="0.95" SvgIcon="lucide/image" />
+
+            <local:MyListItem x:Name="ItemMusic" IsScaleAnimationEnabled="False" Tag="14" MinPaddingRight="35"
+                               Check="PageCheck" Height="36" VerticalAlignment="Top"
+                               Title="{DynamicResource Setup.Left.Item.Music}" Type="RadioBox"
+                              LogoScale="0.95" SvgIcon="lucide/music" />
+
             <local:MyListItem x:Name="ItemLauncherLanguage"
                               IsScaleAnimationEnabled="False"
                               Tag="11" MinPaddingRight="35"

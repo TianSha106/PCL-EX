@@ -1,4 +1,4 @@
-﻿<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
+<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -3069,7 +3069,43 @@
     <sys:String x:Key="Wallpaper.Downloaded">壁纸已下载到背景文件夹，并已加入背景候选。</sys:String>
     <sys:String x:Key="Wallpaper.DownloadFailed">壁纸下载失败，已为你打开网页。</sys:String>
     <sys:String x:Key="Wallpaper.ClickToDownload">点击下载该壁纸</sys:String>
-    <sys:String x:Key="Wallpaper.Search.Hint">搜索壁纸名称</sys:String>
+
+    <sys:String x:Key="Setup.Left.Item.Wallpaper">哲风壁纸</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Music">音乐下载</sys:String>
+    <sys:String x:Key="Wallpaper.Page.Title">哲风壁纸</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Online">网易云音乐下载</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Online.ToolTip">搜索并下载网易云音乐到本地音乐文件夹</sys:String>
+    <sys:String x:Key="Music.Online.Page.Title">网易云音乐下载</sys:String>
+    <sys:String x:Key="Music.Online.Search.Hint">搜索歌曲名，或直接粘贴网易云链接 / 歌曲 ID</sys:String>
+    <sys:String x:Key="Music.Online.Search.Button">搜索</sys:String>
+    <sys:String x:Key="Music.Online.Searching">正在搜索「{0}」…</sys:String>
+    <sys:String x:Key="Music.Online.Count">找到 {0} 首歌曲</sys:String>
+    <sys:String x:Key="Music.Online.Empty">没有找到歌曲</sys:String>
+    <sys:String x:Key="Music.Online.SearchFailed">搜索失败，请检查网络连接</sys:String>
+    <sys:String x:Key="Music.Online.Hint">支持搜索、试听并下载，下载的歌曲会自动以歌曲名保存到 PCL\Musics</sys:String>
+    <sys:String x:Key="Music.Online.OpenFolder">打开音乐文件夹</sys:String>
+    <sys:String x:Key="Music.Online.StopPreview">停止试听</sys:String>
+    <sys:String x:Key="Music.Online.Preview">试听</sys:String>
+    <sys:String x:Key="Music.Online.Previewing">试听中</sys:String>
+    <sys:String x:Key="Music.Online.PreviewingSong">正在试听：{0}</sys:String>
+    <sys:String x:Key="Music.Online.Buffering">正在缓冲：{0}</sys:String>
+    <sys:String x:Key="Music.Online.Download">下载</sys:String>
+    <sys:String x:Key="Music.Online.Downloading">正在下载：{0}</sys:String>
+    <sys:String x:Key="Music.Online.Downloaded">已下载：{0}</sys:String>
+    <sys:String x:Key="Music.Online.DownloadFailed">下载失败，可能没有版权或需要会员</sys:String>
+    <sys:String x:Key="Music.Online.Unavailable">该歌曲暂无版权或需要会员，无法播放</sys:String>
+    <sys:String x:Key="Music.Online.PreviewFailed">试听失败</sys:String>
+    <sys:String x:Key="Launch.Homepage.Preset.PclManual.Removed">PCL 新功能说明书属于 PCL CE 的内容，已从 PCL EX 中移除，已切换到「你知道吗」主页。</sys:String>
+    <sys:String x:Key="Launch.Homepage.Preset.PclAnnouncement.Removed">PCL EX 公告栏已从 PCL EX 中移除，已切换到「你知道吗」主页。</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Preset.MusicHomepage">音乐主页</sys:String>
+    <sys:String x:Key="Music.Homepage.Title">音乐主页</sys:String>
+    <sys:String x:Key="Music.Homepage.Subtitle">播放背景音乐后，这里会同步显示网易云歌词</sys:String>
+    <sys:String x:Key="Music.Homepage.Loading">正在加载歌词…</sys:String>
+    <sys:String x:Key="Music.Homepage.NoMusic">还没有正在播放的背景音乐，去「设置 → 个性化 → 背景音乐」放一首吧</sys:String>
+    <sys:String x:Key="Music.Homepage.NoLyric">没有找到「{0}」的歌词</sys:String>
+    <sys:String x:Key="Music.Homepage.NotFound">在网易云音乐上没有找到「{0}」</sys:String>
+    <sys:String x:Key="Music.Homepage.Loaded">{0} · 共 {1} 行歌词</sys:String>
+    <sys:String x:Key="Music.Homepage.LoadFailed">歌词加载失败，请检查网络连接</sys:String>    <sys:String x:Key="Wallpaper.Search.Hint">搜索壁纸名称</sys:String>
     <sys:String x:Key="Wallpaper.SearchNoResult">没有找到匹配的壁纸，换个关键词或主题试试</sys:String>
     <sys:String x:Key="Wallpaper.OpenWebsite">打开网站</sys:String>
     <sys:String x:Key="Wallpaper.Count">已加载 {0} 张壁纸</sys:String>

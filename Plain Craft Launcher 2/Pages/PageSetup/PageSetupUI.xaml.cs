@@ -291,15 +291,6 @@ public partial class PageSetupUI
         BackgroundRefresh(true, true);
     }
 
-    private void BtnBackgroundWallpaper_Click(object sender, MouseButtonEventArgs e)
-    {
-        var window = new HallWallpaperWindow
-        {
-            Owner = Window.GetWindow(this)
-        };
-        window.Show();
-    }
-
     public void BackgroundRefreshUI(bool show, int count)
     {
         if (PanBackgroundOpacity is null)

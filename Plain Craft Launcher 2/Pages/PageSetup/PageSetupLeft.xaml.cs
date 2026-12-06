@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -297,6 +297,18 @@ public partial class PageSetupLeft
                 if (ModMain.frmSetupJava is null)
                     ModMain.frmSetupJava = new PageSetupJava();
                 return ModMain.frmSetupJava;
+            }
+            case FormMain.PageSubType.SetupWallpaper:
+            {
+                if (ModMain.frmSetupWallpaper is null)
+                    ModMain.frmSetupWallpaper = new PageSetupWallpaper();
+                return ModMain.frmSetupWallpaper;
+            }
+            case FormMain.PageSubType.SetupMusic:
+            {
+                if (ModMain.frmSetupMusic is null)
+                    ModMain.frmSetupMusic = new PageSetupMusic();
+                return ModMain.frmSetupMusic;
             }
 
             default:
