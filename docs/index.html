@@ -158,6 +158,16 @@
   .table a{color:var(--blue);text-decoration:none;font-weight:650}
   .table a:hover{text-decoration:underline}
 
+  /* 启动器截图 */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+  .shot{margin:0;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.72);border:1px solid var(--card-line);
+    box-shadow:0 22px 46px -26px rgba(11,62,168,.45);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+  .shot:hover{transform:translateY(-6px);box-shadow:0 30px 60px -26px rgba(11,62,168,.55)}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:1125/688;object-fit:cover}
+  .shot figcaption{display:flex;gap:9px;align-items:baseline;padding:12px 14px 13px;font-size:13px;line-height:1.55;color:var(--ink-dim);
+    border-top:1px solid rgba(29,108,245,.1)}
+  .shot figcaption b{color:var(--blue);font-weight:750;font-size:12px;letter-spacing:.08em;flex:0 0 auto}
+
   pre{background:#06122b;color:#d8e6ff;padding:18px 18px;border-radius:16px;overflow:auto;font-size:13px;line-height:1.7;
     box-shadow:0 22px 44px -26px rgba(6,18,43,.9)}
   pre .c{color:#7c92b0}
@@ -491,6 +501,30 @@
         <tr><td>安装方式</td><td>放到任意目录双击运行；首次启动会在同目录生成 <code>PCL/</code> 数据目录</td></tr>
         <tr><td>作者主页</td><td><a href="https://tiansha106.github.io/">tiansha106.github.io</a>　·　<a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">源码仓库</a></td></tr>
       </table>
+    </div>
+  </section>
+
+<div class="divider"></div>
+
+  <!-- 启动器截图 -->
+  <section id="shots">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="tag">Screenshots</div><h2>启动器截图</h2></div></div>
+      <p class="sec-desc reveal">全是 3.01.2 里的真实界面：音乐主页的 3D 歌词、内置的网易云音乐下载页、哲风壁纸浏览。点开可看原图。</p>
+      <div class="shots">
+        <figure class="shot reveal">
+          <a href="screens/01-music-home.png" target="_blank" rel="noopener"><img src="screens/01-music-home.png" alt="PCL EX 音乐主页：3D 歌词跟着播放滚动" loading="lazy" width="1125" height="688"></a>
+          <figcaption><b>01</b>音乐主页：按歌曲 ID 拉到歌词，逐行 3D 滚动，当前行高亮</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screens/02-music-download.png" target="_blank" rel="noopener"><img src="screens/02-music-download.png" alt="PCL EX 网易云音乐下载页：搜索、试听与下载" loading="lazy" width="1125" height="688"></a>
+          <figcaption><b>02</b>网易云音乐下载：搜歌名或粘链接，试听后直接下到背景音乐目录</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screens/03-wallpaper.png" target="_blank" rel="noopener"><img src="screens/03-wallpaper.png" alt="PCL EX 哲风壁纸浏览页：按名称或主题筛选" loading="lazy" width="1125" height="688"></a>
+          <figcaption><b>03</b>哲风壁纸：启动器内置浏览，按名称搜索、按主题筛选，一键设为背景</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
