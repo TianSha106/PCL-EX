@@ -147,18 +147,42 @@ public partial class PageSetupUpdate
         }
     }
 
-    public void BtnUpdate_Timer()
+    private bool _isUpdateTimerRunning;
+
+    public async void BtnUpdate_Timer()
     {
-        while (UpdateManager.updateLoader is not null && UpdateManager.updateLoader.State == ModBase.LoadState.Loading)
+        // 不能用 while + Thread.Sleep + RunInUi：该方法在 UI 线程被调用，RunInUi 会同步等待 UI 线程，
+        // 于是界面直接卡死（3.01.1 在后台已下载新版、打开更新页时必现）。改成 await，让出 UI 线程。
+        if (_isUpdateTimerRunning) return;
+        _isUpdateTimerRunning = true;
+        try
         {
-            ModBase.RunInUi(() => BtnUpdate.Text = Lang.Number(UpdateManager.updateLoader.Progress, "P2"));
-            Thread.Sleep(200);
+            while (UpdateManager.updateLoader is not null && UpdateManager.updateLoader.State == ModBase.LoadState.Loading)
+            {
+                BtnUpdate.Text = Lang.Number(UpdateManager.updateLoader.Progress, "P2");
+                await Task.Delay(200);
+            }
         }
+        finally
+        {
+            _isUpdateTimerRunning = false;
+        }
+
+        // 下载/校验结束后刷新按钮状态
+        if (UpdateManager.isUpdateWaitingRestart)
+            BtnUpdate.Text = Lang.Text("Setup.Update.RestartInstall");
+        else
+            BtnUpdate.Text = Lang.Text("Setup.Update.Install");
+        BtnUpdate.IsEnabled = true;
     }
 
     private void BtnUpdate_Click(object sender, MouseButtonEventArgs e)
     {
-        if (UpdateManager.isUpdateWaitingRestart) UpdateManager.UpdateRestart(true);
+        if (UpdateManager.isUpdateWaitingRestart)
+        {
+            UpdateManager.UpdateRestart(true);
+            return;
+        }
         // 开始更新流程
         UpdateManager.UpdateStart(UpdateEnums.UpdateType.UpdateNow);
     }
@@ -245,7 +269,7 @@ public partial class PageSetupUpdate
 
     private void BtnChangelog_Click(object sender, MouseButtonEventArgs e)
     {
-        ModBase.OpenWebsite("https://github.com/TianSha106/Plain-Craft-Launcher-Extend-Xtra/releases/v" + ModBase.versionBaseName);
+        ModBase.OpenWebsite("https://github.com/TianSha106/PCL-EX/releases/tag/v" + ModBase.versionBaseName);
     }
 
     public string VersionNameFormat(string str)

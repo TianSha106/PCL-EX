@@ -569,13 +569,45 @@ public class MyPageRight : AdornerDecorator
         }
     }
 
+    /// <summary>
+    ///     Whether WPF is using software rendering (common on older Windows 10 machines).
+    /// </summary>
+    private static bool IsSoftwareRendering
+    {
+        get
+        {
+            try
+            {
+                return RenderCapability.Tier >> 16 == 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
     // 逐个进入动画
     public void TriggerEnterAnimation(params FrameworkElement[] elements)
     {
         var realElements = elements.Where(e => e is not null);
         foreach (var Element in realElements)
             Element.Visibility = Visibility.Visible; // 页面均处于默认的隐藏状态
-        var aniList = new List<ModAnimation.AniData>();
+
+        // Software rendering (old Windows 10 machines / hardware acceleration off):
+        // do not fade-in each control, otherwise a stalled animation can leave the page invisible.
+        if (IsSoftwareRendering)
+        {
+            foreach (var Element in realElements)
+            foreach (var Control in GetAllAnimControls(Element))
+            {
+                Control.IsHitTestVisible = true;
+                Control.Opacity = 1d;
+                Control.RenderTransform = null;
+            }
+            ModAnimation.AniStart(ModAnimation.AaCode(() => PageOnEnterAnimationFinished(), after: true),
+                "PageRight PageChange " + pageUuid, true);
+            return;
+        }        var aniList = new List<ModAnimation.AniData>();
         var delay = 0;
         // 基础动画
         foreach (var Element in realElements)

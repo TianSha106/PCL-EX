@@ -252,7 +252,7 @@
       <a href="#build">构建</a>
       <a href="#license">协议</a>
     </nav>
-    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta" target="_blank" rel="noopener">获取 3.01.2 Beta ↗</a>
+    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta" target="_blank" rel="noopener">获取 3.01.2-fix Beta ↗</a>
   </div>
 </header>
 
@@ -265,10 +265,10 @@
         <h1>比 PCL CE <em>多一点</em><br>的那部分。</h1>
         <p class="lede">PCL EX 在原版 PCL CE 之上，只做它没有的东西：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画；现在还能在启动器里搜网易云、下载音乐，并在主页看 3D 滚动歌词。单文件绿色版，能和 PCL CE 同时开着。</p>
         <div class="hero-acts">
-          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
+          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
           <a class="btn ghost" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">☁︎ 蓝奏云（密码 pclex）</a>
         </div>
-        <p class="hero-note">当前版本 <b>3.01.2 Beta</b>（3.01.2）· Windows x64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code><br>Beta 版：设置 → 软件更新里的更新通道需切到「测试版 / Beta」</p>
+        <p class="hero-note">当前版本 <b>3.01.2-fix Beta</b>（3.01.2-fix-beta）· Windows x64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code><br>Beta 版：设置 → 软件更新里的更新通道需切到「测试版 / Beta」</p>
       </div>
       <div class="stage">
         <div class="ring r1"></div><div class="ring r2"></div>
@@ -476,10 +476,27 @@
   <section>
     <div class="wrap">
       <div class="strip">
-        <div class="stat reveal"><b>3.01.2</b><span>当前版本（Beta）</span></div>
+        <div class="stat reveal"><b>3.01.2-fix</b><span>当前版本（Beta）</span></div>
         <div class="stat reveal"><b>1 个 exe</b><span>单文件 · 免安装 · ~187 MB · 自包含运行时</span></div>
         <div class="stat reveal"><b>15 项</b><span>相对 PCL CE 的新增改动</span></div>
         <div class="stat reveal"><b>5 种</b><span>界面语言（简繁英法日）</span></div>
+      </div>
+    </div>
+  </section>
+
+<div class="divider"></div>
+
+  <!-- 更新日志 -->
+  <section id="changelog">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="tag">Changelog</div><h2>3.01.2-fix Beta 更新了什么</h2></div></div>
+      <p class="sec-desc reveal">在 3.01.2 Beta 基础上的修复与打磨。</p>
+      <div class="rules">
+        <div class="rule reveal"><b>修复 3.01.1 更新页卡死</b><br>3.01.1 检测到新版本后打开「软件更新」会卡死：按钮状态刷新改为异步并防重入，不再阻塞 UI 线程；更新日志链接改到本仓库 Releases。</div>
+        <div class="rule reveal"><b>下载完歌曲自动刷新</b><br>歌曲下载成功后立刻刷新背景音乐列表并开始播放。</div>
+        <div class="rule reveal"><b>无版权歌曲的兜底下载</b><br>网易云拿不到外链时，按歌名到歌曲宝（gequbao.com）找可下载链接；都失败则提示「没有找到合适的歌曲外链，下载失败」。</div>
+        <div class="rule reveal"><b>兼容旧款 Windows 10</b><br>软件渲染下跳过页面渐显/位移动画与音乐主页的模糊、阴影，避免页面打不开或卡顿。</div>
+        <div class="rule reveal"><b>哲风壁纸</b><br>默认显示官网首页推荐，支持关键词搜索，并能识别、下载动态壁纸（MP4）。</div>
       </div>
     </div>
   </section>
@@ -496,7 +513,7 @@
       <table class="table reveal">
         <tr><th style="width:130px">渠道</th><th>说明</th></tr>
         <tr><td>蓝奏云</td><td><a href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">tiansha106.lanzouw.com/b014xrmvch</a>　密码 <b>pclex</b></td></tr>
-        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta" target="_blank" rel="noopener">v3.01.2-beta</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
+        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta" target="_blank" rel="noopener">v3.01.2-fix-beta</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
         <tr><td>系统要求</td><td>Windows 10 1809 (17763) 或更高 · x64 / ARM64 · 需要 .NET 10 运行时（单文件已自带）</td></tr>
         <tr><td>安装方式</td><td>放到任意目录双击运行；首次启动会在同目录生成 <code>PCL/</code> 数据目录</td></tr>
         <tr><td>作者主页</td><td><a href="https://tiansha106.github.io/">tiansha106.github.io</a>　·　<a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">源码仓库</a></td></tr>

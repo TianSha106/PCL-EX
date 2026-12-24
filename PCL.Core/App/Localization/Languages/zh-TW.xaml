@@ -3670,6 +3670,7 @@
     <sys:String x:Key="Music.Online.Downloading">正在下載：{0}</sys:String>
     <sys:String x:Key="Music.Online.Downloaded">已下載：{0}</sys:String>
     <sys:String x:Key="Music.Online.DownloadFailed">下載失敗，可能沒有版權或需要會員</sys:String>
+    <sys:String x:Key="Music.Online.NoOuterLink">沒有找到合適的歌曲外鏈，下載失敗</sys:String>
     <sys:String x:Key="Music.Online.Unavailable">該歌曲暫無版權或需要會員，無法播放</sys:String>
     <sys:String x:Key="Music.Online.PreviewFailed">試聽失敗</sys:String>
     <sys:String x:Key="Launch.Homepage.Preset.PclManual.Removed">PCL 新功能說明書屬於 PCL CE 的內容，已從 PCL EX 中移除，已切換到「你知道嗎」主頁。</sys:String>
@@ -3683,6 +3684,7 @@
     <sys:String x:Key="Music.Homepage.NotFound">在網易雲音樂上沒有找到「{0}」</sys:String>
     <sys:String x:Key="Music.Homepage.Loaded">{0} · 共 {1} 行歌詞</sys:String>
     <sys:String x:Key="Music.Homepage.LoadFailed">歌詞載入失敗，請檢查網路連線</sys:String>    <sys:String x:Key="Wallpaper.Count">{0} wallpapers loaded</sys:String>
+<sys:String x:Key="Wallpaper.VideoBadge">動態</sys:String>
     <sys:String x:Key="Wallpaper.Downloaded">Wallpaper downloaded to the background folder and added to background candidates.</sys:String>
     <sys:String x:Key="Wallpaper.DownloadFailed">Failed to download the wallpaper. The website has been opened for you.</sys:String>
     <sys:String x:Key="Wallpaper.Downloading">Downloading wallpaper...</sys:String>

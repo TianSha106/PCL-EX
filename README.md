@@ -10,9 +10,9 @@
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 ![GitHub Downloads](https://img.shields.io/github/downloads/TianSha106/PCL-EX/total?style=for-the-badge&labelColor=444444&color=2ea44f)
 
-**当前版本：3.01.2 Beta（3.01.2）**
+**当前版本：3.01.2-fix Beta（3.01.2-fix-beta）**
 
-[⬇️ 下载 PCL EX 3.01.2 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta) ｜
+[⬇️ 下载 PCL EX 3.01.2-fix Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta) ｜
 [☁️ 蓝奏云下载](https://tiansha106.lanzouw.com/b014xrmvch)（密码：`pclex`） ｜
 [🌐 项目主页](https://tiansha106.github.io/PCL-EX/) ｜
 [🏠 作者主页](https://tiansha106.github.io/)
@@ -65,6 +65,16 @@ PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](http
 - **多语言**：内置简体中文、繁體中文、English、Français、日本語。
 - **可与 PCL CE 同时运行**：本地数据、缓存与单实例锁使用独立目录，两个启动器可同时打开。
 - **图标**：小图标为 EX 标志，中/大图标显示完整 Logo。
+
+## 🆕 更新日志
+
+### 3.01.2-fix Beta（3.01.2-fix-beta）
+
+- **修复 3.01.1 打开「软件更新」页卡死**：更新按钮状态刷新改为异步并防重入，不再阻塞 UI 线程；更新日志链接指向本仓库 Releases。
+- **下载歌曲后自动刷新背景音乐**：下载完成即刷新列表并开始播放。
+- **网易云拿不到外链时的兜底**：按歌名到歌曲宝（gequbao.com）查找可下载链接；都失败则提示「没有找到合适的歌曲外链，下载失败」。
+- **兼容旧款 Windows 10**：软件渲染下跳过页面渐显/位移动画与音乐主页的模糊、阴影，避免页面打不开或卡顿。
+- **哲风壁纸**：默认展示官网首页推荐，支持关键词搜索，识别并支持下载动态壁纸（MP4）。
 
 ## 💻 支持平台
 

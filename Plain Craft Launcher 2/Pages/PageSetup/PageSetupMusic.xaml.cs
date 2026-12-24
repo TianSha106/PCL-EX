@@ -314,14 +314,18 @@ public partial class PageSetupMusic
             LabStatus.Text = Lang.Text("Music.Online.Downloading", song.DisplayName);
             var path = await ModMusicOnline.DownloadAsync(song);
             ModMusic.RefreshListAfterDownload();
+            // 下载完成后立即刷新背景音乐列表并重新开始播放（与设置页「刷新背景音乐」一致，但不重复弹提示）
+            ModMusic.MusicRefreshPlay(false);
             LabStatus.Text = Lang.Text("Music.Online.Downloaded", Path.GetFileName(path));
             HintService.Hint(Lang.Text("Music.Online.Downloaded", Path.GetFileName(path)), HintType.Success);
         }
         catch (Exception ex)
         {
             ModBase.Log(ex, $"下载网易云歌曲失败（{song.Id}）", ModBase.LogLevel.Debug);
-            LabStatus.Text = Lang.Text("Music.Online.DownloadFailed");
-            HintService.Hint(Lang.Text("Music.Online.DownloadFailed"), HintType.Error);
+            // 没有合适外链时用模块给出的提示（没有找到合适的歌曲外链，下载失败）
+            var message = ex is InvalidOperationException ? ex.Message : Lang.Text("Music.Online.DownloadFailed");
+            LabStatus.Text = message;
+            HintService.Hint(message, HintType.Error);
         }
         finally
         {

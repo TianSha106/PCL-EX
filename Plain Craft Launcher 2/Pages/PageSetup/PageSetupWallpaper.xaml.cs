@@ -1,4 +1,5 @@
 using System.IO;
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -18,7 +19,16 @@ namespace PCL;
 /// </summary>
 public partial class PageSetupWallpaper
 {
-    private const string ListUrl = "https://haowallpaper.com/homeView";
+    /// <summary>
+    ///     首页推荐：站点根路径（分页加 ?page=N）。
+    /// </summary>
+    private const string HomeUrl = "https://haowallpaper.com/";
+
+    /// <summary>
+    ///     关键词搜索：?search=关键词，可带 &amp;page=N。
+    /// </summary>
+    private const string SearchUrl = "https://haowallpaper.com/homeView";
+
     private const string WebsiteUrl = "https://haowallpaper.com";
 
     private static readonly Regex ImageRegex =
@@ -108,12 +118,13 @@ public partial class PageSetupWallpaper
 
     private string BuildUrl(int page)
     {
-        var parts = new List<string>();
-        if (!string.IsNullOrWhiteSpace(_keyword))
-            parts.Add("search=" + Uri.EscapeDataString(_keyword));
+        // 没有关键词时展示网站首页推荐（根路径），有关键词时走站内搜索接口
+        if (string.IsNullOrWhiteSpace(_keyword))
+            return page > 1 ? $"{HomeUrl}?page={page}" : HomeUrl;
+        var url = $"{SearchUrl}?search={Uri.EscapeDataString(_keyword)}";
         if (page > 1)
-            parts.Add("page=" + page);
-        return parts.Count == 0 ? ListUrl : $"{ListUrl}?{string.Join("&", parts)}";
+            url += $"&page={page}";
+        return url;
     }
 
     private async Task LoadPageAsync(bool isFirstPage)
@@ -188,7 +199,7 @@ public partial class PageSetupWallpaper
             var imageUrl = match.Groups["img"].Value.Replace("\\/", "/");
             if (string.IsNullOrWhiteSpace(imageUrl))
                 continue;
-            var name = match.Groups["name"].Value.Replace("\\/", "/");
+            var name = WebUtility.HtmlDecode(match.Groups["name"].Value.Replace("\\/", "/"));
             items.Add(new WallpaperItem
             {
                 DetailUrl = match.Groups["url"].Value.Replace("\\/", "/"),
@@ -203,6 +214,28 @@ public partial class PageSetupWallpaper
                 .Select(match => match.Value)
                 .Distinct()
                 .Select(imageUrl => new WallpaperItem { ImageUrl = imageUrl, Name = "" }));
+
+        // 动态壁纸：首页推荐和搜索结果里的 <video> 卡片，title 与 JSON-LD 条目的 name 完全相同。
+        // src 是压缩后的预览视频（video_reduce_file），下载原视频时换成 pre_cache_file 同名 .mp4。
+        var videos = new Dictionary<string, string>();
+        foreach (Match video in Regex.Matches(html, "<video\\b[^>]*>", RegexOptions.Singleline))
+        {
+            var tag = video.Value;
+            var titleMatch = Regex.Match(tag, "title=\"([^\"]*)\"");
+            var srcMatch = Regex.Match(tag, "src=\"([^\"]*)\"");
+            if (!titleMatch.Success || !srcMatch.Success)
+                continue;
+            var title = WebUtility.HtmlDecode(titleMatch.Groups[1].Value).Replace("\\/", "/");
+            var src = WebUtility.HtmlDecode(srcMatch.Groups[1].Value).Replace("\\/", "/");
+            if (string.IsNullOrWhiteSpace(src))
+                continue;
+            videos[title] = src;
+        }
+
+        if (videos.Count > 0)
+            foreach (var item in items)
+                if (videos.TryGetValue(item.Name, out var videoUrl))
+                    item.VideoUrl = videoUrl;
 
         return items;
     }
@@ -255,6 +288,24 @@ public partial class PageSetupWallpaper
                 Child = new TextBlock
                 {
                     Text = resolution,
+                    Foreground = Brushes.White,
+                    FontSize = 11,
+                    FontWeight = FontWeights.Bold
+                }
+            });
+
+        if (item.IsVideo)
+            cardGrid.Children.Add(new Border
+            {
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Top,
+                Margin = new Thickness(8),
+                Padding = new Thickness(6, 1, 6, 2),
+                CornerRadius = new CornerRadius(4),
+                Background = new SolidColorBrush(Color.FromArgb(200, 0, 122, 204)),
+                Child = new TextBlock
+                {
+                    Text = Lang.Text("Wallpaper.VideoBadge"),
                     Foreground = Brushes.White,
                     FontSize = 11,
                     FontWeight = FontWeights.Bold
@@ -345,11 +396,17 @@ public partial class PageSetupWallpaper
         try
         {
             Directory.CreateDirectory(folder);
-            // cache_file 是压缩过的预览图，pre_cache_file 才是原图
-            var fullUrl = item.ImageUrl.Replace("/cache_file/", "/pre_cache_file/");
+            // 静态壁纸：cache_file 是压缩过的预览图，pre_cache_file 才是原图；
+            // 动态壁纸：video_reduce_file 是压缩预览，pre_cache_file 里是同名的原视频。
+            var fullUrl = item.IsVideo
+                ? item.VideoUrl.Replace("/video_reduce_file/", "/pre_cache_file/")
+                : item.ImageUrl.Replace("/cache_file/", "/pre_cache_file/");
+            var previewUrl = item.IsVideo ? item.VideoUrl : item.ImageUrl;
             var fileName = Path.GetFileName(new Uri(fullUrl).AbsolutePath);
             if (string.IsNullOrWhiteSpace(fileName))
-                fileName = $"HallWallpaper_{DateTime.Now:yyyyMMddHHmmss}.png";
+                fileName = item.IsVideo
+                    ? $"HallWallpaper_{DateTime.Now:yyyyMMddHHmmss}.mp4"
+                    : $"HallWallpaper_{DateTime.Now:yyyyMMddHHmmss}.png";
             var target = Path.Combine(folder, fileName);
 
             LabStatus.Text = Lang.Text("Wallpaper.Downloading");
@@ -359,9 +416,9 @@ public partial class PageSetupWallpaper
             }
             catch (Exception ex)
             {
-                // 原图下载失败时退回预览图
-                ModBase.Log(ex, $"[Wallpaper] 原图下载失败，尝试预览图：{fullUrl}", ModBase.LogLevel.Debug);
-                await ModNet.NetDownloadByClient(item.ImageUrl, target, true);
+                // 原图 / 原视频下载失败时退回预览
+                ModBase.Log(ex, $"[Wallpaper] 原文件下载失败，尝试预览：{fullUrl}", ModBase.LogLevel.Debug);
+                await ModNet.NetDownloadByClient(previewUrl, target, true);
             }
 
             LabStatus.Text = "";
@@ -384,5 +441,12 @@ public partial class PageSetupWallpaper
         public string DetailUrl { get; init; } = "";
         public string ImageUrl { get; init; } = "";
         public string Name { get; init; } = "";
+
+        /// <summary>
+        ///     动态壁纸的预览视频地址（.../video_reduce_file/xxx.mp4），为空表示静态壁纸。
+        /// </summary>
+        public string VideoUrl { get; set; } = "";
+
+        public bool IsVideo => !string.IsNullOrWhiteSpace(VideoUrl);
     }
 }

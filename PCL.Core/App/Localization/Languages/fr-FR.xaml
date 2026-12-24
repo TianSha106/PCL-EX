@@ -3093,6 +3093,7 @@ Ce que vous pouvez essayer
     <sys:String x:Key="Music.Online.Downloading">Downloading: {0}</sys:String>
     <sys:String x:Key="Music.Online.Downloaded">Downloaded: {0}</sys:String>
     <sys:String x:Key="Music.Online.DownloadFailed">Download failed, the song may be unavailable or require a membership</sys:String>
+    <sys:String x:Key="Music.Online.NoOuterLink">Aucun lien de chanson approprié trouvé, téléchargement échoué</sys:String>
     <sys:String x:Key="Music.Online.Unavailable">This song is unavailable or requires a membership</sys:String>
     <sys:String x:Key="Music.Online.PreviewFailed">Failed to preview</sys:String>
     <sys:String x:Key="Launch.Homepage.Preset.PclManual.Removed">The "What's New" manual belongs to PCL CE and has been removed from PCL EX; switched to the Trivia homepage.</sys:String>
@@ -3106,6 +3107,7 @@ Ce que vous pouvez essayer
     <sys:String x:Key="Music.Homepage.NotFound">"{0}" was not found on NetEase Cloud Music</sys:String>
     <sys:String x:Key="Music.Homepage.Loaded">{0} · {1} lyric lines</sys:String>
     <sys:String x:Key="Music.Homepage.LoadFailed">Failed to load lyrics, please check your network</sys:String>    <sys:String x:Key="Wallpaper.Count">{0} wallpapers loaded</sys:String>
+<sys:String x:Key="Wallpaper.VideoBadge">Dynamique</sys:String>
     <sys:String x:Key="Wallpaper.Downloaded">Wallpaper downloaded to the background folder and added to background candidates.</sys:String>
     <sys:String x:Key="Wallpaper.DownloadFailed">Failed to download the wallpaper. The website has been opened for you.</sys:String>
     <sys:String x:Key="Wallpaper.Downloading">Downloading wallpaper...</sys:String>

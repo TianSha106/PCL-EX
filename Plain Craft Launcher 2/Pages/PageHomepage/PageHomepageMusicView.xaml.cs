@@ -28,6 +28,9 @@ public partial class PageHomepageMusicView
     private static readonly Brush DimBrush =
         new SolidColorBrush(Color.FromArgb(0xA6, 0xFF, 0xFF, 0xFF));
 
+    // Software rendering (old Windows 10 machines / hardware acceleration off): drop heavy effects.
+    private static readonly bool IsLowEnd = RenderCapability.Tier >> 16 == 0;
+
     private readonly DispatcherTimer _timer;
     private readonly List<TextBlock> _elements = [];
     private readonly List<ModMusicOnline.LyricLine> _lines = [];
@@ -39,7 +42,8 @@ public partial class PageHomepageMusicView
     public PageHomepageMusicView()
     {
         InitializeComponent();
-        _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(50) };
+        _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(IsLowEnd ? 160 : 50) };
+        if (IsLowEnd) ImgBackdrop.Effect = null;
         _timer.Tick += Timer_Tick;
         Loaded += (_, _) =>
         {
@@ -315,7 +319,10 @@ public partial class PageHomepageMusicView
             {
                 block.Foreground = CurrentBrush;
                 block.FontWeight = FontWeights.Bold;
-                block.Effect = new DropShadowEffect
+                if (IsLowEnd)
+                    block.Effect = null;
+                else
+                    block.Effect = new DropShadowEffect
                 {
                     Color = Color.FromRgb(0x7F, 0xE3, 0xC4),
                     BlurRadius = 22d,

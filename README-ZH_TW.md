@@ -9,9 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 
-**目前版本：3.01.2 Beta（3.01.2）**
+**目前版本：3.01.2-fix Beta（3.01.2-fix-beta）**
 
-[⬇️ 下載 PCL EX 3.01.2 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta) ｜
+[⬇️ 下載 PCL EX 3.01.2-fix Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta) ｜
 [☁️ 藍奏雲下載](https://tiansha106.lanzouw.com/b014xrmvch)（密碼：`pclex`） ｜
 [🌐 專案首頁](https://tiansha106.github.io/PCL-EX/)
 
@@ -39,6 +39,16 @@ PCL EX（Plain Craft Launcher EX）是基於 [PCL](https://github.com/Meloong-Gi
 - **登入**：建立設定檔時可直接選擇離線或第三方登入，不必先登入正版帳號。
 - **多語言**：簡體中文、繁體中文、English、Français、日本語。
 - **可與 PCL CE 同時執行**：本機資料、快取與單一實例鎖使用獨立目錄。
+
+## 更新紀錄
+
+### 3.01.2-fix Beta（3.01.2-fix-beta）
+
+- **修復 3.01.1 開啟「軟體更新」頁卡死**：更新按鈕狀態重新整理改為非同步並防止重入。
+- **下載歌曲後自動重新整理背景音樂**。
+- **網易雲拿不到外鏈時的備援**：依歌名到歌曲寶（gequbao.com）尋找可下載連結，仍失敗則提示沒有找到合適的歌曲外鏈。
+- **相容舊款 Windows 10**：軟體轉譯下略過頁面漸顯／位移動畫與音樂主頁的模糊、陰影。
+- **哲風壁紙**：預設顯示官網首頁推薦，支援關鍵字搜尋，可辨識並下載動態桌布（MP4）。
 
 ## 支援平台
 

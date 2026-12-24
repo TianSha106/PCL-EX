@@ -310,32 +310,231 @@ public static class ModMusicOnline
     {
         var folder = targetFolder ?? Path.Combine(ModBase.exePath, "PCL", "Musics");
         Directory.CreateDirectory(folder);
-        var url = await GetPlayUrlAsync(song.Id);
-        if (url is null)
-            throw new InvalidOperationException(Lang.Text("Music.Online.Unavailable"));
-
         var path = Path.Combine(folder, song.FileName + ".mp3");
         path = GetUniquePath(path);
-        ModBase.Log("[Music] 开始下载网易云歌曲：" + song.DisplayName);
-        await ModNet.NetDownloadByClient(url, path, true);
-        if (!File.Exists(path) || new FileInfo(path).Length < 16 * 1024)
-        {
-            var invalid = path + ".invalid";
-            try
-            {
-                if (File.Exists(path)) File.Move(path, invalid, true);
-                if (File.Exists(invalid)) File.Delete(invalid);
-            }
-            catch
-            {
-                // 忽略清理失败
-            }
 
-            throw new IOException(Lang.Text("Music.Online.DownloadFailed"));
+        // 1. 优先走网易云自己的外链
+        var url = await GetPlayUrlAsync(song.Id);
+        if (url is not null)
+        {
+            ModBase.Log("[Music] 开始下载网易云歌曲：" + song.DisplayName);
+            if (await TryDownloadFileAsync(url, path))
+                return path;
+        }
+        else
+        {
+            ModBase.Log($"[Music] 网易云没有版权 / 拿不到外链（{song.Id}），改用歌曲宝搜索「{song.Name}」");
         }
 
-        return path;
+        // 2. 网易云没有外链或下载失败 → 用同样的歌名去歌曲宝（gequbao.com）找外链
+        var fallbackUrl = await GetGequbaoPlayUrlAsync(song);
+        if (fallbackUrl is not null)
+        {
+            ModBase.Log("[Music] 尝试歌曲宝外链：" + fallbackUrl);
+            if (await TryDownloadFileAsync(fallbackUrl, path))
+                return path;
+        }
+
+        // 3. 都失败 → 按用户要求给出统一提示
+        throw new InvalidOperationException(Lang.Text("Music.Online.NoOuterLink"));
     }
+
+    /// <summary>
+    ///     下载外链到指定路径；文件不存在、过小或下载异常都返回 false（并清理坏文件）。
+    /// </summary>
+    private static async Task<bool> TryDownloadFileAsync(string url, string path)
+    {
+        try
+        {
+            await ModNet.NetDownloadByClient(url, path, true);
+            if (File.Exists(path) && new FileInfo(path).Length >= 16 * 1024)
+                return true;
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "歌曲外链下载失败", ModBase.LogLevel.Debug);
+        }
+
+        try
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+        catch
+        {
+            // 忽略清理失败
+        }
+
+        return false;
+    }
+
+    #region 歌曲宝（gequbao.com）外链兜底
+
+    private const string GequbaoBase = "https://www.gequbao.com";
+    private static readonly Regex GequbaoMusicLinkRegex = new(@"/music/(\d+)", RegexOptions.Compiled);
+    private static readonly Regex GequbaoAppDataRegex = new(@"window\.appData\s*=\s*JSON\.parse\('(.*?)'\)", RegexOptions.Compiled | RegexOptions.Singleline);
+
+    /// <summary>
+    ///     网易云没有版权、拿不到外链时，用相同的歌名到歌曲宝搜索并解析下载外链。
+    ///     返回 null 表示没找到合适的歌曲外链。
+    /// </summary>
+    private static async Task<string?> GetGequbaoPlayUrlAsync(NeteaseSong song)
+    {
+        try
+        {
+            using var handler = new HttpClientHandler { AllowAutoRedirect = true };
+            using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20) };
+            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent",
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36");
+            client.DefaultRequestHeaders.TryAddWithoutValidation("Accept-Language", "zh-CN,zh;q=0.9");
+
+            var keyword = string.IsNullOrWhiteSpace(song.Name) ? song.DisplayName : song.Name;
+            var searchUrl = GequbaoBase + "/s/" + Uri.EscapeDataString(keyword);
+            var searchHtml = await client.GetStringAsync(searchUrl);
+            var ids = GequbaoMusicLinkRegex.Matches(searchHtml).Select(m => m.Groups[1].Value).Distinct().Take(8).ToList();
+            if (ids.Count == 0)
+            {
+                ModBase.Log($"[Music] 歌曲宝搜索「{keyword}」没有结果");
+                return null;
+            }
+
+            // 先尝试标题和歌名一致的候选，再放宽到其余候选
+            var candidates = new List<(string Id, int Rank)>();
+            var pages = new Dictionary<string, string>();
+            foreach (var id in ids)
+            {
+                var pageUrl = GequbaoBase + "/music/" + id;
+                string page;
+                try
+                {
+                    page = await client.GetStringAsync(pageUrl);
+                }
+                catch (Exception ex)
+                {
+                    ModBase.Log(ex, $"歌曲宝歌曲页 {id} 读取失败", ModBase.LogLevel.Debug);
+                    continue;
+                }
+
+                string title = "";
+                try
+                {
+                    var match = GequbaoAppDataRegex.Match(page);
+                    if (match.Success)
+                    {
+                        var data = JsonNode.Parse(Regex.Unescape(match.Groups[1].Value)) as JsonObject;
+                        title = data?["mp3_title"]?.GetValue<string>() ?? "";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ModBase.Log(ex, $"歌曲宝歌曲页 {id} 解析失败", ModBase.LogLevel.Debug);
+                    continue;
+                }
+
+                pages[id] = page;
+                candidates.Add((id, IsGequbaoSongMatched(title, song) ? 0 : 1));
+            }
+
+            foreach (var candidate in candidates.OrderBy(c => c.Rank))
+            {
+                var pageUrl = GequbaoBase + "/music/" + candidate.Id;
+                try
+                {
+                    var app = ReadGequbaoAppData(pages[candidate.Id]);
+                    if (app is null) continue;
+                    var title = app["mp3_title"]?.GetValue<string>() ?? "";
+                    var url = app["mp3_url_a"]?.GetValue<string>();
+                    if (string.IsNullOrWhiteSpace(url))
+                    {
+                        var playId = app["play_id"]?.GetValue<string>();
+                        if (string.IsNullOrWhiteSpace(playId)) continue;
+                        using var request = new HttpRequestMessage(HttpMethod.Post, GequbaoBase + "/member/common-play-url");
+                        request.Headers.TryAddWithoutValidation("Referer", pageUrl);
+                        request.Headers.TryAddWithoutValidation("Origin", GequbaoBase);
+                        request.Headers.TryAddWithoutValidation("X-Requested-With", "XMLHttpRequest");
+                        request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
+                        {
+                            ["id"] = playId,
+                            ["purpose"] = "download"
+                        });
+                        using var response = await client.SendAsync(request);
+                        var text = await response.Content.ReadAsStringAsync();
+                        var root = JsonNode.Parse(text) as JsonObject;
+                        if (root?["code"]?.GetValue<int>() != 1)
+                        {
+                            ModBase.Log($"[Music] 歌曲宝 {candidate.Id} 没有返回外链：{(text.Length > 200 ? text[..200] : text)}");
+                            continue;
+                        }
+
+                        url = root["data"]?["url"]?.GetValue<string>();
+                    }
+
+                    if (string.IsNullOrWhiteSpace(url)) continue;
+                    if (url.Contains("antiserver.kuwo.cn", StringComparison.Ordinal))
+                        url = await ConvertKuwoUrlAsync(client, url) ?? url;
+                    if (string.IsNullOrWhiteSpace(url)) continue;
+                    ModBase.Log($"[Music] 歌曲宝命中「{title}」（id {candidate.Id}）：{url}");
+                    return url;
+                }
+                catch (Exception ex)
+                {
+                    ModBase.Log(ex, $"歌曲宝候选 {candidate.Id} 解析外链失败", ModBase.LogLevel.Debug);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "歌曲宝搜索失败", ModBase.LogLevel.Debug);
+        }
+
+        return null;
+    }
+
+    private static JsonObject? ReadGequbaoAppData(string page)
+    {
+        var match = GequbaoAppDataRegex.Match(page);
+        if (!match.Success) return null;
+        return JsonNode.Parse(Regex.Unescape(match.Groups[1].Value)) as JsonObject;
+    }
+
+    private static bool IsGequbaoSongMatched(string title, NeteaseSong song)
+    {
+        if (string.IsNullOrWhiteSpace(title)) return false;
+        var a = NormalizeSongTitle(title);
+        var b = NormalizeSongTitle(song.Name ?? "");
+        if (a.Length == 0 || b.Length == 0) return false;
+        return a.Contains(b, StringComparison.OrdinalIgnoreCase) || b.Contains(a, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string NormalizeSongTitle(string title)
+    {
+        return Regex.Replace(title ?? "", @"[\s（）()\[\]【】\-_·.。，,、'""]", "").ToLowerInvariant();
+    }
+
+    /// <summary>
+    ///     歌曲宝返回的部分酷我链接是 antiserver 中转地址，需要追加 type=convert_url3 转换后才能下载。
+    /// </summary>
+    private static async Task<string?> ConvertKuwoUrlAsync(HttpClient client, string url)
+    {
+        try
+        {
+            var builder = new UriBuilder(url);
+            var parts = builder.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries)
+                .Where(p => !p.StartsWith("type=", StringComparison.OrdinalIgnoreCase)).ToList();
+            parts.Add("type=convert_url3");
+            builder.Query = string.Join("&", parts);
+            var text = await client.GetStringAsync(builder.Uri);
+            var match = Regex.Match(text, "\"url\"\\s*:\\s*\"([^\"]+)\"");
+            if (!match.Success) return null;
+            return Regex.Unescape(match.Groups[1].Value).Replace("\\/", "/");
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "酷我外链转换失败", ModBase.LogLevel.Debug);
+            return null;
+        }
+    }
+
+    #endregion
 
     #endregion
 

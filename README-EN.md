@@ -9,9 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 
-**Version 3.01.2 Beta (3.01.2)**
+**Version 3.01.2-fix Beta (3.01.2-fix-beta)**
 
-[⬇️ Download 3.01.2 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-beta) ｜
+[⬇️ Download 3.01.2-fix Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta) ｜
 [☁️ Lanzou Cloud](https://tiansha106.lanzouw.com/b014xrmvch) (password: `pclex`) ｜
 [🌐 Website](https://tiansha106.github.io/PCL-EX/)
 
@@ -39,6 +39,16 @@ Version numbers do not strictly match upstream. Please report issues in [this re
 - **Login** — offline or third-party profiles can be created without a Microsoft account first.
 - **i18n** — Simplified Chinese, Traditional Chinese, English, Français, 日本語.
 - **Runs alongside PCL CE** — separate local data, cache and single-instance lock.
+
+## Changelog
+
+### 3.01.2-fix Beta (3.01.2-fix-beta)
+
+- **Fixed the "Software Update" freeze on 3.01.1**: the update-button state refresh is now async and re-entrancy safe; the changelog link points to this repository's Releases.
+- **Auto-refresh background music after a download** completes.
+- **Fallback when NetEase has no playable URL**: looks the song up on gequbao.com; if that fails too, reports that no suitable song link was found.
+- **Older Windows 10 machines**: software-rendered mode skips the page fade/slide animations and the music homepage blur/shadows so pages always appear.
+- **Haowallpaper**: shows the site homepage recommendations by default, supports keyword search, and detects/downloads live wallpapers (MP4).
 
 ## Platforms
 

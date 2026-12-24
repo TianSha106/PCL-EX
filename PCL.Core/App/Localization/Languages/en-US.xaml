@@ -3093,6 +3093,7 @@
     <sys:String x:Key="Music.Online.Downloading">Downloading: {0}</sys:String>
     <sys:String x:Key="Music.Online.Downloaded">Downloaded: {0}</sys:String>
     <sys:String x:Key="Music.Online.DownloadFailed">Download failed, the song may be unavailable or require a membership</sys:String>
+    <sys:String x:Key="Music.Online.NoOuterLink">No suitable song link was found, download failed</sys:String>
     <sys:String x:Key="Music.Online.Unavailable">This song is unavailable or requires a membership</sys:String>
     <sys:String x:Key="Music.Online.PreviewFailed">Failed to preview</sys:String>
     <sys:String x:Key="Launch.Homepage.Preset.PclManual.Removed">The "What's New" manual belongs to PCL CE and has been removed from PCL EX; switched to the Trivia homepage.</sys:String>
@@ -3109,6 +3110,7 @@
     <sys:String x:Key="Wallpaper.SearchNoResult">No matching wallpaper. Try another keyword or theme.</sys:String>
     <sys:String x:Key="Wallpaper.OpenWebsite">Open website</sys:String>
     <sys:String x:Key="Wallpaper.Count">{0} wallpapers loaded</sys:String>
+    <sys:String x:Key="Wallpaper.VideoBadge">Dynamic</sys:String>
     <sys:String x:Key="Wallpaper.Theme.All">All themes</sys:String>
     <sys:String x:Key="Wallpaper.Theme.Landscape">Landscape</sys:String>
     <sys:String x:Key="Wallpaper.Theme.Anime">Anime</sys:String>

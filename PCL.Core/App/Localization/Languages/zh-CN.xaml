@@ -3093,6 +3093,7 @@
     <sys:String x:Key="Music.Online.Downloading">正在下载：{0}</sys:String>
     <sys:String x:Key="Music.Online.Downloaded">已下载：{0}</sys:String>
     <sys:String x:Key="Music.Online.DownloadFailed">下载失败，可能没有版权或需要会员</sys:String>
+    <sys:String x:Key="Music.Online.NoOuterLink">没有找到合适的歌曲外链，下载失败</sys:String>
     <sys:String x:Key="Music.Online.Unavailable">该歌曲暂无版权或需要会员，无法播放</sys:String>
     <sys:String x:Key="Music.Online.PreviewFailed">试听失败</sys:String>
     <sys:String x:Key="Launch.Homepage.Preset.PclManual.Removed">PCL 新功能说明书属于 PCL CE 的内容，已从 PCL EX 中移除，已切换到「你知道吗」主页。</sys:String>
@@ -3109,6 +3110,7 @@
     <sys:String x:Key="Wallpaper.SearchNoResult">没有找到匹配的壁纸，换个关键词或主题试试</sys:String>
     <sys:String x:Key="Wallpaper.OpenWebsite">打开网站</sys:String>
     <sys:String x:Key="Wallpaper.Count">已加载 {0} 张壁纸</sys:String>
+    <sys:String x:Key="Wallpaper.VideoBadge">动态</sys:String>
     <sys:String x:Key="Wallpaper.Theme.All">全部主题</sys:String>
     <sys:String x:Key="Wallpaper.Theme.Landscape">风景</sys:String>
     <sys:String x:Key="Wallpaper.Theme.Anime">动漫</sys:String>
