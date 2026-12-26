@@ -1,4 +1,4 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 using System.Windows.Input;
 using PCL.Core.App.Localization;
 
@@ -52,6 +52,20 @@ public partial class PageDownloadLeft : IRefreshable
                 }
 
                 ItemMod.Checked = true;
+                break;
+            }
+            case FormMain.PageSubType.DownloadPlugin:
+            {
+                ModComp.compProjectCache.Clear();
+                ModComp.compFilesCache.Clear();
+                if (ModMain.frmDownloadPlugin is not null)
+                {
+                    ModMain.frmDownloadPlugin.Content.storage = new ModComp.CompProjectStorage();
+                    ModMain.frmDownloadPlugin.Content.page = 0;
+                    ModMain.frmDownloadPlugin.PageLoaderRestart();
+                }
+
+                ItemPlugin.Checked = true;
                 break;
             }
             case FormMain.PageSubType.DownloadPack:
@@ -260,6 +274,12 @@ public partial class PageDownloadLeft : IRefreshable
                 if (ModMain.frmDownloadMod is null)
                     ModMain.frmDownloadMod = new PageDownloadMod();
                 return ModMain.frmDownloadMod;
+            }
+            case FormMain.PageSubType.DownloadPlugin:
+            {
+                if (ModMain.frmDownloadPlugin is null)
+                    ModMain.frmDownloadPlugin = new PageDownloadPlugin();
+                return ModMain.frmDownloadPlugin;
             }
             case FormMain.PageSubType.DownloadPack:
             {

@@ -1,10 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.ObjectModel;
 using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using FluentValidation;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -55,6 +56,7 @@ public partial class PageDownloadCompDetail
             ? Visibility.Visible
             : Visibility.Collapsed;
         RefreshFavoriteButton();
+        RefreshServerLinkCard();
 
         ModAnimation.AniControlEnabled -= 1;
     }
@@ -274,6 +276,7 @@ public partial class PageDownloadCompDetail
                     ModComp.CompType.Shader => Lang.Text("Download.Comp.Type.Shader"),
                     ModComp.CompType.DataPack => Lang.Text("Download.Comp.Type.DataPack"),
                     ModComp.CompType.World => Lang.Text("Download.Comp.Type.World"),
+                    ModComp.CompType.Plugin => Lang.Text("Download.Comp.Type.Plugin"),
                     _ => ""
                 };
 
@@ -289,6 +292,7 @@ public partial class PageDownloadCompDetail
                         case ModComp.CompType.ResourcePack: subFolder = "resourcepacks\\"; break;
                         case ModComp.CompType.Shader: subFolder = "shaderpacks\\"; break;
                         case ModComp.CompType.World: subFolder = "saves\\"; break;
+                        case ModComp.CompType.Plugin: subFolder = "plugins\\"; break;
                         case ModComp.CompType.DataPack: subFolder = ""; break; // 导航到版本根目录
                     }
 
@@ -375,22 +379,33 @@ public partial class PageDownloadCompDetail
 
                 // 获取文件名并弹窗
                 var fileName = ModComp.CompFileNameGet(_project, file);
+                var linkedServer = GetLinkedServer();
                 ModBase.RunInUi(() =>
                 {
-                    var target = SystemDialogs.SelectSaveFile(Lang.Text("Download.Comp.Detail.SelectSaveLocation"),
-                        fileName, Lang.Text("Download.Comp.Detail.ResourceFile.Filter", desc) + "|" +
-                                  (file.Type == ModComp.CompType.Mod
-                                      ? file.FileName.EndsWith(".litemod") ? "*.litemod" : "*.jar"
-                                      : file.FileName.EndsWith(".mrpack")
-                                          ? "*.mrpack"
-                                          : "*.zip"),
-                        defaultFolder);
+                    string target;
+                    if (linkedServer is not null)
+                    {
+                        // 与开服器联动：直接保存到服务器的 mods / plugins 文件夹
+                        target = Path.Combine(ModServerHost.GetModsFolder(linkedServer), ModComp.CompFileNameSanitize(file.FileName));
+                        ModBase.Log($"[Comp] 开服器联动：直接保存到 {target}");
+                    }
+                    else
+                    {
+                        target = SystemDialogs.SelectSaveFile(Lang.Text("Download.Comp.Detail.SelectSaveLocation"),
+                            fileName, Lang.Text("Download.Comp.Detail.ResourceFile.Filter", desc) + "|" +
+                                      ((file.Type == ModComp.CompType.Mod || file.Type == ModComp.CompType.Plugin)
+                                          ? file.FileName.EndsWith(".litemod") ? "*.litemod" : "*.jar"
+                                          : file.FileName.EndsWith(".mrpack")
+                                              ? "*.mrpack"
+                                              : "*.zip"),
+                            defaultFolder);
+                    }
 
                     if (!target.Contains("\\")) return;
 
                     // 记录缓存路径
                     var targetDir = ModBase.GetPathFromFullPath(target);
-                    if (target != defaultFolder)
+                    if (linkedServer is null && target != defaultFolder)
                     {
                         if (cachedFolder.ContainsKey(file.Type))
                             cachedFolder[file.Type] = targetDir;
@@ -398,8 +413,8 @@ public partial class PageDownloadCompDetail
                             cachedFolder.Add(file.Type, targetDir);
                     }
 
-                    if (file.Type == ModComp.CompType.Mod && Config.Download.Comp.AutoInstallDependencies &&
-                        file.Dependencies.Any())
+                    if (linkedServer is null && file.Type == ModComp.CompType.Mod &&
+                        Config.Download.Comp.AutoInstallDependencies && file.Dependencies.Any())
                     {
                         try
                         {
@@ -623,8 +638,64 @@ public partial class PageDownloadCompDetail
         }
     }
 
-    #region 加载器
+    /// <summary>
+    ///     获取当前详情页关联的开服器服务器（仅插件 / 模组页且类别一致时有效）。
+    /// </summary>
+    private ServerInstance GetLinkedServer()
+    {
+        if (_pageType != ModComp.CompType.Plugin && _pageType != ModComp.CompType.Mod) return null;
+        var server = ModServerHost.GetDownloadLinkServer();
+        if (server is null) return null;
+        return ModServerHost.GetCompType(server.Type) == _pageType ? server : null;
+    }
 
+    /// <summary>
+    ///     刷新开服器联动卡片的显示状态。
+    /// </summary>
+    public void RefreshServerLinkCard()
+    {
+        try
+        {
+            if (CardServerLink is null) return;
+            var server = GetLinkedServer();
+            if (server is null)
+            {
+                CardServerLink.Visibility = Visibility.Collapsed;
+                return;
+            }
+            var desc = _pageType == ModComp.CompType.Plugin ? Lang.Text("Download.Comp.Type.Plugin") : Lang.Text("Download.Comp.Type.Mod");
+            var folderName = ModServerHost.IsModLoader(server.Type) ? "mods" : "plugins";
+            LabServerLink.Text = Lang.Text("Download.Comp.ServerLink.Message", desc, server.Name, server.Type, server.Version, folderName);
+            LabServerLinkFolder.Text = Lang.Text("Download.Comp.ServerLink.Folder", ModServerHost.GetModsFolder(server));
+            CardServerLink.Visibility = Visibility.Visible;
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "刷新开服器联动卡片失败");
+        }
+    }
+
+    private void BtnServerLinkBack_Click(object sender, MouseButtonEventArgs e)
+    {
+        if (ModMain.frmGameLinkLeft is not null)
+            ModMain.frmGameLinkLeft.pageID = FormMain.PageSubType.ToolsServerHost;
+        ModMain.frmMain.PageChange(FormMain.PageType.GameLink, FormMain.PageSubType.ToolsServerHost);
+    }
+
+    private void BtnServerLinkFolder_Click(object sender, MouseButtonEventArgs e)
+    {
+        var server = GetLinkedServer();
+        if (server is null) return;
+        ModBase.OpenExplorer(ModServerHost.GetModsFolder(server));
+    }
+
+    private void BtnServerLinkCancel_Click(object sender, MouseButtonEventArgs e)
+    {
+        ModServerHost.DownloadLinkFolder = null;
+        RefreshServerLinkCard();
+    }
+
+    #region 加载器
     private readonly ModLoader.LoaderTask<int, List<ModComp.CompFile>> _compFileLoader;
 
     public PageDownloadCompDetail()
@@ -648,6 +719,9 @@ public partial class PageDownloadCompDetail
         BtnFavorites.Click += BtnFavorites_Click;
         BtnIntroLinkCopy.Click += BtnIntroLinkCopy_Click;
         BtnTranslate.Click += BtnTranslate_Click;
+        BtnServerLinkBack.Click += BtnServerLinkBack_Click;
+        BtnServerLinkFolder.Click += BtnServerLinkFolder_Click;
+        BtnServerLinkCancel.Click += BtnServerLinkCancel_Click;
     }
 
     // 初始化加载器信息
@@ -763,6 +837,7 @@ public partial class PageDownloadCompDetail
 
     private void Load_OnFinish()
     {
+        var isModLike = _pageType == ModComp.CompType.Mod || _pageType == ModComp.CompType.Plugin;
         var results = GetResults();
 
         // 初始化筛选器
@@ -807,7 +882,7 @@ public partial class PageDownloadCompDetail
         // UI 化筛选器
         PanInstanceFilter.Children.Clear();
         PanModLoaderFilter.Children.Clear();
-        if (_pageType == ModComp.CompType.Mod)
+        if (isModLike)
         {
             PanInstanceFilter.Margin = new Thickness(10d, 10d, 0d, 5d);
             PanModLoaderFilter.Margin = new Thickness(10d, 5d, 0d, 10d);
@@ -827,7 +902,7 @@ public partial class PageDownloadCompDetail
         {
             CardFilter.Visibility = Visibility.Visible;
             // 插入标签
-            if (_pageType == ModComp.CompType.Mod)
+            if (isModLike)
             {
                 var instanceTextBlock = new TextBlock
                 {
@@ -838,7 +913,7 @@ public partial class PageDownloadCompDetail
                 PanInstanceFilter.Children.Add(instanceTextBlock);
                 var modLoaderTextBlock = new TextBlock
                 {
-                    Text = Lang.Text("Download.Comp.Detail.LoaderFilter"),
+                    Text = _pageType == ModComp.CompType.Plugin ? Lang.Text("Download.Comp.Detail.PluginLoaderFilter") : Lang.Text("Download.Comp.Detail.LoaderFilter"),
                     VerticalAlignment = VerticalAlignment.Center,
                     Margin = new Thickness(2d, 0d, 0d, 0d)
                 };
@@ -864,7 +939,7 @@ public partial class PageDownloadCompDetail
                 PanInstanceFilter.Children.Add(newButton);
             }
 
-            if (_pageType == ModComp.CompType.Mod)
+            if (isModLike)
                 foreach (var loader in modLoaderFilters)
                 {
                     var newButton = new MyRadioButton
@@ -891,7 +966,7 @@ public partial class PageDownloadCompDetail
                 if (targetFile is not null)
                 {
                     var targetGroup = GetGroupedVersionName(_targetInstance, groupedDrop, groupedOld);
-                    var children = _pageType == ModComp.CompType.Mod
+                    var children = isModLike
                         ? PanInstanceFilter.Children.Cast<UIElement>().Skip(1)
                         : PanInstanceFilter.Children.Cast<UIElement>();
                     foreach (MyRadioButton button in (IEnumerable)children)
@@ -904,13 +979,13 @@ public partial class PageDownloadCompDetail
                 }
             }
 
-            if (_pageType == ModComp.CompType.Mod)
+            if (isModLike)
                 if (_targetLoader != ModComp.CompLoaderType.Any)
                 {
                     var targetFile = results.FirstOrDefault(v => v.ModLoaders.Contains(_targetLoader));
                     if (targetFile is not null)
                     {
-                        var children = _pageType == ModComp.CompType.Mod
+                        var children = isModLike
                             ? PanInstanceFilter.Children.Cast<UIElement>().Skip(1)
                             : PanInstanceFilter.Children.Cast<UIElement>();
                         foreach (MyRadioButton button in (IEnumerable)children)
@@ -924,13 +999,13 @@ public partial class PageDownloadCompDetail
                 }
 
             // 注意：在 Mod 下 index 0 是 TextBlock
-            var index = _pageType == ModComp.CompType.Mod ? 1 : 0;
+            var index = isModLike ? 1 : 0;
             if (instanceToCheck is null)
                 instanceToCheck = (MyRadioButton)PanInstanceFilter.Children[index];
-            if (modLoaderToCheck is null && (_pageType == ModComp.CompType.Mod))
+            if (modLoaderToCheck is null && (isModLike))
                 modLoaderToCheck = (MyRadioButton)PanModLoaderFilter.Children[index];
             instanceToCheck.Checked = true;
-            if (_pageType == ModComp.CompType.Mod)
+            if (isModLike)
                 modLoaderToCheck.Checked = true;
         }
 
@@ -976,8 +1051,19 @@ public partial class PageDownloadCompDetail
                 var verName = GetGroupedVersionName(gameVersion, false, false);
                 var loaders = new List<string>();
 
-                // 判定 Loader 逻辑
-                if (hasMultipleLoaders && version.Type == ModComp.CompType.Mod &&
+                                // 判定 Loader 逻辑
+                if (version.Type == ModComp.CompType.Plugin)
+                {
+                    // 插件页：一个 Modrinth 插件文件常同时声明 Bukkit/Spigot/Paper/Folia/Purpur 等多个服务端加载器，
+                    // 不能按加载器拆成多张卡片（否则同一个文件会被重复列好几遍）；只按游戏版本分组，
+                    // 加载器筛选在这里做一次匹配即可。
+                    if (version.ModLoaders.Count == 0) continue; // 只有 Fabric/Forge 等模组加载器的文件在插件页不显示
+                    if (_modLoaderFilter is not null &&
+                        !version.ModLoaders.Any(l => (l.ToString() ?? "") == _modLoaderFilter))
+                        continue;
+                }
+                else if (hasMultipleLoaders &&
+                    version.Type == ModComp.CompType.Mod &&
                     McInstanceInfo.IsFormatFit(verName))
                 {
                     foreach (var loader in version.ModLoaders)
@@ -1091,7 +1177,7 @@ public partial class PageDownloadCompDetail
 
                         default:
                         {
-                            ModComp.CompFilesCardPreload(stack, list);
+                            ModComp.CompFilesCardPreload(stack, list, _pageType == ModComp.CompType.Plugin);
                             foreach (var item in list)
                                 stack.Children.Add(item.ToListItem(ModMain.frmDownloadCompDetail.Save_Click,
                                     badDisplayName: badDisplayName));

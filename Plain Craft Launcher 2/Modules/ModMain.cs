@@ -38,6 +38,8 @@ public static class ModMain
     public static PageToolsGameLink? frmToolsGameLink;
     public static PageToolsGameLink? frmToolsTerracotta;
     public static PageToolsTest? frmToolsTest;
+    public static PageToolsAIMod? frmToolsAIMod;
+    public static PageServerHost? frmServerHost;
     public static PageDownloadLeft? frmDownloadLeft;
     public static PageDownloadInstall? frmDownloadInstall;
     public static PageDownloadClient? frmDownloadClient;
@@ -51,6 +53,7 @@ public static class ModMain
     public static PageDownloadLabyMod? frmDownloadLabyMod;
     public static PageDownloadLegacyFabric? frmDownloadLegacyFabric;
     public static PageDownloadMod? frmDownloadMod;
+    public static PageDownloadPlugin? frmDownloadPlugin;
     public static PageDownloadPack? frmDownloadPack;
     public static PageDownloadDataPack? frmDownloadDataPack;
     public static PageDownloadShader? frmDownloadShader;

@@ -412,6 +412,11 @@
     <sys:String x:Key="Download.Comp.Detail.DownloadResource">{0}下载：{1}</sys:String>
     <sys:String x:Key="Download.Comp.Detail.DownloadWorldFile">下载世界文件</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorite">收藏</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Message">已联动服务器：在本页下载的{0}将直接保存到服务器「{1}」（{2} {3}）的 {4} 文件夹，不再弹出保存对话框。</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Folder">目标文件夹：{0}</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Back">返回服务器</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.OpenFolder">打开目标文件夹</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Cancel">取消联动</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorites.Add">已将 {0} 添加到 {1} 中</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorites.BulkAdd">已将 {0} 个资源添加到 {1} 中！</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorites.BulkAddWithFailures">已将 {0} 个资源添加到 {1} 中，{2} 个资源已添加！</sys:String>
@@ -425,6 +430,7 @@
     <sys:String x:Key="Download.Comp.Detail.InstanceFilter">实例筛选：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.KnownButton">我知道了</sys:String>
     <sys:String x:Key="Download.Comp.Detail.LoaderFilter">模组加载器筛选：</sys:String>
+    <sys:String x:Key="Download.Comp.Detail.PluginLoaderFilter">插件加载器筛选：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.McMod">MC 百科</sys:String>
     <sys:String x:Key="Download.Comp.Detail.ModpackDownload">整合包下载</sys:String>
     <sys:String x:Key="Download.Comp.Detail.NoApplicableInstance">当前 MC 文件夹中没有找到适合此资源文件的实例！</sys:String>
@@ -545,6 +551,7 @@
     <sys:String x:Key="Download.Comp.Filter.Reset">重置条件</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Sort">排序方式</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Source">来源</sys:String>
+    <sys:String x:Key="Download.Comp.Source.CurseForge.PluginOnly">CurseForge（仅 Bukkit）</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Tag">标签</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Version">版本</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Version.AllInputAvailable">全部 (也可自行输入)</sys:String>
@@ -3737,5 +3744,73 @@
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft 窗口已加载：{0}（{1}）</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">已最大化 Minecraft 窗口：{0}</sys:String>
 
+    <!-- AI 模组（占位） -->
+    <sys:String x:Key="Tools.Left.AIMod.Title">AI 模组</sys:String>
+    <sys:String x:Key="Tools.AIMod.Title">AI 模组</sys:String>
+    <sys:String x:Key="Tools.AIMod.Desc">AI 模组功能正在开发中，敬请期待。</sys:String>
+    <!-- MC百科 模组介绍 -->
+    <sys:String x:Key="Download.Comp.Wiki.Title">MC百科 · 模组介绍</sys:String>
+    <sys:String x:Key="Download.Comp.Wiki.Loading">正在从 MC百科 获取模组介绍……</sys:String>
+    <sys:String x:Key="Download.Comp.Wiki.Failed">MC百科 暂未提供该模组的介绍。</sys:String>
+    <!-- 插件下载 -->
+    <sys:String x:Key="Download.Left.Plugin">插件</sys:String>
+    <!-- 开服（服务端托管） -->
+    <sys:String x:Key="GameLink.Left.ServerHost">服务器</sys:String>
+    <sys:String x:Key="Server.Host.Title">服务器</sys:String>
+    <sys:String x:Key="Server.Host.Desc">在本机创建并管理 Minecraft 服务端：支持原版、Paper、Purpur、Folia、Fabric、Forge 与 NeoForge。创建后可以配置端口、内存、正版验证等；模组和插件请放入服务端目录下的 mods / plugins 文件夹。</sys:String>
+    <sys:String x:Key="Server.Host.Create.Name">服务器名称</sys:String>
+    <sys:String x:Key="Server.Host.Create.Name.Hint">留空则自动命名</sys:String>
+    <sys:String x:Key="Server.Host.Create.Version">游戏版本</sys:String>
+    <sys:String x:Key="Server.Host.Create.Type">服务端类型</sys:String>
+    <sys:String x:Key="Server.Host.Create.VersionManual">手动版本</sys:String>
+    <sys:String x:Key="Server.Host.Create.VersionManual.Hint">可选，如 1.21.1</sys:String>
+    <sys:String x:Key="Server.Host.Create.Button">创建服务器</sys:String>
+    <sys:String x:Key="Server.Host.Create.Downloading">正在创建服务器…</sys:String>
+    <sys:String x:Key="Server.Host.Create.Done">创建成功</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Title">管理服务器</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Select">服务器</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Start">启动</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Stop">停止</sys:String>
+    <sys:String x:Key="Server.Host.Manage.OpenFolder">打开文件夹</sys:String>
+    <sys:String x:Key="Server.Host.Manage.OpenMods">打开模组/插件文件夹</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Delete">删除</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Title">服务器设置</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Memory">内存 (MB)</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Port">端口</sys:String>
+    <sys:String x:Key="Server.Host.Settings.MaxPlayers">最大玩家数</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Difficulty">难度</sys:String>
+    <sys:String x:Key="Server.Host.Settings.OnlineMode">正版验证 (online-mode)</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Pvp">允许 PvP</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Save">保存设置</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Saved">已保存</sys:String>
+    <sys:String x:Key="Server.Host.Settings.RestartNeeded">重启后生效</sys:String>
+    <sys:String x:Key="Server.Host.Console.Title">控制台</sys:String>
+    <sys:String x:Key="Server.Host.Empty">还没有服务器，请先在上方创建一个。</sys:String>
+    <sys:String x:Key="Server.Host.Running">运行中</sys:String>
+    <sys:String x:Key="Server.Host.Stopped">已停止（点击「启动」开始）</sys:String>
+    <sys:String x:Key="Server.Host.Version.LoadFail">版本列表获取失败，请手动输入版本号</sys:String>
+    <sys:String x:Key="Server.Host.Error.Memory">内存（MB）应为 256 ~ 262144 之间的整数。</sys:String>
+    <sys:String x:Key="Server.Host.Error.Port">端口应为 1 ~ 65535 之间的整数。</sys:String>
+    <sys:String x:Key="Server.Host.Error.MaxPlayers">最大玩家数应为 1 ~ 2000 之间的整数。</sys:String>
+    <sys:String x:Key="Server.Host.Error.AlreadyRunning">已有服务端正在运行，请先停止。</sys:String>
+    <sys:String x:Key="Server.Host.Error.StartFailed">启动失败</sys:String>
+    <sys:String x:Key="Server.Host.Error.KillTimeout">服务端未在 8 秒内退出，已强制结束。</sys:String>
+    <sys:String x:Key="Server.Host.Error.StopFirst">请先停止服务器再执行此操作。</sys:String>
+
+    <sys:String x:Key="Server.Host.Mods.Title">模组 / 插件</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Desc">可以在这里添加、删除服务端的模组或插件（.jar / .zip）。Fabric、Forge、NeoForge 服务端使用 mods 文件夹；原版、Paper、Purpur、Folia 服务端使用 plugins 文件夹。修改后重启服务端生效。</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Select">模组 / 插件文件</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Add">添加…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Download">下载插件 / 模组…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Delete">删除所选</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Refresh">刷新</sys:String>
+
+    <sys:String x:Key="Server.Host.Mods.DownloadMod">下载模组…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.DownloadPlugin">下载插件…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.NoLoader">原版服务端未安装模组 / 插件加载器，无法下载或管理模组与插件。</sys:String>
+    <sys:String x:Key="Server.Host.Players.Title">在线玩家</sys:String>
+    <sys:String x:Key="Server.Host.Players.Offline">服务器未运行，启动后可在此查看在线玩家。</sys:String>
+    <sys:String x:Key="Server.Host.Players.Count">在线人数：{0} / {1}</sys:String>
+    <sys:String x:Key="Server.Host.Players.None">暂无玩家在线</sys:String>
 </ResourceDictionary>
 

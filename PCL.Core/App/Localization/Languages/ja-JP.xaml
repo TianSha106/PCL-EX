@@ -358,6 +358,11 @@
     <sys:String x:Key="Download.Comp.Detail.DownloadResource">{0} download: {1}</sys:String>
     <sys:String x:Key="Download.Comp.Detail.DownloadWorldFile">Download world file</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorite">Favorite</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Message">サーバーと連携中：このページでダウンロードした{0}は、サーバー「{1}」（{2} {3}）の {4} フォルダーへ、保存先を確認せず直接保存されます。</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Folder">保存先フォルダー：{0}</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Back">サーバーに戻る</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.OpenFolder">保存先フォルダーを開く</sys:String>
+    <sys:String x:Key="Download.Comp.ServerLink.Cancel">連携を解除</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorites.Add">Added {0} to {1}</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorites.BulkAdd">Added {0} resources to {1}!</sys:String>
     <sys:String x:Key="Download.Comp.Detail.Favorites.BulkAddWithFailures">Added {0} resources to {1}; {2} resources had already been added!</sys:String>
@@ -380,6 +385,7 @@
     <sys:String x:Key="Download.Comp.Detail.InstanceFilter">Instance: </sys:String>
     <sys:String x:Key="Download.Comp.Detail.KnownButton">Got it</sys:String>
     <sys:String x:Key="Download.Comp.Detail.LoaderFilter">Mod loader: </sys:String>
+    <sys:String x:Key="Download.Comp.Detail.PluginLoaderFilter">プラグインローダー：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.McMod">MCMod</sys:String>
     <sys:String x:Key="Download.Comp.Detail.ModpackDownload">Modpack download</sys:String>
     <sys:String x:Key="Download.Comp.Detail.NoApplicableInstance">No applicable instance found in this Minecraft folder for this resource!</sys:String>
@@ -466,6 +472,7 @@
     <sys:String x:Key="Download.Comp.Filter.Reset">Reset filters</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Sort">Sorting</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Source">Source</sys:String>
+    <sys:String x:Key="Download.Comp.Source.CurseForge.PluginOnly">CurseForge（Bukkit のみ）</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Tag">Tags</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Version">Version</sys:String>
     <sys:String x:Key="Download.Comp.Filter.Version.AllInputAvailable">All (input available)</sys:String>
@@ -3119,6 +3126,64 @@
     <sys:String x:Key="Watcher.Start">Started Minecraft log monitoring</sys:String>
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft window loaded: {0} ({1})</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">Minecraft window maximized: {0}</sys:String>
+    <!-- Server hosting -->
+    <sys:String x:Key="GameLink.Left.ServerHost">サーバー</sys:String>
+    <sys:String x:Key="Server.Host.Title">サーバー</sys:String>
+    <sys:String x:Key="Server.Host.Desc">Create and manage a Minecraft server on this PC: Vanilla, Paper, Purpur, Folia, Fabric, Forge and NeoForge are supported. After creating it you can configure the port, memory, online-mode and more; put mods and plugins into the mods / plugins folders of the server directory.</sys:String>
+    <sys:String x:Key="Server.Host.Create.Name">Server name</sys:String>
+    <sys:String x:Key="Server.Host.Create.Name.Hint">Leave empty to auto-name</sys:String>
+    <sys:String x:Key="Server.Host.Create.Version">Game version</sys:String>
+    <sys:String x:Key="Server.Host.Create.Type">Server type</sys:String>
+    <sys:String x:Key="Server.Host.Create.VersionManual">Manual version</sys:String>
+    <sys:String x:Key="Server.Host.Create.VersionManual.Hint">Optional, e.g. 1.21.1</sys:String>
+    <sys:String x:Key="Server.Host.Create.Button">Create server</sys:String>
+    <sys:String x:Key="Server.Host.Create.Downloading">Creating server…</sys:String>
+    <sys:String x:Key="Server.Host.Create.Done">Created</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Title">Manage server</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Select">Server</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Start">Start</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Stop">Stop</sys:String>
+    <sys:String x:Key="Server.Host.Manage.OpenFolder">Open folder</sys:String>
+    <sys:String x:Key="Server.Host.Manage.OpenMods">Open mods/plugins folder</sys:String>
+    <sys:String x:Key="Server.Host.Manage.Delete">Delete</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Title">Server settings</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Memory">Memory (MB)</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Port">Port</sys:String>
+    <sys:String x:Key="Server.Host.Settings.MaxPlayers">Max players</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Difficulty">Difficulty</sys:String>
+    <sys:String x:Key="Server.Host.Settings.OnlineMode">Online mode</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Pvp">Allow PvP</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Save">Save settings</sys:String>
+    <sys:String x:Key="Server.Host.Settings.Saved">Saved</sys:String>
+    <sys:String x:Key="Server.Host.Settings.RestartNeeded">takes effect after restart</sys:String>
+    <sys:String x:Key="Server.Host.Console.Title">Console</sys:String>
+    <sys:String x:Key="Server.Host.Empty">No server yet, create one above first.</sys:String>
+    <sys:String x:Key="Server.Host.Running">Running</sys:String>
+    <sys:String x:Key="Server.Host.Stopped">Stopped (click Start to begin)</sys:String>
+    <sys:String x:Key="Server.Host.Version.LoadFail">Failed to load versions, please type one manually</sys:String>
+    <sys:String x:Key="Server.Host.Error.Memory">Memory (MB) must be an integer between 256 and 262144.</sys:String>
+    <sys:String x:Key="Server.Host.Error.Port">Port must be an integer between 1 and 65535.</sys:String>
+    <sys:String x:Key="Server.Host.Error.MaxPlayers">Max players must be an integer between 1 and 2000.</sys:String>
+    <sys:String x:Key="Server.Host.Error.AlreadyRunning">A server is already running, stop it first.</sys:String>
+    <sys:String x:Key="Server.Host.Error.StartFailed">Failed to start</sys:String>
+    <sys:String x:Key="Server.Host.Error.KillTimeout">The server did not exit within 8 seconds, so the process was killed.</sys:String>
+    <sys:String x:Key="Server.Host.Error.StopFirst">Stop the server before doing this.</sys:String>
+
+    <sys:String x:Key="Server.Host.Mods.Title">Mods / Plugins</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Desc">Add or remove mods and plugins for this server here (.jar / .zip). Fabric, Forge and NeoForge servers use the mods folder; Vanilla, Paper, Purpur and Folia servers use the plugins folder. Restart the server to apply changes.</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Select">Mod / plugin file</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Add">Add…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Download">プラグイン / MOD をダウンロード…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Delete">Delete selected</sys:String>
+    <sys:String x:Key="Server.Host.Mods.Refresh">Refresh</sys:String>
+
+    <sys:String x:Key="Server.Host.Mods.DownloadMod">MOD をダウンロード…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.DownloadPlugin">プラグインをダウンロード…</sys:String>
+    <sys:String x:Key="Server.Host.Mods.NoLoader">このバニラサーバーには MOD / プラグインのローダーがインストールされていないため、MOD やプラグインのダウンロード・管理はできません。</sys:String>
+    <sys:String x:Key="Server.Host.Players.Title">オンラインプレイヤー</sys:String>
+    <sys:String x:Key="Server.Host.Players.Offline">サーバーは起動していません。起動するとオンラインプレイヤーがここに表示されます。</sys:String>
+    <sys:String x:Key="Server.Host.Players.Count">オンライン人数：{0} / {1}</sys:String>
+    <sys:String x:Key="Server.Host.Players.None">オンラインのプレイヤーはいません</sys:String>
 </ResourceDictionary>
 
 

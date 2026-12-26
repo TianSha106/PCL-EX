@@ -89,7 +89,37 @@ public static class ModComp
         /// <summary>
         ///     LabyMod 客户端
         /// </summary>
-        LabyMod = 12
+        LabyMod = 12,
+
+        /// <summary>
+        ///     Paper 服务端插件
+        /// </summary>
+        Paper = 13,
+
+        /// <summary>
+        ///     Spigot 服务端插件
+        /// </summary>
+        Spigot = 14,
+
+        /// <summary>
+        ///     Bukkit 服务端插件
+        /// </summary>
+        Bukkit = 15,
+
+        /// <summary>
+        ///     Folia 服务端插件
+        /// </summary>
+        Folia = 16,
+
+        /// <summary>
+        ///     Purpur 服务端插件
+        /// </summary>
+        Purpur = 17,
+
+        /// <summary>
+        ///     Sponge 服务端插件
+        /// </summary>
+        Sponge = 18
     }
 
     /// <summary>
@@ -931,8 +961,9 @@ public static class ModComp
         /// <summary>
         ///     工程的种类。
         ///     由于 Modrinth 混合使用 Mod 和数据包，结果不一定准确。
+        ///     插件页的搜索结果会在 CompProjectRequest 中按请求类型修正。
         /// </summary>
-        public readonly CompType Type;
+        public CompType Type;
 
         /// <summary>
         ///     来源网站的工程页面网址。确保格式一定标准。
@@ -1221,6 +1252,8 @@ public static class ModComp
         {
             var websiteLower = (website ?? "").ToLowerInvariant();
 
+            if (websiteLower.Contains("/bukkit-plugins/"))
+                return CompType.Plugin;
             if (websiteLower.Contains("/mc-mods/") || websiteLower.Contains("/mod/"))
                 return CompType.Mod;
             if (websiteLower.Contains("/modpacks/"))
@@ -1249,7 +1282,13 @@ public static class ModComp
                 ["forge"] = CompLoaderType.Forge,
                 ["fabric"] = CompLoaderType.Fabric,
                 ["quilt"] = CompLoaderType.Quilt,
-                ["neoforge"] = CompLoaderType.NeoForge
+                ["neoforge"] = CompLoaderType.NeoForge,
+                ["paper"] = CompLoaderType.Paper,
+                ["spigot"] = CompLoaderType.Spigot,
+                ["bukkit"] = CompLoaderType.Bukkit,
+                ["folia"] = CompLoaderType.Folia,
+                ["purpur"] = CompLoaderType.Purpur,
+                ["sponge"] = CompLoaderType.Sponge
             };
         
         private static readonly Dictionary<int, string> curseForgeCategoryLangKeys =
@@ -1422,7 +1461,7 @@ public static class ModComp
                 if (!loadedDatabase)
                 {
                     loadedDatabase = true;
-                    if (Type == CompType.Mod || Type == CompType.DataPack)
+                    if (Type == CompType.Mod || Type == CompType.DataPack || Type == CompType.Plugin)
                         _DatabaseEntry = GetCompWikiEntryBySlug(Slug);
                 }
 
@@ -1649,6 +1688,10 @@ public static class ModComp
 
                     newItem.Tags = Tags;
                     newItem.Description = Description.Replace("\r", "").Replace("\n", "");
+
+                    // MC百科 已收录的模组：把简介换成 MC百科 的简介
+                    if (Type == CompType.Mod && WikiId != 0 && Lang.IsChineseMainland)
+                        _ = ApplyWikiIntroAsync(newItem, WikiId);
                     newItem.ShowDownloadBtn = showQuickDownload;
 
                     // 下边栏逻辑切换
@@ -1691,6 +1734,25 @@ public static class ModComp
                 { Height = 64 };
         }
 
+
+        private static async Task ApplyWikiIntroAsync(MyCompItem item, int wikiId)
+        {
+            try
+            {
+                string? intro = await ModWiki.GetIntroductionAsync(wikiId);
+                if (string.IsNullOrWhiteSpace(intro)) return;
+                string text = intro.Replace("\r", "").Replace("\n", " ");
+                var dispatcher = System.Windows.Application.Current?.Dispatcher;
+                if (dispatcher is null || dispatcher.CheckAccess())
+                    item.Description = text;
+                else
+                    dispatcher.BeginInvoke(new Action(() => item.Description = text));
+            }
+            catch (Exception ex)
+            {
+                ModBase.Log(ex, "[ModWiki] 更新 MC百科 模组简介失败", ModBase.LogLevel.Debug);
+            }
+        }
         public MyListItem ToListItem()
         {
             var result = new MyListItem
@@ -2031,10 +2093,15 @@ public static class ModComp
                     address.Append("&classId=17");
                     break;
                 }
+                case CompType.Plugin:
+                {
+                    address.Append("&classId=5");
+                    break;
+                }
             }
 
             if (!string.IsNullOrEmpty(tag)) address.Append($"&categoryId={tag.BeforeFirst("/")}");
-            if (modLoader != CompLoaderType.Any)
+            if (modLoader != CompLoaderType.Any && type != CompType.Plugin)
                 address.Append("&modLoaderType=").Append(((int)modLoader).ToString());
             if (!string.IsNullOrEmpty(gameVersion))
                 address.Append("&gameVersion=").Append(gameVersion);
@@ -2134,11 +2201,22 @@ public static class ModComp
                 address += "&offset=" + storage.modrinthOffset;
             // facets=[["categories:'game-mechanics'"],["categories:'forge'"],["versions:1.19.3"],["project_type:mod"]]
             var facets = new List<string>();
-            facets.Add($"[\"project_type:{ModBase.GetStringFromEnum(type).ToLower()}\"]");
+            if (type == CompType.Plugin)
+            {
+                // Modrinth 的插件（modrinth.com/discover/plugins）：project_type:plugin，加载器以服务端分类表示
+                facets.Add("[\"project_type:plugin\"]");
+                if (modLoader is CompLoaderType.Paper or CompLoaderType.Spigot or CompLoaderType.Bukkit
+                    or CompLoaderType.Folia or CompLoaderType.Purpur or CompLoaderType.Sponge)
+                    facets.Add($"[\"categories:'{ModBase.GetStringFromEnum(modLoader).ToLower()}'\"]");
+            }
+            else
+            {
+                facets.Add($"[\"project_type:{ModBase.GetStringFromEnum(type).ToLower()}\"]");
+                if (modLoader != CompLoaderType.Any)
+                    facets.Add($"[\"categories:'{ModBase.GetStringFromEnum(modLoader).ToLower()}'\"]");
+            }
             if (!string.IsNullOrEmpty(tag))
                 facets.Add($"[\"categories:'{tag.AfterLast("/")}'\"]");
-            if (modLoader != CompLoaderType.Any)
-                facets.Add($"[\"categories:'{ModBase.GetStringFromEnum(modLoader).ToLower()}'\"]");
             if (!string.IsNullOrEmpty(gameVersion))
                 facets.Add($"[\"versions:'{gameVersion}'\"]");
             address += "&facets=[" + string.Join(",", facets) + "]";
@@ -2628,6 +2706,16 @@ public static class ModComp
             task.Progress += 0.4;
             if (task.IsAborted) return;
 
+            // 插件页：只保留带服务端加载器的项目（排除可能混入的纯模组），并把 Type 统一为插件
+            if (request.type == CompType.Plugin)
+            {
+                rawResults = rawResults.Where(p => p.FromCurseForge || p.ModLoaders.Any(l =>
+                    l is CompLoaderType.Paper or CompLoaderType.Spigot or CompLoaderType.Bukkit or
+                        CompLoaderType.Folia or CompLoaderType.Purpur or CompLoaderType.Sponge)).ToList();
+                foreach (var pluginProject in rawResults)
+                    pluginProject.Type = CompType.Plugin;
+            }
+
             // 过滤老版本 Forge
             if (isOldForgeRequest)
                 rawResults = rawResults.Where(p => !p.ModLoaders.Any() || p.ModLoaders.Contains(CompLoaderType.Forge))
@@ -2784,6 +2872,11 @@ public static class ModComp
         public readonly List<CompLoaderType> ModLoaders = new();
 
         /// <summary>
+        ///     Modrinth 版本的原始 loaders 列表（小写）。缓存被插件页复用时依据它重建加载器列表。
+        /// </summary>
+        public List<string> RawLoaders = new();
+
+        /// <summary>
         ///     该文件的所有可选依赖工程的 Project.Id。
         /// </summary>
         public readonly List<string> OptionalDependencies = new();
@@ -2818,9 +2911,9 @@ public static class ModComp
         // 源信息
 
         /// <summary>
-        ///     文件的种类。
+        ///     文件的种类。Modrinth 的混合项目在模组页与插件页共用同一份文件缓存，需要按当前页面重新指定。
         /// </summary>
-        public readonly CompType Type;
+        public CompType Type;
 
         // 描述性信息
 
@@ -2845,6 +2938,28 @@ public static class ModComp
         /// <summary>
         ///     从文件 Json 中初始化实例。若出错会抛出异常。
         /// </summary>
+        /// <summary>
+        ///     把已缓存的 Modrinth 文件改写为服务端插件视图：类型改为插件，并按原始 loaders 重建加载器列表。
+        ///     混合项目（同时支持 Fabric 与服务端）会在模组页与插件页共用同一份文件缓存。
+        /// </summary>
+        public void ApplyPluginLoaders()
+        {
+            Type = CompType.Plugin;
+            ModLoaders.Clear();
+            if (RawLoaders.Contains("paper"))
+                ModLoaders.Add(CompLoaderType.Paper);
+            if (RawLoaders.Contains("spigot"))
+                ModLoaders.Add(CompLoaderType.Spigot);
+            if (RawLoaders.Contains("bukkit"))
+                ModLoaders.Add(CompLoaderType.Bukkit);
+            if (RawLoaders.Contains("folia"))
+                ModLoaders.Add(CompLoaderType.Folia);
+            if (RawLoaders.Contains("purpur"))
+                ModLoaders.Add(CompLoaderType.Purpur);
+            if (RawLoaders.Contains("sponge"))
+                ModLoaders.Add(CompLoaderType.Sponge);
+        }
+
         public CompFile(JsonObject data, CompType defaultType)
         {
             Type = defaultType;
@@ -2959,6 +3074,19 @@ public static class ModComp
                         ModLoaders.Add(CompLoaderType.Quilt);
                     if (RawGameVersions.Contains("neoforge"))
                         ModLoaders.Add(CompLoaderType.NeoForge);
+                    // 服务端插件加载器
+                    if (RawGameVersions.Contains("paper"))
+                        ModLoaders.Add(CompLoaderType.Paper);
+                    if (RawGameVersions.Contains("spigot"))
+                        ModLoaders.Add(CompLoaderType.Spigot);
+                    if (RawGameVersions.Contains("bukkit"))
+                        ModLoaders.Add(CompLoaderType.Bukkit);
+                    if (RawGameVersions.Contains("folia"))
+                        ModLoaders.Add(CompLoaderType.Folia);
+                    if (RawGameVersions.Contains("purpur"))
+                        ModLoaders.Add(CompLoaderType.Purpur);
+                    if (RawGameVersions.Contains("sponge"))
+                        ModLoaders.Add(CompLoaderType.Sponge);
                 }
 
                 #endregion
@@ -2987,8 +3115,25 @@ public static class ModComp
                     // ModLoaders
                     // 结果可能混杂着 Mod、数据包和服务端插件
                     var rawLoaders = data["loaders"].AsArray().Select(v => v.ToString()).ToList();
+                    RawLoaders = rawLoaders;
                     ModLoaders = new List<CompLoaderType>();
-                    if (Type == CompType.Mod) // 以尽量宽容的方式检测加载器，以免同时兼容两种的项被删除
+                    if (Type == CompType.Plugin)
+                    {
+                        // 服务端插件页：只认服务端加载器，不要因为文件同时带 Forge/Fabric 等就改回 Mod
+                        if (rawLoaders.Contains("paper"))
+                            ModLoaders.Add(CompLoaderType.Paper);
+                        if (rawLoaders.Contains("spigot"))
+                            ModLoaders.Add(CompLoaderType.Spigot);
+                        if (rawLoaders.Contains("bukkit"))
+                            ModLoaders.Add(CompLoaderType.Bukkit);
+                        if (rawLoaders.Contains("folia"))
+                            ModLoaders.Add(CompLoaderType.Folia);
+                        if (rawLoaders.Contains("purpur"))
+                            ModLoaders.Add(CompLoaderType.Purpur);
+                        if (rawLoaders.Contains("sponge"))
+                            ModLoaders.Add(CompLoaderType.Sponge);
+                    }
+                    else if (Type == CompType.Mod) // 以尽量宽容的方式检测加载器，以免同时兼容两种的项被删除
                     {
                         if (rawLoaders.Intersect(new[] { "bukkit", "folia", "paper", "purpur", "spigot" }).Any())
                             Type = CompType.Plugin; // Veinminer Enchantment 同时支持服务端与 Fabric
@@ -3049,6 +3194,10 @@ public static class ModComp
                         if (rawLoaders.Contains("datapack"))
                             Type = CompType.DataPack;
                     }
+
+                    // Mod 分支里可能因为检测到 paper 等加载器把类型改成了 Plugin（或 defaultType=Plugin），统一按服务端加载器重建
+                    if (Type == CompType.Plugin)
+                        ApplyPluginLoaders();
 
                     // Dependencies
                     if (data.ContainsKey("dependencies"))
@@ -3313,6 +3462,11 @@ public static class ModComp
         }
 
         var currentFiles = compFilesCache[projectId];
+
+        // Modrinth 的混合项目可能先在模组页被缓存成 Mod，插件页应按插件重新解析文件类型与加载器
+        if (targetProject.Type == CompType.Plugin)
+            foreach (var cachedFile in currentFiles.Where(f => !f.FromCurseForge))
+                cachedFile.ApplyPluginLoaders();
 
         // 3. 提取所有需要获取信息的前置 ID（合并必要和可选）
         var allRawDeps = currentFiles.SelectMany(f => f.RawDependencies.Concat(f.RawOptionalDependencies)).Distinct()
@@ -3588,6 +3742,7 @@ public static class ModComp
             CompType.Shader => Lang.Text("Download.Comp.Type.Shader"),
             CompType.DataPack => Lang.Text("Download.Comp.Type.DataPack"),
             CompType.World => Lang.Text("Download.Comp.Type.World"),
+            CompType.Plugin => Lang.Text("Download.Comp.Type.Plugin"),
             _ => Lang.Text("Download.Comp.Type.Mod")
         };
         var loaderName = Lang.Text("Download.Comp.Detail.DownloadResource", desc,
@@ -3629,6 +3784,7 @@ public static class ModComp
     private static string _GetSubFolder(CompType type) => type switch
     {
         CompType.Mod => "mods\\",
+        CompType.Plugin => "plugins\\",
         CompType.ResourcePack => "resourcepacks\\",
         CompType.Shader => "shaderpacks\\",
         CompType.World => "saves\\",
@@ -3662,6 +3818,11 @@ public static class ModComp
                 !file.GameVersions.Any(v => v.Contains(".") && v == version.Info.VanillaName))
                 return false;
 
+        // 服务端插件：实例的游戏版本对得上即可，实例本身装的 Forge/Fabric 等不影响插件放入 plugins 目录
+        if (file.Type == CompType.Plugin)
+            return !file.GameVersions.Any(v => v.Contains(".")) ||
+                   file.GameVersions.Any(v => v.Contains(".") && v == version.Info.VanillaName);
+
         // 加载器判定
         if (allowedLoaders.Count == 0) return true; // 无要求
         if (allowedLoaders.Contains(CompLoaderType.Forge) && version.Info.HasForge) return true;
@@ -3690,7 +3851,7 @@ public static class ModComp
     /// 预载包含大量 CompFile 的卡片，添加必要的元素和前置列表。
     /// 前置列表（必要 / 可选）会被放入可折叠栏：必要前置默认展开，可选前置默认收起。
     /// </summary>
-    public static void CompFilesCardPreload(StackPanel stack, List<CompFile> files)
+    public static void CompFilesCardPreload(StackPanel stack, List<CompFile> files, bool onlyPlugins = false)
     {
         // 获取卡片对应的前置 ID
         // 如果为整合包就不会有 Dependencies 信息，所以不用管
@@ -3701,10 +3862,12 @@ public static class ModComp
 
         // 必要前置：默认展开
         _AddDependencyBar(stack, deps,
-            Lang.Text("Download.Comp.Detail.FileList.RequiredDependencies"), collapsed: false);
+            Lang.Text("Download.Comp.Detail.FileList.RequiredDependencies"), collapsed: false,
+            onlyPlugins: onlyPlugins);
         // 可选前置：默认收起（库 Mod 可能有大量可选前置，参见 Issue #2873）
         _AddDependencyBar(stack, optionalDeps,
-            Lang.Text("Download.Comp.Detail.FileList.OptionalDependencies"), collapsed: true);
+            Lang.Text("Download.Comp.Detail.FileList.OptionalDependencies"), collapsed: true,
+            onlyPlugins: onlyPlugins);
 
         // 添加结尾间隔（版本列表标题）
         stack.Children.Add(new TextBlock
@@ -3719,7 +3882,15 @@ public static class ModComp
     /// 仅保留在 compProjectCache 中有信息的前置；若过滤后为空则不添加任何折叠栏。
     /// </summary>
     /// <param name="collapsed">是否默认收起。前置 item 全部加入即可，靠 MyVirtualizingElement 在可见时才实例化。</param>
-    private static void _AddDependencyBar(StackPanel stack, List<string> depIds, string title, bool collapsed)
+    /// <summary>工程是否为服务端插件（Type 为插件，或声明了服务端加载器）。</summary>
+    private static bool IsPluginProject(CompProject project) =>
+        project.Type == CompType.Plugin || project.ModLoaders.Any(l =>
+            l is CompLoaderType.Paper or CompLoaderType.Spigot or CompLoaderType.Bukkit or
+                CompLoaderType.Folia or CompLoaderType.Purpur or CompLoaderType.Sponge);
+
+    /// <summary>将一组前置依赖（按工程 ID）渲染为一个可折叠栏并加入 <paramref name="stack"/>。</summary>
+    private static void _AddDependencyBar(StackPanel stack, List<string> depIds, string title, bool collapsed,
+        bool onlyPlugins = false)
     {
         if (depIds is null || !depIds.Any())
             return;
@@ -3728,10 +3899,13 @@ public static class ModComp
         var projects = new List<CompProject>();
         foreach (var dep in depIds)
         {
-            if (compProjectCache.TryGetValue(dep, out var project))
-                projects.Add(project);
-            else
+            if (!compProjectCache.TryGetValue(dep, out var project))
+            {
                 ModBase.Log($"[Comp] 未找到 ID {dep} 的前置信息", ModBase.LogLevel.Debug);
+                continue;
+            }
+            if (onlyPlugins && !IsPluginProject(project)) continue;
+            projects.Add(project);
         }
         if (!projects.Any())
             return;

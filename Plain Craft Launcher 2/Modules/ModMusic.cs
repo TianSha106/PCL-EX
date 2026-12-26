@@ -390,11 +390,23 @@ public static class ModMusic
         Pause
     }
 
-    public static void MusicRefreshPlay(bool showHint, bool isFirstLoad = false)
+    public static void MusicRefreshPlay(bool showHint, bool isFirstLoad = false, string preferFirst = null)
     {
         try
         {
             MusicListInit(true);
+
+            // 若指定了要优先播放的文件（例如刚刚下载完的歌曲），把它排到等待列表最前面（不受随机播放影响）
+            if (!string.IsNullOrEmpty(preferFirst) && musicWaitingList is not null)
+            {
+                var index = musicWaitingList.FindIndex(x =>
+                    string.Equals(x, preferFirst, StringComparison.OrdinalIgnoreCase));
+                if (index > 0)
+                {
+                    musicWaitingList.RemoveAt(index);
+                    musicWaitingList.Insert(0, preferFirst);
+                }
+            }
 
             if ((musicAllList?.Any() is { } arg3 ? arg3 : null) == false)
             {

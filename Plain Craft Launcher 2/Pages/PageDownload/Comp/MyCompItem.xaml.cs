@@ -344,6 +344,13 @@ public partial class MyCompItem
                         targetVersion = ModMain.frmDownloadShader.Content.loader.input.gameVersion;
                         break;
                     }
+                    case FormMain.PageSubType.DownloadPlugin:
+                    {
+                        targetType = ModComp.CompType.Plugin;
+                        targetVersion = ModMain.frmDownloadPlugin.Content.loader.input.gameVersion;
+                        targetLoader = ModMain.frmDownloadPlugin.Content.loader.input.modLoader;
+                        break;
+                    }
                     case FormMain.PageSubType.DownloadWorld:
                     {
                         targetType = ModComp.CompType.World;

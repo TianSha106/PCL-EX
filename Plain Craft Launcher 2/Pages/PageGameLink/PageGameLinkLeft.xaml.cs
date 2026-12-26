@@ -77,6 +77,15 @@ public partial class PageGameLinkLeft
                 break;
             }
 
+            case (double)FormMain.PageSubType.ToolsServerHost:
+            {
+                if (ModMain.frmServerHost is null)
+                    ModMain.frmServerHost = new PageServerHost();
+                ModMain.frmServerHost.Reload();
+                ItemServerHost.Checked = true;
+                break;
+            }
+
             case (double)FormMain.PageSubType.SetupGameLink:
             {
                 if (ModMain.MyMsgBox(Lang.Text("Setup.Left.Reset.GameLink.Message"), Lang.Text("Setup.Left.Reset.Title"), button2: Lang.Text("Common.Action.Cancel"), isWarn: true) == 1)
@@ -127,6 +136,12 @@ public partial class PageGameLinkLeft
                 if (ModMain.frmToolsTerracotta is null)
                     ModMain.frmToolsTerracotta = new PageToolsGameLink(true);
                 return ModMain.frmToolsTerracotta;
+            }
+            case FormMain.PageSubType.ToolsServerHost:
+            {
+                if (ModMain.frmServerHost is null)
+                    ModMain.frmServerHost = new PageServerHost();
+                return ModMain.frmServerHost;
             }
             case FormMain.PageSubType.SetupGameLink:
             {

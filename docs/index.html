@@ -252,7 +252,7 @@
       <a href="#build">构建</a>
       <a href="#license">协议</a>
     </nav>
-    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta" target="_blank" rel="noopener">获取 3.01.2-fix Beta ↗</a>
+    <a class="cta" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.3-beta" target="_blank" rel="noopener">获取 3.01.3 Beta ↗</a>
   </div>
 </header>
 
@@ -263,12 +263,12 @@
       <div>
         <div class="kicker"><i></i>PCLEX · FORKED FROM PCL CE</div>
         <h1>比 PCL CE <em>多一点</em><br>的那部分。</h1>
-        <p class="lede">PCL EX 在原版 PCL CE 之上，只做它没有的东西：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画；现在还能在启动器里搜网易云、下载音乐，并在主页看 3D 滚动歌词。单文件绿色版，能和 PCL CE 同时开着。</p>
+        <p class="lede">PCL EX 在原版 PCL CE 之上，只做它没有的东西：陶瓦联机、辅助优化模组一键补装、模组关系直连下载页、哲风壁纸、玻璃外观与丝滑动画；现在还能在启动器里搜网易云、下载音乐，并在主页看 3D 滚动歌词，甚至直接开一个属于自己的服务器。单文件绿色版，能和 PCL CE 同时开着。</p>
         <div class="hero-acts">
-          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
+          <a class="btn primary" href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.3-beta" target="_blank" rel="noopener">⬇︎ GitHub 下载</a>
           <a class="btn ghost" href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">☁︎ 蓝奏云（密码 pclex）</a>
         </div>
-        <p class="hero-note">当前版本 <b>3.01.2-fix Beta</b>（3.01.2-fix-beta）· Windows x64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code><br>Beta 版：设置 → 软件更新里的更新通道需切到「测试版 / Beta」</p>
+        <p class="hero-note">当前版本 <b>3.01.3 Beta</b>（3.01.3-beta）· Windows x64 · 下载后直接运行 <code>PCL-EX_release_x64.exe</code><br>Beta 版：设置 → 软件更新里的更新通道需切到「测试版 / Beta」</p>
       </div>
       <div class="stage">
         <div class="ring r1"></div><div class="ring r2"></div>
@@ -302,6 +302,20 @@
       <p class="sec-desc reveal">下面这些是 PCL CE 没有、或者需要额外折腾才能做到的东西。PCL CE 原本就有的（账号档案、崩溃分析、实例与整合包管理等）这里不再重复介绍。</p>
 
       <div class="cards">
+        <article class="card reveal">
+          <span class="badge">New</span>
+          <div class="ico">🖥️</div>
+          <h3>服务器</h3>
+          <p>联机页内置「服务器」：在本机创建并管理原版、Paper、Purpur、Folia、Fabric、Forge、NeoForge 服务端，可配置端口、内存、难度与正版验证，支持启停、实时控制台；「在线玩家」卡实时显示谁在线。</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="badge">New</span>
+          <div class="ico">🧩</div>
+          <h3>插件下载</h3>
+          <p>下载页侧栏新增「插件」：Modrinth 与 CurseForge 插件检索，按 Bukkit / Paper / Spigot / Folia / Purpur / Sponge 筛选版本，同一个文件不再按加载器重复出现。</p>
+        </article>
+
         <article class="card reveal">
           <span class="badge">New</span>
           <div class="ico">🌐</div>
@@ -398,11 +412,11 @@
       <div class="sec-head reveal">
         <div><div class="tag">Optimization Mods</div><h2>一键补装的辅助优化模组</h2></div>
       </div>
-      <p class="sec-desc reveal">勾选「下载版本及辅助优化模组」后，启动器按你选的加载器精确匹配下面这份清单：只装当前加载器能用的，逐个从 Modrinth 拉最新版本，镜像不可用时自动换源。清单共 <b>24 个</b>：通用 16 个，加载器专属 8 个。</p>
+      <p class="sec-desc reveal">勾选「下载版本及辅助优化模组」后，启动器按你选的加载器精确匹配下面这份清单：只装当前加载器能用的，逐个从 Modrinth 拉最新版本，镜像不可用时自动换源。清单共 <b>23 个</b>：通用 15 个，加载器专属 8 个；附魔描述的前置还会按游戏版本自动分流（1.21.1 及以下 Bookshelf、1.21.1 及以上 Prickle）。</p>
 
       <div class="mods">
         <article class="modgroup reveal">
-          <header><h3>通用</h3><span class="cnt">16 个</span></header>
+          <header><h3>通用</h3><span class="cnt">15 个</span></header>
           <p class="lm">所有加载器都会装上。</p>
           <ul class="modlist">
             <li><b>实体渲染机制优化</b><code>entityculling</code><i>渲染</i></li>
@@ -410,7 +424,6 @@
             <li><b>苹果皮</b><code>appleskin</code><i>界面</i></li>
             <li><b>JEI</b><code>jei</code><i>界面</i></li>
             <li><b>现代化修复</b><code>modernfix</code><i>性能</i></li>
-            <li><b>Continuity</b><code>continuity</code><i>视觉</i></li>
             <li><b>玉</b><code>jade</code><i>界面</i></li>
             <li><b>动态 FPS</b><code>dynamic-fps</code><i>性能</i></li>
             <li><b>鼠标手势</b><code>mouse-tweaks</code><i>操作</i></li>
@@ -476,7 +489,7 @@
   <section>
     <div class="wrap">
       <div class="strip">
-        <div class="stat reveal"><b>3.01.2-fix</b><span>当前版本（Beta）</span></div>
+        <div class="stat reveal"><b>3.01.3</b><span>当前版本（Beta）</span></div>
         <div class="stat reveal"><b>1 个 exe</b><span>单文件 · 免安装 · ~187 MB · 自包含运行时</span></div>
         <div class="stat reveal"><b>15 项</b><span>相对 PCL CE 的新增改动</span></div>
         <div class="stat reveal"><b>5 种</b><span>界面语言（简繁英法日）</span></div>
@@ -489,14 +502,16 @@
   <!-- 更新日志 -->
   <section id="changelog">
     <div class="wrap">
-      <div class="sec-head reveal"><div><div class="tag">Changelog</div><h2>3.01.2-fix Beta 更新了什么</h2></div></div>
-      <p class="sec-desc reveal">在 3.01.2 Beta 基础上的修复与打磨。</p>
+      <div class="sec-head reveal"><div><div class="tag">Changelog</div><h2>3.01.3 Beta 更新了什么</h2></div></div>
+      <p class="sec-desc reveal">在 3.01.2-fix Beta 基础上的一次大更新。</p>
       <div class="rules">
-        <div class="rule reveal"><b>修复 3.01.1 更新页卡死</b><br>3.01.1 检测到新版本后打开「软件更新」会卡死：按钮状态刷新改为异步并防重入，不再阻塞 UI 线程；更新日志链接改到本仓库 Releases。</div>
-        <div class="rule reveal"><b>下载完歌曲自动刷新</b><br>歌曲下载成功后立刻刷新背景音乐列表并开始播放。</div>
-        <div class="rule reveal"><b>无版权歌曲的兜底下载</b><br>网易云拿不到外链时，按歌名到歌曲宝（gequbao.com）找可下载链接；都失败则提示「没有找到合适的歌曲外链，下载失败」。</div>
-        <div class="rule reveal"><b>兼容旧款 Windows 10</b><br>软件渲染下跳过页面渐显/位移动画与音乐主页的模糊、阴影，避免页面打不开或卡顿。</div>
-        <div class="rule reveal"><b>哲风壁纸</b><br>默认显示官网首页推荐，支持关键词搜索，并能识别、下载动态壁纸（MP4）。</div>
+        <div class="rule reveal"><b>联机页新增「服务器」</b><br>在本机创建并管理 Minecraft 服务端，支持原版、Paper、Purpur、Folia、Fabric、Forge 与 NeoForge；可配置端口、内存、最大玩家数、难度、正版验证与 PvP，支持启动 / 停止 / 删除、打开目录与实时控制台。</div>
+        <div class="rule reveal"><b>服务器模组 / 插件联动下载</b><br>「模组 / 插件」卡的按钮按服务端加载器显示「下载模组…」或「下载插件…」，跳到对应下载页并按该服务器的版本与加载器筛选好；下载的文件直接存进该服务器的 mods / plugins 目录。原版服务端未安装加载器时，整张卡置灰不可用。</div>
+        <div class="rule reveal"><b>在线玩家</b><br>服务器页新增「在线玩家」卡，实时显示在线人数与玩家名称。</div>
+        <div class="rule reveal"><b>插件下载</b><br>下载页侧栏新增「插件」页，Modrinth 与 CurseForge 插件搜索，按服务端加载器筛选版本；同一个文件不再按加载器重复显示，CurseForge 插件的加载器为 Bukkit。</div>
+        <div class="rule reveal"><b>模组详情接入 MC 百科</b><br>详情页显示 MC 百科的收录信息和简介。</div>
+        <div class="rule reveal"><b>辅助优化模组调整</b><br>移除 Continuity；附魔描述的前置按游戏版本自动分流：1.21.1 及以下用 Bookshelf，1.21.1 及以上用 Prickle。</div>
+        <div class="rule reveal"><b>其它</b><br>工具页新增「AI 模组」占位入口；下载新歌后自动播放新歌；修复插件下载相关页面的空引用与加载器筛选问题。</div>
       </div>
     </div>
   </section>
@@ -513,7 +528,7 @@
       <table class="table reveal">
         <tr><th style="width:130px">渠道</th><th>说明</th></tr>
         <tr><td>蓝奏云</td><td><a href="https://tiansha106.lanzouw.com/b014xrmvch" target="_blank" rel="noopener">tiansha106.lanzouw.com/b014xrmvch</a>　密码 <b>pclex</b></td></tr>
-        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta" target="_blank" rel="noopener">v3.01.2-fix-beta</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
+        <tr><td>GitHub</td><td><a href="https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.3-beta" target="_blank" rel="noopener">v3.01.3-beta</a> 里的 <code>PCL-EX_release_x64.exe</code></td></tr>
         <tr><td>系统要求</td><td>Windows 10 1809 (17763) 或更高 · x64 / ARM64 · 需要 .NET 10 运行时（单文件已自带）</td></tr>
         <tr><td>安装方式</td><td>放到任意目录双击运行；首次启动会在同目录生成 <code>PCL/</code> 数据目录</td></tr>
         <tr><td>作者主页</td><td><a href="https://tiansha106.github.io/">tiansha106.github.io</a>　·　<a href="https://github.com/TianSha106/PCL-EX" target="_blank" rel="noopener">源码仓库</a></td></tr>
@@ -527,7 +542,7 @@
   <section id="shots">
     <div class="wrap">
       <div class="sec-head reveal"><div><div class="tag">Screenshots</div><h2>启动器截图</h2></div></div>
-      <p class="sec-desc reveal">全是 3.01.2 里的真实界面：音乐主页的 3D 歌词、内置的网易云音乐下载页、哲风壁纸浏览。点开可看原图。</p>
+      <p class="sec-desc reveal">全是启动器里的真实界面：音乐主页的 3D 歌词、内置的网易云音乐下载页、哲风壁纸浏览。点开可看原图。</p>
       <div class="shots">
         <figure class="shot reveal">
           <a href="screens/01-music-home.png" target="_blank" rel="noopener"><img src="screens/01-music-home.png" alt="PCL EX 音乐主页：3D 歌词跟着播放滚动" loading="lazy" width="1125" height="688"></a>

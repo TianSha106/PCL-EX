@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
@@ -218,6 +218,7 @@ public partial class PageComp
     public ModLoader.LoaderTask<ModComp.CompProjectRequest, int> loader;
 
     private bool isLoaderInited;
+    private bool isPluginLoaderHooked;
 
     public PageComp()
     {
@@ -291,7 +292,7 @@ public partial class PageComp
             ComboSearchLoader.Visibility = Visibility.Collapsed;
             ComboSearchShaderLoader.Visibility = Visibility.Visible;
         }
-        else if (PageType == ModComp.CompType.Mod || PageType == ModComp.CompType.ModPack)
+        else if (PageType == ModComp.CompType.Mod || PageType == ModComp.CompType.ModPack || PageType == ModComp.CompType.Plugin)
         {
             LabLoader.Visibility = Visibility.Visible;
             ComboSearchLoader.Visibility = Visibility.Visible;
@@ -303,12 +304,99 @@ public partial class PageComp
             ComboSearchLoader.Visibility = Visibility.Collapsed;
             ComboSearchShaderLoader.Visibility = Visibility.Collapsed;
         }
+
+        // 插件页：加载器下拉换成服务端插件加载器；CurseForge 只收录 Bukkit 插件，因此只列 Bukkit
+        if (PageType == ModComp.CompType.Plugin)
+        {
+            if (!isPluginLoaderHooked)
+            {
+                isPluginLoaderHooked = true;
+                ComboSearchSource.SelectionChanged += (_, _) => RefreshPluginLoaderOptions();
+            }
+            foreach (MyComboBoxItem sourceItem in ComboSearchSource.Items)
+                if (ModBase.Val(sourceItem.Tag) == (int)ModComp.CompSourceType.CurseForge)
+                    sourceItem.Content = Lang.Text("Download.Comp.Source.CurseForge.PluginOnly");
+            RefreshPluginLoaderOptions();
+        }
+
+        // 插件不支持按标签筛选：隐藏该选项，把排序挪进标签所在的列（列 3 同时被第二行的加载器复用，不能把列宽清零）
+        if (PageType == ModComp.CompType.Plugin)
+        {
+            LabTag.Visibility = Visibility.Collapsed;
+            ComboSearchTag.Visibility = Visibility.Collapsed;
+            Grid.SetColumn(LabSort, 2);
+            Grid.SetColumn(ComboSearchSort, 3);
+            if (ComboSearchTag.Parent is Grid filterGrid)
+            {
+                filterGrid.ColumnDefinitions[4].Width = new GridLength(0);
+                filterGrid.ColumnDefinitions[5].Width = new GridLength(0);
+            }
+        }
     }
 
     private void PageComp_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         // 当页面变为可见时刷新收藏按钮状态
         if (IsVisible) RefreshAllFavoriteStatus();
+    }
+
+    /// <summary>
+    ///     插件页的加载器选项：Modrinth 支持 Paper / Spigot / Bukkit / Folia / Purpur / Sponge，
+            // CurseForge 的插件分类（classId=5）只有 Bukkit 插件：下拉里不要「全部」，直接显示 Bukkit
+    /// </summary>
+    private void RefreshPluginLoaderOptions()
+    {
+        var sourceItem = ComboSearchSource.SelectedItem as MyComboBoxItem;
+        if (sourceItem is null) return;
+        var source = (ModComp.CompSourceType)ModBase.Val(sourceItem.Tag);
+        var selectedTag = ((MyComboBoxItem)ComboSearchLoader.SelectedItem)?.Tag?.ToString() ?? "0";
+        var options = new List<(ModComp.CompLoaderType Loader, string Name)>();
+        if (source == ModComp.CompSourceType.CurseForge)
+        {
+            // CurseForge 的插件分类（classId=5）只有 Bukkit 插件：下拉里不要「全部」，直接显示 Bukkit
+            options.Add((ModComp.CompLoaderType.Bukkit, "Bukkit"));
+        }
+        else
+        {
+            options.Add((ModComp.CompLoaderType.Any, Lang.Text("Download.Comp.Filter.Loader.Any")));
+            options.Add((ModComp.CompLoaderType.Bukkit, "Bukkit"));
+            options.Add((ModComp.CompLoaderType.Paper, "Paper"));
+            options.Add((ModComp.CompLoaderType.Spigot, "Spigot"));
+            options.Add((ModComp.CompLoaderType.Folia, "Folia"));
+            options.Add((ModComp.CompLoaderType.Purpur, "Purpur"));
+            options.Add((ModComp.CompLoaderType.Sponge, "Sponge"));
+        }
+        ComboSearchLoader.Items.Clear();
+        foreach (var (loader, name) in options)
+            ComboSearchLoader.Items.Add(new MyComboBoxItem { Content = name, Tag = ((int)loader).ToString() });
+        var index = options.FindIndex(o => ((int)o.Loader).ToString() == selectedTag);
+        ComboSearchLoader.SelectedIndex = Math.Max(0, index);
+    }
+
+    /// <summary>
+    ///     从开服器联动进入时，按服务器实例预先设置版本与加载器筛选，并重新开始搜索。
+    /// </summary>
+    public void ApplyServerLink(string version, ModComp.CompLoaderType loader)
+    {
+        ResetFilter();
+        if (!string.IsNullOrEmpty(version))
+            TextSearchVersion.Text = version;
+        if (PageType == ModComp.CompType.Plugin)
+            RefreshPluginLoaderOptions();
+        var loaderTag = ((int)loader).ToString();
+        var matched = false;
+        foreach (MyComboBoxItem item in ComboSearchLoader.Items)
+        {
+            if (item.Tag?.ToString() != loaderTag) continue;
+            ComboSearchLoader.SelectedItem = item;
+            matched = true;
+            break;
+        }
+        if (!matched)
+            ComboSearchLoader.SelectedIndex = 0;
+        if (isLoaderInited)
+            StartNewSearch();
+        ScrollToHome();
     }
 
     private ModComp.CompProjectRequest LoaderInput()
@@ -318,7 +406,7 @@ public partial class PageComp
             TextSearchVersion.Text.Contains(".") || TextSearchVersion.Text.Contains("w") ? TextSearchVersion.Text :
             null;
         var modLoader = ModComp.CompLoaderType.Any;
-        if (PageType == ModComp.CompType.Mod || PageType == ModComp.CompType.ModPack) // 只有 Mod 考虑加载器
+        if (PageType == ModComp.CompType.Mod || PageType == ModComp.CompType.ModPack || PageType == ModComp.CompType.Plugin) // Mod 与插件考虑加载器
         {
             modLoader = (ModComp.CompLoaderType)ModBase.Val(((MyComboBoxItem)ComboSearchLoader.SelectedItem).Tag);
             if (gameVersion is not null && gameVersion.Contains(".") && ModBase.Val(gameVersion.Split(".")[1]) < 14d &&
@@ -337,8 +425,9 @@ public partial class PageComp
                 ? selectedTag
                 : selectedTag + loaderTag
             : selectedTag;
+        request.tag ??= "";
         request.modLoader =
-            (ModComp.CompLoaderType)(PageType == ModComp.CompType.Mod || PageType == ModComp.CompType.ModPack
+            (ModComp.CompLoaderType)(PageType == ModComp.CompType.Mod || PageType == ModComp.CompType.ModPack || PageType == ModComp.CompType.Plugin
                 ? ModBase.Val(((MyComboBoxItem)ComboSearchLoader.SelectedItem).Tag)
                 : (double)ModComp.CompLoaderType.Any);
         request.source = (ModComp.CompSourceType)ModBase.Val(((MyComboBoxItem)ComboSearchSource.SelectedItem).Tag);

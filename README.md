@@ -10,9 +10,9 @@
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 ![GitHub Downloads](https://img.shields.io/github/downloads/TianSha106/PCL-EX/total?style=for-the-badge&labelColor=444444&color=2ea44f)
 
-**当前版本：3.01.2-fix Beta（3.01.2-fix-beta）**
+**当前版本：3.01.3 Beta（3.01.3-beta）**
 
-[⬇️ 下载 PCL EX 3.01.2-fix Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta) ｜
+[⬇️ 下载 PCL EX 3.01.3 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.3-beta) ｜
 [☁️ 蓝奏云下载](https://tiansha106.lanzouw.com/b014xrmvch)（密码：`pclex`） ｜
 [🌐 项目主页](https://tiansha106.github.io/PCL-EX/) ｜
 [🏠 作者主页](https://tiansha106.github.io/)
@@ -44,6 +44,9 @@ PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](http
 
 - **陶瓦联机（Terracotta）**：联机大厅侧边栏新增「陶瓦联机」，支持加入陶瓦大厅编号，也能**直接创建房间**并生成编号分享给朋友。
 - 修复未配置联机服务器时反复弹出红色报错的问题。
+- **服务器（本机开服）**：联机 → 服务器，支持原版、Paper、Purpur、Folia、Fabric、Forge 与 NeoForge 服务端：可配置端口、内存、最大玩家数、难度、正版验证与 PvP，支持启动 / 停止 / 删除、打开目录与实时控制台。服务端的「模组 / 插件」卡会按加载器显示「下载模组…」或「下载插件…」，跳转到对应下载页并直接保存到服务端目录（原版未装加载器时整卡置灰）；新增「在线玩家」卡实时显示在线人数与玩家名。
+- **插件下载**：下载页侧栏新增「插件」页，支持 Modrinth 与 CurseForge 插件检索（Bukkit / Paper / Spigot / Folia / Purpur / Sponge 等加载器）。详情页按服务端加载器筛选版本，同一文件不再按加载器重复显示。
+- **模组详情接入 MC 百科**：详情页显示 MC 百科的收录信息与简介。
 
 ### 界面与个性化
 
@@ -67,6 +70,17 @@ PCL EX 与上游的版本号并非严格对应，问题请通过[本仓库](http
 - **图标**：小图标为 EX 标志，中/大图标显示完整 Logo。
 
 ## 🆕 更新日志
+
+### 3.01.3 Beta（3.01.3-beta）
+
+- **联机页新增「服务器」**（原「开服」）：在本机创建并管理 Minecraft 服务端，支持原版、Paper、Purpur、Folia、Fabric、Forge 与 NeoForge；可配置端口、内存、最大玩家数、难度、正版验证与 PvP，支持启动 / 停止 / 删除、打开目录与实时控制台。
+- **服务端模组 / 插件联动下载**：「模组 / 插件」卡里的按钮按服务端加载器显示「下载模组…」或「下载插件…」，跳转到对应下载页（已按服务端版本与加载器筛选好），下载的文件直接保存到该服务端的 mods / plugins 目录；原版服务端未安装加载器时整个卡片置灰不可用。
+- **服务器「在线玩家」**：新增卡片，实时显示在线人数与玩家名称。
+- **插件下载**：下载页侧栏新增「插件」页，支持 Modrinth 与 CurseForge 插件搜索，按 Bukkit / Paper / Spigot / Folia / Purpur / Sponge 等加载器筛选版本；同一文件不会再按加载器重复显示；CurseForge 插件的加载器为 Bukkit。
+- **模组详情接入 MC 百科**：显示 MC 百科的收录信息与简介。
+- **辅助优化模组调整**：移除 Continuity；附魔描述的前置按版本自动分流（Bookshelf 1.21.1 及以下 / Prickle 1.21.1+）。
+- **工具页新增「AI 模组」**：占位入口。
+- **下载新歌后自动播放新歌**；修复插件下载页的空引用与加载器筛选问题。
 
 ### 3.01.2-fix Beta（3.01.2-fix-beta）
 

@@ -314,8 +314,8 @@ public partial class PageSetupMusic
             LabStatus.Text = Lang.Text("Music.Online.Downloading", song.DisplayName);
             var path = await ModMusicOnline.DownloadAsync(song);
             ModMusic.RefreshListAfterDownload();
-            // 下载完成后立即刷新背景音乐列表并重新开始播放（与设置页「刷新背景音乐」一致，但不重复弹提示）
-            ModMusic.MusicRefreshPlay(false);
+            // 下载完成后立即刷新背景音乐列表并优先播放刚刚下载的歌曲（不受随机播放影响，不重复弹提示）
+            ModMusic.MusicRefreshPlay(false, false, path);
             LabStatus.Text = Lang.Text("Music.Online.Downloaded", Path.GetFileName(path));
             HintService.Hint(Lang.Text("Music.Online.Downloaded", Path.GetFileName(path)), HintType.Success);
         }

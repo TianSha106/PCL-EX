@@ -9,9 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 
-**目前版本：3.01.2-fix Beta（3.01.2-fix-beta）**
+**目前版本：3.01.3 Beta（3.01.3-beta）**
 
-[⬇️ 下載 PCL EX 3.01.2-fix Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta) ｜
+[⬇️ 下載 PCL EX 3.01.3 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.3-beta) ｜
 [☁️ 藍奏雲下載](https://tiansha106.lanzouw.com/b014xrmvch)（密碼：`pclex`） ｜
 [🌐 專案首頁](https://tiansha106.github.io/PCL-EX/)
 
@@ -29,6 +29,9 @@ PCL EX（Plain Craft Launcher EX）是基於 [PCL](https://github.com/Meloong-Gi
 - **輔助最佳化模組一鍵下載**：選擇 Forge / NeoForge / Fabric 後自動補裝對應的 Sodium、Iris、Embeddium、Oculus、Tweakerge、MaFgLib、MaLiLib、Tweakeroo、Zume 等，依載入器精確分組，鏡像失效時自動回落。
 - **Quilt 載入器清單**：官方來源與 BMCLAPI 雙來源。
 - **陶瓦聯機（Terracotta）**：可加入陶瓦大廳編號，也能直接建立房間並產生編號分享。
+- **伺服器（本機開服）**：聯機 → 伺服器，支援原版、Paper、Purpur、Folia、Fabric、Forge 與 NeoForge 伺服器：可設定連接埠、記憶體、最大玩家數、難度、正版驗證與 PvP，支援啟動／停止／刪除、開啟資料夾與即時主控台。伺服器的「模組／外掛」卡會依載入器顯示「下載模組…」或「下載外掛…」，跳至對應下載頁並直接存到伺服器目錄（原版未裝載入器時整張卡變灰）；新增「線上玩家」卡即時顯示線上人數與玩家名稱。
+- **外掛下載**：下載頁側欄新增「外掛」頁，支援 Modrinth 與 CurseForge 外掛搜尋（Bukkit / Paper / Spigot / Folia / Purpur / Sponge 等載入器）。詳情頁依伺服器載入器篩選版本，同一檔案不再依載入器重複顯示。
+- **模組詳情接入 MC 百科**：顯示 MC 百科收錄資訊與簡介。
 - **玻璃 / 磨砂外觀**：按鈕與卡片全域切換。
 - **頁面切換動畫**：`預設`（原版輕微上浮）或 `絲滑`（自右下角飛入並淡入）。
 - **網易雲音樂下載**：設定 → 音樂下載，支援歌名搜尋、貼上分享連結或直接輸入歌曲 ID，可試聽與下載；下載後自動改名為「歌名 - 歌手 [歌曲ID].mp3」並立即加入背景音樂清單。
@@ -41,6 +44,17 @@ PCL EX（Plain Craft Launcher EX）是基於 [PCL](https://github.com/Meloong-Gi
 - **可與 PCL CE 同時執行**：本機資料、快取與單一實例鎖使用獨立目錄。
 
 ## 更新紀錄
+
+### 3.01.3 Beta（3.01.3-beta）
+
+- **聯機頁新增「伺服器」**（原「開服」）：在本機建立並管理 Minecraft 伺服器，支援原版、Paper、Purpur、Folia、Fabric、Forge 與 NeoForge；可設定連接埠、記憶體、最大玩家數、難度、正版驗證與 PvP，支援啟動／停止／刪除、開啟資料夾與即時主控台。
+- **伺服器模組／外掛聯動下載**：「模組／外掛」卡依伺服器載入器顯示「下載模組…」或「下載外掛…」，跳至對應下載頁（已依伺服器版本與載入器篩選好），下載的檔案直接存到該伺服器的 mods / plugins 目錄；原版未裝載入器時整張卡變灰不可用。
+- **伺服器「線上玩家」**：新增卡片，即時顯示線上人數與玩家名稱。
+- **外掛下載**：下載頁側欄新增「外掛」頁，支援 Modrinth 與 CurseForge 外掛搜尋，依 Bukkit / Paper / Spigot / Folia / Purpur / Sponge 等載入器篩選版本；同一檔案不會再依載入器重複顯示；CurseForge 外掛的載入器為 Bukkit。
+- **MC 百科**：模組詳情顯示收錄資訊與簡介。
+- **輔助最佳化模組調整**：移除 Continuity；附魔描述的載入器前置依版本分流（Bookshelf 1.21.1 及以下 / Prickle 1.21.1+）。
+- **工具頁新增「AI 模組」**：佔位入口。
+- **下載新歌後自動播放新歌**；修復外掛下載頁的空參照與載入器篩選問題。
 
 ### 3.01.2-fix Beta（3.01.2-fix-beta）
 

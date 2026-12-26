@@ -9,9 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/TianSha106/PCL-EX?style=for-the-badge&labelColor=444444&color=eac54f&logo=github)](https://github.com/TianSha106/PCL-EX)
 ![GitHub Release](https://img.shields.io/github/v/release/TianSha106/PCL-EX?label=release&style=for-the-badge&logo=github&labelColor=444444)
 
-**Version 3.01.2-fix Beta (3.01.2-fix-beta)**
+**Version 3.01.3 Beta (3.01.3-beta)**
 
-[⬇️ Download 3.01.2-fix Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.2-fix-beta) ｜
+[⬇️ Download 3.01.3 Beta](https://github.com/TianSha106/PCL-EX/releases/tag/v3.01.3-beta) ｜
 [☁️ Lanzou Cloud](https://tiansha106.lanzouw.com/b014xrmvch) (password: `pclex`) ｜
 [🌐 Website](https://tiansha106.github.io/PCL-EX/)
 
@@ -29,6 +29,9 @@ Version numbers do not strictly match upstream. Please report issues in [this re
 - **One-click optimization mods** — after choosing Forge / NeoForge / Fabric, downloads the matching Sodium / Iris / Embeddium / Oculus / Tweakerge / MaFgLib / MaLiLib / Tweakeroo / Zume set, grouped by loader, with mirror fallback.
 - **Quilt loader list fixed** — official meta plus BMCLAPI mirror.
 - **Terracotta multiplayer** — join Terracotta lobby codes and create your own room from the launcher.
+- **Local servers** — Multiplayer → Servers: create and manage a Vanilla, Paper, Purpur, Folia, Fabric, Forge or NeoForge server locally (port, memory, max players, difficulty, online-mode, PvP, start/stop/delete, live console). The server's mods/plugins card jumps to the matching download page and saves files straight into the server directory; an "Online players" card shows who is online.
+- **Plugin downloads** — a new "Plugins" page in Download, backed by Modrinth and CurseForge with server loaders (Bukkit / Paper / Spigot / Folia / Purpur / Sponge). Version lists are filtered by loader without duplicating the same file.
+- **MCMod wiki on mod details** — shows the MCMod.info listing and introduction.
 - **Glass / frosted appearance** — applies to buttons and cards globally.
 - **Page transition animation** — `Default` (original soft rise) or `Smooth` (fly in from bottom-right with fade).
 - **NetEase music download** — Settings → Music Download: search by name, paste a share link or a song ID, preview and download; files are named Title - Artist [songId].mp3 and show up in the background music list immediately.
@@ -41,6 +44,17 @@ Version numbers do not strictly match upstream. Please report issues in [this re
 - **Runs alongside PCL CE** — separate local data, cache and single-instance lock.
 
 ## Changelog
+
+### 3.01.3 Beta (3.01.3-beta)
+
+- **"Servers" page in Multiplayer** (formerly "Open server"): create and manage a local Minecraft server — Vanilla, Paper, Purpur, Folia, Fabric, Forge or NeoForge — with port, memory, max players, difficulty, online-mode and PvP settings, start/stop/delete, folder shortcuts and a live console.
+- **Server mods/plugins download link**: the mods/plugins card shows "Download mods…" or "Download plugins…" depending on the server loader, opens the matching download page pre-filtered by that server's version and loader, and stores downloaded files directly in the server's mods / plugins folder. For a Vanilla server without a loader the whole card is greyed out.
+- **Online players**: a new card shows the online count and player names in real time.
+- **Plugin downloads**: a new "Plugins" page in Download with Modrinth and CurseForge plugin search, server-loader filters (Bukkit / Paper / Spigot / Folia / Purpur / Sponge) and no duplicated files caused by loaders; CurseForge plugins use the Bukkit loader.
+- **MCMod wiki integration** on mod details (listing info and introduction).
+- **Optimization mods**: Continuity removed; Enchantment Descriptions dependencies are picked by version (Bookshelf for ≤1.21.1 / Prickle for 1.21.1+).
+- **New "AI Mods" placeholder** in Tools.
+- **Newly downloaded songs start playing automatically**; fixed null references and loader filters on the plugin download pages.
 
 ### 3.01.2-fix Beta (3.01.2-fix-beta)
 

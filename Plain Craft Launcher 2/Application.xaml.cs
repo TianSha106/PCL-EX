@@ -21,10 +21,59 @@ public partial class Application
 {
     public Application()
     {
+        // 启动阶段的崩溃兜底：写入日志文件并弹窗提示，避免在旧版 Windows 上「什么都不显示」地静默退出
+        InstallStartupCrashHandlers();
         // 注册生命周期事件
         Lifecycle.When(LifecycleState.Loaded, _ApplicationStartup);
         Lifecycle.When(LifecycleState.WindowCreated, _ShowEnvironmentWarning);
         SessionEnding += _ApplicationSessionEnding;
+    }
+
+    private static int _startupCrashHandled;
+    private static readonly string StartupCrashLog =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PCLEX", "startup-error.log");
+
+    private static void InstallStartupCrashHandlers()
+    {
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            WriteStartupCrash(args.ExceptionObject as Exception, "AppDomain.UnhandledException");
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+            WriteStartupCrash(args.Exception, "TaskScheduler.UnobservedTaskException");
+    }
+
+    /// <summary>
+    ///     记录启动阶段的未处理异常（同时输出到文件与弹窗），便于排查无法打开界面的问题。
+    /// </summary>
+    public static void WriteStartupCrash(Exception? ex, string source)
+    {
+        if (ex is null || Interlocked.Exchange(ref _startupCrashHandled, 1) == 1)
+            return;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(StartupCrashLog)!);
+            var info = new StringBuilder();
+            info.AppendLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {source}");
+            info.AppendLine($"OS: {Environment.OSVersion}  64Bit: {Environment.Is64BitOperatingSystem}");
+            info.AppendLine($".NET: {Environment.Version}");
+            info.AppendLine(ex.ToString());
+            info.AppendLine();
+            File.AppendAllText(StartupCrashLog, info.ToString(), Encoding.UTF8);
+        }
+        catch
+        {
+            // 写日志失败时忽略
+        }
+
+        try
+        {
+            MessageBox.Show(
+                $"{ex.GetType().Name}: {ex.Message}\r\n\r\n详细信息已写入：\r\n{StartupCrashLog}",
+                "PCL EX 启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        catch
+        {
+            // 弹窗失败时忽略
+        }
     }
 
     // 开始

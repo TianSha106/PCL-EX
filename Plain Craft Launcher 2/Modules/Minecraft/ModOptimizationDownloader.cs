@@ -90,6 +90,32 @@ public static class ModOptimizationDownloader
                 ModBase.Log(ex, $"[OptimizationMods] 下载优化模组失败：{entry.DisplayName}（{slug}）",
                     ModBase.LogLevel.Debug);
             }
+
+            // 版本相关的前置模组（例如「附魔描述」需要 Bookshelf / Prickle）
+            if (entry.Dependencies is null)
+                continue;
+            foreach (var dependency in entry.Dependencies)
+            {
+                if (!dependency.AppliesTo(mcVersion))
+                    continue;
+                try
+                {
+                    if (TryDownloadOne(dependency.Slug, mcVersion, loaderFacets, modsFolder))
+                    {
+                        count += 1;
+                        ModBase.Log($"[OptimizationMods] 已获取前置模组：{dependency.DisplayName}（{dependency.Slug}）");
+                    }
+                    else
+                    {
+                        ModBase.Log($"[OptimizationMods] 跳过无适配版本的前置模组：{dependency.DisplayName}（{dependency.Slug}）");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ModBase.Log(ex, $"[OptimizationMods] 下载前置模组失败：{dependency.DisplayName}（{dependency.Slug}）",
+                        ModBase.LogLevel.Debug);
+                }
+            }
         }
 
         return count;

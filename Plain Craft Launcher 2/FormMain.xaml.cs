@@ -1421,6 +1421,7 @@ public partial class FormMain
         DownloadLiteLoader = 16,
         DownloadLabyMod = 17,
         DownloadLegacyFabric = 18,
+        DownloadPlugin = 19,
 
         SetupLaunch = 0,
         SetupUI = 1,
@@ -1440,6 +1441,8 @@ public partial class FormMain
         ToolsGameLink = 1,
         ToolsTest = 3,
         ToolsTerracotta = 13,
+        ToolsAIMod = 14,
+        ToolsServerHost = 15,
 
         VersionOverall = 0,
         VersionSetup = 1,

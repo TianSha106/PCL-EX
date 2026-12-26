@@ -58,6 +58,16 @@
             </local:MyListItem.Buttons>
         </local:MyListItem>
 
+        <local:MyListItem x:Name="ItemServerHost"
+                          IsScaleAnimationEnabled="False"
+                          Type="RadioBox" Tag="15"
+                          Check="PageCheck"
+                          MinPaddingRight="35" Height="36"
+                          VerticalAlignment="Top"
+                          Title="{DynamicResource GameLink.Left.ServerHost}"
+                          LogoScale="0.85"
+                          SvgIcon="lucide/server" />
+
         <local:MyListItem x:Name="ItemSettings"
                           IsScaleAnimationEnabled="False"
                           Type="RadioBox" Tag="7"
